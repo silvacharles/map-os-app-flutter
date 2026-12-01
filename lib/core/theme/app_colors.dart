@@ -5,7 +5,7 @@ abstract final class AppColors {
   // Marca
   static const Color brand = Color(0xFF2B2E4A); // navy
   static const Color brandDeep = Color(0xFF1C1E33);
-  static const Color accent = Color(0xFFF3742F); // laranja
+  static const Color accent = Color(0xFF6AA64B); // verde
 
   // Neutros — claro
   static const Color bgLight = Color(0xFFF5F6FA);
@@ -28,7 +28,7 @@ abstract final class AppColors {
   static const Color info = Color(0xFF2563EB);
 
   // Módulos (ícones, KPIs)
-  static const Color os = Color(0xFFF3742F);
+  static const Color os = Color(0xFF2B5914); // verde
   static const Color clientes = Color(0xFF2563EB);
   static const Color produtos = Color(0xFFD97706);
   static const Color servicos = Color(0xFF0D9488);
@@ -100,11 +100,12 @@ abstract final class StatusColors {
     }
   }
 
-  static String _normalize(String? s) => (s ?? '')
-      .toLowerCase()
-      .replaceAll('ç', 'c')
-      .replaceAll('ã', 'a')
-      .replaceAll('á', 'a')
-      .replaceAll('é', 'e')
-      .trim();
+  static String _normalize(String? s) =>
+      (s ?? '')
+          .toLowerCase()
+          .replaceAll('ç', 'c')
+          .replaceAll('ã', 'a')
+          .replaceAll('á', 'a')
+          .replaceAll('é', 'e')
+          .trim();
 }

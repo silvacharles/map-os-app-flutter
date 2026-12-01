@@ -46,32 +46,52 @@ class _Slide {
 const _slides = [
   _Slide(
     icon: Icons.handyman_rounded,
-    color: AppColors.accent,
+    color: AppColors.os,
     useLogo: true,
-    title: 'Bem-vindo ao\nMAP-OS Mobile',
-    text: 'Seu sistema de ordens de serviço no bolso, sincronizado com o MAP-OS da sua empresa.',
-    orbit: [Icons.assignment_outlined, Icons.people_alt_outlined, Icons.inventory_2_outlined],
+    title: 'Bem-vindo ao\nRootSys Mobile',
+    text:
+        'Seu sistema de ordens de serviço no bolso, sincronizado com o MAP-OS da sua empresa.',
+    orbit: [
+      Icons.assignment_outlined,
+      Icons.people_alt_outlined,
+      Icons.inventory_2_outlined,
+    ],
   ),
   _Slide(
     icon: Icons.assignment_rounded,
     color: AppColors.os,
     title: 'Ordens de serviço\nna palma da mão',
-    text: 'Abra, acompanhe e atualize OS em campo: status, produtos, serviços, anotações e fotos.',
-    orbit: [Icons.photo_camera_outlined, Icons.checklist_rounded, Icons.receipt_long_outlined],
+    text:
+        'Abra, acompanhe e atualize OS em campo: status, produtos, serviços, anotações e fotos.',
+    orbit: [
+      Icons.photo_camera_outlined,
+      Icons.checklist_rounded,
+      Icons.receipt_long_outlined,
+    ],
   ),
   _Slide(
     icon: Icons.people_alt_rounded,
     color: AppColors.clientes,
     title: 'Clientes, estoque\ne agenda',
-    text: 'Ligue ou chame no WhatsApp com um toque, consulte produtos e serviços e veja sua agenda.',
-    orbit: [Icons.phone_in_talk_outlined, Icons.calendar_month_outlined, Icons.inventory_2_outlined],
+    text:
+        'Ligue ou chame no WhatsApp com um toque, consulte produtos e serviços e veja sua agenda.',
+    orbit: [
+      Icons.phone_in_talk_outlined,
+      Icons.calendar_month_outlined,
+      Icons.inventory_2_outlined,
+    ],
   ),
   _Slide(
     icon: Icons.dns_rounded,
     color: AppColors.servicos,
     title: 'Direto no\nseu servidor',
-    text: 'O app conversa só com o seu MAP-OS, sem intermediários. E o que você já abriu continua disponível sem internet.',
-    orbit: [Icons.lock_outline_rounded, Icons.wifi_off_rounded, Icons.cloud_done_outlined],
+    text:
+        'O app conversa só com o seu MAP-OS, sem intermediários. E o que você já abriu continua disponível sem internet.',
+    orbit: [
+      Icons.lock_outline_rounded,
+      Icons.wifi_off_rounded,
+      Icons.cloud_done_outlined,
+    ],
   ),
 ];
 
@@ -100,10 +120,13 @@ class _OnboardingPageState extends State<OnboardingPage> {
   int get _firstServerPage => _steps.indexOf(_Step.perfil);
 
   String _passo(_Step passo) {
-    final passos = _steps.where((s) => s != _Step.intro && s != _Step.done).toList();
+    final passos =
+        _steps.where((s) => s != _Step.intro && s != _Step.done).toList();
     return 'Passo ${passos.indexOf(passo) + 1} de ${passos.length}';
   }
-  String get _builtUrl => _mode == null ? '' : ServerProbe.buildUrl(_url.text, _mode!);
+
+  String get _builtUrl =>
+      _mode == null ? '' : ServerProbe.buildUrl(_url.text, _mode!);
 
   @override
   void initState() {
@@ -111,7 +134,8 @@ class _OnboardingPageState extends State<OnboardingPage> {
     _tipo = context.read<SessionStore>().tipoPreferido;
     final initial = widget.initialUrl ?? '';
     if (initial.isNotEmpty) {
-      _mode = initial.startsWith('http://') ? ServerMode.local : ServerMode.hosted;
+      _mode =
+          initial.startsWith('http://') ? ServerMode.local : ServerMode.hosted;
       _url.text = initial.replaceFirst(RegExp(r'^https?://'), '');
     }
   }
@@ -130,7 +154,11 @@ class _OnboardingPageState extends State<OnboardingPage> {
 
   void _goTo(int page) {
     FocusScope.of(context).unfocus();
-    _pager.animateToPage(page, duration: const Duration(milliseconds: 450), curve: Curves.easeOutCubic);
+    _pager.animateToPage(
+      page,
+      duration: const Duration(milliseconds: 450),
+      curve: Curves.easeOutCubic,
+    );
   }
 
   void _onPageChanged(int page) {
@@ -190,10 +218,13 @@ class _OnboardingPageState extends State<OnboardingPage> {
 
   Future<void> _escanearQr() async {
     FocusScope.of(context).unfocus();
-    final endereco = await Navigator.of(context).push<String>(MaterialPageRoute(builder: (_) => const QrServidorPage()));
+    final endereco = await Navigator.of(
+      context,
+    ).push<String>(MaterialPageRoute(builder: (_) => const QrServidorPage()));
     if (endereco == null || !mounted) return;
     setState(() {
-      _mode = endereco.startsWith('http://') ? ServerMode.local : ServerMode.hosted;
+      _mode =
+          endereco.startsWith('http://') ? ServerMode.local : ServerMode.hosted;
       _url.text = endereco.replaceFirst(RegExp(r'^https?://'), '');
       _result = null;
       _formatError = null;
@@ -216,11 +247,20 @@ class _OnboardingPageState extends State<OnboardingPage> {
 
   void _onUrlChanged(String value) {
     // Colou "http://..." ou "https://..."? Ajusta o tipo e limpa o protocolo.
-    final match = RegExp(r'^\s*(https?)://', caseSensitive: false).firstMatch(value);
+    final match = RegExp(
+      r'^\s*(https?)://',
+      caseSensitive: false,
+    ).firstMatch(value);
     if (match != null) {
-      final detected = match.group(1)!.toLowerCase() == 'https' ? ServerMode.hosted : ServerMode.local;
+      final detected =
+          match.group(1)!.toLowerCase() == 'https'
+              ? ServerMode.hosted
+              : ServerMode.local;
       final rest = value.substring(match.end);
-      _url.value = TextEditingValue(text: rest, selection: TextSelection.collapsed(offset: rest.length));
+      _url.value = TextEditingValue(
+        text: rest,
+        selection: TextSelection.collapsed(offset: rest.length),
+      );
       if (detected != _mode) {
         Toast.info(
           context,
@@ -252,9 +292,12 @@ class _OnboardingPageState extends State<OnboardingPage> {
       _formatError = null;
     });
     final started = DateTime.now();
-    final result = await ServerProbe.test(ServerProbe.buildUrl(_url.text, mode));
+    final result = await ServerProbe.test(
+      ServerProbe.buildUrl(_url.text, mode),
+    );
     // Tempo mínimo para a animação de teste não "piscar".
-    final wait = const Duration(milliseconds: 700) - DateTime.now().difference(started);
+    final wait =
+        const Duration(milliseconds: 700) - DateTime.now().difference(started);
     if (wait > Duration.zero) await Future<void>.delayed(wait);
     if (!mounted) return;
     setState(() {
@@ -274,7 +317,9 @@ class _OnboardingPageState extends State<OnboardingPage> {
       case _Step.perfil:
         return _tipo == TipoDeConta.cliente ? AppColors.clientes : AppColors.os;
       case _Step.serverType:
-        return _mode == ServerMode.local ? AppColors.servicos : AppColors.clientes;
+        return _mode == ServerMode.local
+            ? AppColors.servicos
+            : AppColors.clientes;
       case _Step.serverUrl:
         if (_result == null) return AppColors.accent;
         return _result!.ok ? AppColors.success : AppColors.danger;
@@ -295,9 +340,17 @@ class _OnboardingPageState extends State<OnboardingPage> {
         return ('Continuar', Icons.arrow_forward_rounded, _mode != null);
       case _Step.serverUrl:
         if (_result?.ok ?? false) {
-          return (widget.serverOnly ? 'Usar este servidor' : 'Continuar', Icons.arrow_forward_rounded, true);
+          return (
+            widget.serverOnly ? 'Usar este servidor' : 'Continuar',
+            Icons.arrow_forward_rounded,
+            true,
+          );
         }
-        return (_result == null ? 'Testar conexão' : 'Testar novamente', Icons.wifi_tethering_rounded, !_testing);
+        return (
+          _result == null ? 'Testar conexão' : 'Testar novamente',
+          Icons.wifi_tethering_rounded,
+          !_testing,
+        );
       case _Step.done:
         return ('Fazer login', Icons.login_rounded, !_finishing);
     }
@@ -308,44 +361,47 @@ class _OnboardingPageState extends State<OnboardingPage> {
     return Theme(
       data: AppTheme.dark(),
       child: Builder(
-        builder: (context) => PopScope(
-          canPop: _page == 0,
-          onPopInvokedWithResult: (didPop, _) {
-            if (!didPop) _back();
-          },
-          child: Scaffold(
-            backgroundColor: AppColors.brandDeep,
-            body: Stack(
-              children: [
-                _Backdrop(color: _pageColor, page: _page),
-                SafeArea(
-                  child: Center(
-                    child: ConstrainedBox(
-                      constraints: const BoxConstraints(maxWidth: 560),
-                      child: Column(
-                        children: [
-                          _topBar(context),
-                          Expanded(
-                            child: PageView.builder(
-                              controller: _pager,
-                              itemCount: _steps.length,
-                              physics: _page < _firstServerPage
-                                  ? const BouncingScrollPhysics()
-                                  : const NeverScrollableScrollPhysics(),
-                              onPageChanged: _onPageChanged,
-                              itemBuilder: (context, i) => _buildPage(context, i),
-                            ),
+        builder:
+            (context) => PopScope(
+              canPop: _page == 0,
+              onPopInvokedWithResult: (didPop, _) {
+                if (!didPop) _back();
+              },
+              child: Scaffold(
+                backgroundColor: AppColors.brandDeep,
+                body: Stack(
+                  children: [
+                    _Backdrop(color: _pageColor, page: _page),
+                    SafeArea(
+                      child: Center(
+                        child: ConstrainedBox(
+                          constraints: const BoxConstraints(maxWidth: 560),
+                          child: Column(
+                            children: [
+                              _topBar(context),
+                              Expanded(
+                                child: PageView.builder(
+                                  controller: _pager,
+                                  itemCount: _steps.length,
+                                  physics:
+                                      _page < _firstServerPage
+                                          ? const BouncingScrollPhysics()
+                                          : const NeverScrollableScrollPhysics(),
+                                  onPageChanged: _onPageChanged,
+                                  itemBuilder:
+                                      (context, i) => _buildPage(context, i),
+                                ),
+                              ),
+                              _bottomBar(context),
+                            ],
                           ),
-                          _bottomBar(context),
-                        ],
+                        ),
                       ),
                     ),
-                  ),
+                  ],
                 ),
-              ],
+              ),
             ),
-          ),
-        ),
       ),
     );
   }
@@ -387,7 +443,9 @@ class _OnboardingPageState extends State<OnboardingPage> {
 
   Widget _bottomBar(BuildContext context) {
     final (label, icon, enabled) = _primaryAction;
-    final busy = (_step == _Step.serverUrl && _testing) || (_step == _Step.done && _finishing);
+    final busy =
+        (_step == _Step.serverUrl && _testing) ||
+        (_step == _Step.done && _finishing);
     final canGoBack = _page > 0 && _step != _Step.done;
 
     return Padding(
@@ -402,25 +460,30 @@ class _OnboardingPageState extends State<OnboardingPage> {
               AnimatedSize(
                 duration: const Duration(milliseconds: 250),
                 curve: Curves.easeOutCubic,
-                child: canGoBack
-                    ? Padding(
-                        padding: const EdgeInsets.only(right: Gaps.md),
-                        child: SizedBox(
-                          width: 56,
-                          height: 56,
-                          child: IconButton.filledTonal(
-                            tooltip: 'Voltar',
-                            onPressed: _back,
-                            style: IconButton.styleFrom(
-                              backgroundColor: Colors.white.withValues(alpha: 0.08),
-                              foregroundColor: Colors.white,
-                              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+                child:
+                    canGoBack
+                        ? Padding(
+                          padding: const EdgeInsets.only(right: Gaps.md),
+                          child: SizedBox(
+                            width: 56,
+                            height: 56,
+                            child: IconButton.filledTonal(
+                              tooltip: 'Voltar',
+                              onPressed: _back,
+                              style: IconButton.styleFrom(
+                                backgroundColor: Colors.white.withValues(
+                                  alpha: 0.08,
+                                ),
+                                foregroundColor: Colors.white,
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(18),
+                                ),
+                              ),
+                              icon: const Icon(Icons.arrow_back_rounded),
                             ),
-                            icon: const Icon(Icons.arrow_back_rounded),
                           ),
-                        ),
-                      )
-                    : const SizedBox.shrink(),
+                        )
+                        : const SizedBox.shrink(),
               ),
               Expanded(
                 child: SizedBox(
@@ -430,28 +493,42 @@ class _OnboardingPageState extends State<OnboardingPage> {
                     style: FilledButton.styleFrom(
                       backgroundColor: AppColors.accent,
                       foregroundColor: Colors.white,
-                      disabledBackgroundColor: Colors.white.withValues(alpha: 0.08),
+                      disabledBackgroundColor: Colors.white.withValues(
+                        alpha: 0.08,
+                      ),
                       disabledForegroundColor: Colors.white38,
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
-                      textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(18),
+                      ),
+                      textStyle: const TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w700,
+                      ),
                     ),
                     child: AnimatedSwitcher(
                       duration: const Duration(milliseconds: 200),
-                      child: busy
-                          ? const SizedBox(
-                              key: ValueKey('busy'),
-                              width: 22,
-                              height: 22,
-                              child: CircularProgressIndicator(strokeWidth: 2.4, color: Colors.white),
-                            )
-                          : Row(
-                              key: ValueKey(label),
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Text(label),
-                                if (icon != null) ...[const SizedBox(width: Gaps.sm), Icon(icon, size: 20)],
-                              ],
-                            ),
+                      child:
+                          busy
+                              ? const SizedBox(
+                                key: ValueKey('busy'),
+                                width: 22,
+                                height: 22,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2.4,
+                                  color: Colors.white,
+                                ),
+                              )
+                              : Row(
+                                key: ValueKey(label),
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Text(label),
+                                  if (icon != null) ...[
+                                    const SizedBox(width: Gaps.sm),
+                                    Icon(icon, size: 20),
+                                  ],
+                                ],
+                              ),
                     ),
                   ),
                 ),
@@ -491,7 +568,12 @@ class _OnboardingPageState extends State<OnboardingPage> {
             const SizedBox(height: Gaps.sm),
             Text('Como você vai\nusar o app?', style: _titleStyle(context)),
             const SizedBox(height: Gaps.md),
-            Text(widget.serverOnly ? 'Escolha o tipo de conta e confirme o servidor.' : 'Dá para trocar depois em "Alterar", na tela de login.', style: _bodyStyle(context)),
+            Text(
+              widget.serverOnly
+                  ? 'Escolha o tipo de conta e confirme o servidor.'
+                  : 'Dá para trocar depois em "Alterar", na tela de login.',
+              style: _bodyStyle(context),
+            ),
             const SizedBox(height: Gaps.xl),
             _ModeCard(
               selected: _tipo == TipoDeConta.usuario,
@@ -499,7 +581,8 @@ class _OnboardingPageState extends State<OnboardingPage> {
               icon: Icons.engineering_outlined,
               color: AppColors.os,
               title: 'Sou da assistência',
-              text: 'Técnico, atendente ou administrador: gerencie OS, clientes, estoque e financeiro.',
+              text:
+                  'Técnico, atendente ou administrador: gerencie OS, clientes, estoque e financeiro.',
               badgeIcon: Icons.badge_outlined,
               badge: 'Login de usuário do painel',
               example: 'tecnico@minhaempresa.com.br',
@@ -511,7 +594,8 @@ class _OnboardingPageState extends State<OnboardingPage> {
               icon: Icons.person_outline_rounded,
               color: AppColors.clientes,
               title: 'Sou cliente',
-              text: 'Acompanhe suas ordens de serviço, compras e cobranças, e pague com PIX.',
+              text:
+                  'Acompanhe suas ordens de serviço, compras e cobranças, e pague com PIX.',
               badgeIcon: Icons.mail_outline_rounded,
               badge: 'Login da área do cliente',
               example: 'seuemail@exemplo.com',
@@ -523,19 +607,19 @@ class _OnboardingPageState extends State<OnboardingPage> {
   }
 
   Widget _botaoQr() => SizedBox(
-        width: double.infinity,
-        child: OutlinedButton.icon(
-          onPressed: _escanearQr,
-          style: OutlinedButton.styleFrom(
-            foregroundColor: Colors.white,
-            side: BorderSide(color: Colors.white.withValues(alpha: 0.3)),
-            padding: const EdgeInsets.symmetric(vertical: 16),
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-          ),
-          icon: const Icon(Icons.qr_code_scanner_rounded),
-          label: const Text('Escanear QR code do servidor'),
-        ),
-      );
+    width: double.infinity,
+    child: OutlinedButton.icon(
+      onPressed: _escanearQr,
+      style: OutlinedButton.styleFrom(
+        foregroundColor: Colors.white,
+        side: BorderSide(color: Colors.white.withValues(alpha: 0.3)),
+        padding: const EdgeInsets.symmetric(vertical: 16),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+      ),
+      icon: const Icon(Icons.qr_code_scanner_rounded),
+      label: const Text('Escanear QR code do servidor'),
+    ),
+  );
 
   // ---- Tipo de servidor -----------------------------------------------------
 
@@ -559,7 +643,10 @@ class _OnboardingPageState extends State<OnboardingPage> {
             const SizedBox(height: Gaps.xl),
             _botaoQr(),
             const SizedBox(height: Gaps.lg),
-            Text('ou informe manualmente', style: context.text.bodySmall?.copyWith(color: Colors.white54)),
+            Text(
+              'ou informe manualmente',
+              style: context.text.bodySmall?.copyWith(color: Colors.white54),
+            ),
             const SizedBox(height: Gaps.md),
             _ModeCard(
               selected: _mode == ServerMode.hosted,
@@ -567,7 +654,8 @@ class _OnboardingPageState extends State<OnboardingPage> {
               icon: Icons.cloud_outlined,
               color: AppColors.clientes,
               title: 'Hospedado na internet',
-              text: 'Em um domínio, hospedagem ou VPS. Acessível de qualquer lugar.',
+              text:
+                  'Em um domínio, hospedagem ou VPS. Acessível de qualquer lugar.',
               badgeIcon: Icons.lock_rounded,
               badge: 'HTTPS · conexão segura',
               example: 'minhaempresa.com.br/mapos',
@@ -579,7 +667,8 @@ class _OnboardingPageState extends State<OnboardingPage> {
               icon: Icons.router_outlined,
               color: AppColors.servicos,
               title: 'Na rede local',
-              text: 'Num computador ou servidor da empresa (XAMPP, WAMP, Docker…).',
+              text:
+                  'Num computador ou servidor da empresa (XAMPP, WAMP, Docker…).',
               badgeIcon: Icons.wifi_rounded,
               badge: 'HTTP · mesma rede Wi-Fi',
               example: '192.168.0.10/mapos',
@@ -629,12 +718,20 @@ class _OnboardingPageState extends State<OnboardingPage> {
               autofillHints: const [AutofillHints.url],
               onChanged: _onUrlChanged,
               onSubmitted: (_) => _primary(),
-              style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: Colors.white),
+              style: const TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.w600,
+                color: Colors.white,
+              ),
               decoration: InputDecoration(
                 filled: true,
                 fillColor: Colors.white.withValues(alpha: 0.06),
-                hintText: local ? '192.168.0.10/mapos' : 'minhaempresa.com.br/mapos',
-                hintStyle: TextStyle(color: Colors.white.withValues(alpha: 0.3), fontWeight: FontWeight.w500),
+                hintText:
+                    local ? '192.168.0.10/mapos' : 'minhaempresa.com.br/mapos',
+                hintStyle: TextStyle(
+                  color: Colors.white.withValues(alpha: 0.3),
+                  fontWeight: FontWeight.w500,
+                ),
                 errorText: _formatError,
                 prefixIcon: Padding(
                   padding: const EdgeInsets.only(left: Gaps.lg, right: Gaps.xs),
@@ -647,40 +744,66 @@ class _OnboardingPageState extends State<OnboardingPage> {
                         color: local ? Colors.white54 : AppColors.success,
                       ),
                       const SizedBox(width: 6),
-                      Text(scheme, style: const TextStyle(color: Colors.white54, fontSize: 16)),
+                      Text(
+                        scheme,
+                        style: const TextStyle(
+                          color: Colors.white54,
+                          fontSize: 16,
+                        ),
+                      ),
                     ],
                   ),
                 ),
                 prefixIconConstraints: const BoxConstraints(minHeight: 56),
-                suffixIcon: _testing
-                    ? null
-                    : _url.text.isEmpty
-                    ? IconButton(tooltip: 'Ler QR code', icon: const Icon(Icons.qr_code_scanner_rounded, size: 22), onPressed: _escanearQr)
-                    : IconButton(
-                        tooltip: 'Limpar',
-                        icon: const Icon(Icons.close_rounded, size: 20),
-                        onPressed: () {
-                          _url.clear();
-                          _onUrlChanged('');
-                          _urlFocus.requestFocus();
-                        },
-                      ),
-                contentPadding: const EdgeInsets.symmetric(vertical: 18, horizontal: Gaps.lg),
+                suffixIcon:
+                    _testing
+                        ? null
+                        : _url.text.isEmpty
+                        ? IconButton(
+                          tooltip: 'Ler QR code',
+                          icon: const Icon(
+                            Icons.qr_code_scanner_rounded,
+                            size: 22,
+                          ),
+                          onPressed: _escanearQr,
+                        )
+                        : IconButton(
+                          tooltip: 'Limpar',
+                          icon: const Icon(Icons.close_rounded, size: 20),
+                          onPressed: () {
+                            _url.clear();
+                            _onUrlChanged('');
+                            _urlFocus.requestFocus();
+                          },
+                        ),
+                contentPadding: const EdgeInsets.symmetric(
+                  vertical: 18,
+                  horizontal: Gaps.lg,
+                ),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(16),
-                  borderSide: BorderSide(color: Colors.white.withValues(alpha: 0.12)),
+                  borderSide: BorderSide(
+                    color: Colors.white.withValues(alpha: 0.12),
+                  ),
                 ),
                 enabledBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(16),
-                  borderSide: BorderSide(color: Colors.white.withValues(alpha: 0.12)),
+                  borderSide: BorderSide(
+                    color: Colors.white.withValues(alpha: 0.12),
+                  ),
                 ),
                 disabledBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(16),
-                  borderSide: BorderSide(color: Colors.white.withValues(alpha: 0.06)),
+                  borderSide: BorderSide(
+                    color: Colors.white.withValues(alpha: 0.06),
+                  ),
                 ),
                 focusedBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(16),
-                  borderSide: const BorderSide(color: AppColors.accent, width: 1.6),
+                  borderSide: const BorderSide(
+                    color: AppColors.accent,
+                    width: 1.6,
+                  ),
                 ),
               ),
             ),
@@ -696,7 +819,11 @@ class _OnboardingPageState extends State<OnboardingPage> {
             ),
             if (warning != null) ...[
               const SizedBox(height: Gaps.md),
-              _Notice(icon: Icons.warning_amber_rounded, color: AppColors.warning, text: warning),
+              _Notice(
+                icon: Icons.warning_amber_rounded,
+                color: AppColors.warning,
+                text: warning,
+              ),
             ],
             const SizedBox(height: Gaps.lg),
             AnimatedSize(
@@ -705,22 +832,36 @@ class _OnboardingPageState extends State<OnboardingPage> {
               alignment: Alignment.topCenter,
               child: AnimatedSwitcher(
                 duration: const Duration(milliseconds: 300),
-                transitionBuilder: (child, anim) => FadeTransition(
-                  opacity: anim,
-                  child: SlideTransition(
-                    position: Tween(begin: const Offset(0, 0.08), end: Offset.zero).animate(anim),
-                    child: child,
-                  ),
-                ),
-                child: _testing
-                    ? _TestingCard(key: const ValueKey('testing'), url: _builtUrl)
-                    : _result != null
+                transitionBuilder:
+                    (child, anim) => FadeTransition(
+                      opacity: anim,
+                      child: SlideTransition(
+                        position: Tween(
+                          begin: const Offset(0, 0.08),
+                          end: Offset.zero,
+                        ).animate(anim),
+                        child: child,
+                      ),
+                    ),
+                child:
+                    _testing
+                        ? _TestingCard(
+                          key: const ValueKey('testing'),
+                          url: _builtUrl,
+                        )
+                        : _result != null
                         ? _ResultCard(
-                            key: ValueKey(_result),
-                            result: _result!,
-                            onUseAnyway: _result!.ok ? null : () => _confirmServer(_result!.url),
-                          )
-                        : const SizedBox(key: ValueKey('empty'), width: double.infinity),
+                          key: ValueKey(_result),
+                          result: _result!,
+                          onUseAnyway:
+                              _result!.ok
+                                  ? null
+                                  : () => _confirmServer(_result!.url),
+                        )
+                        : const SizedBox(
+                          key: ValueKey('empty'),
+                          width: double.infinity,
+                        ),
               ),
             ),
           ],
@@ -745,7 +886,11 @@ class _OnboardingPageState extends State<OnboardingPage> {
             delay: const Duration(milliseconds: 250),
             child: Column(
               children: [
-                Text('Tudo pronto!', style: _titleStyle(context), textAlign: TextAlign.center),
+                Text(
+                  'Tudo pronto!',
+                  style: _titleStyle(context),
+                  textAlign: TextAlign.center,
+                ),
                 const SizedBox(height: Gaps.md),
                 Text(
                   _tipo == TipoDeConta.cliente
@@ -759,7 +904,9 @@ class _OnboardingPageState extends State<OnboardingPage> {
                   child: Row(
                     children: [
                       IconBadge(
-                        local ? Icons.router_outlined : Icons.cloud_done_outlined,
+                        local
+                            ? Icons.router_outlined
+                            : Icons.cloud_done_outlined,
                         color: local ? AppColors.servicos : AppColors.clientes,
                         size: 44,
                       ),
@@ -770,14 +917,18 @@ class _OnboardingPageState extends State<OnboardingPage> {
                           children: [
                             Text(
                               local ? 'Rede local · HTTP' : 'Hospedado · HTTPS',
-                              style: context.text.bodySmall?.copyWith(color: Colors.white54),
+                              style: context.text.bodySmall?.copyWith(
+                                color: Colors.white54,
+                              ),
                             ),
                             const SizedBox(height: 2),
                             Text(
                               url.replaceFirst(RegExp(r'^https?://'), ''),
                               maxLines: 2,
                               overflow: TextOverflow.ellipsis,
-                              style: context.text.titleSmall?.copyWith(color: Colors.white),
+                              style: context.text.titleSmall?.copyWith(
+                                color: Colors.white,
+                              ),
                             ),
                           ],
                         ),
@@ -794,7 +945,8 @@ class _OnboardingPageState extends State<OnboardingPage> {
   }
 }
 
-TextStyle? _titleStyle(BuildContext context) => context.text.headlineMedium?.copyWith(
+TextStyle? _titleStyle(BuildContext context) =>
+    context.text.headlineMedium?.copyWith(
       color: Colors.white,
       fontWeight: FontWeight.w800,
       height: 1.15,
@@ -802,9 +954,9 @@ TextStyle? _titleStyle(BuildContext context) => context.text.headlineMedium?.cop
     );
 
 TextStyle? _bodyStyle(BuildContext context) => context.text.bodyLarge?.copyWith(
-      color: Colors.white.withValues(alpha: 0.68),
-      height: 1.45,
-    );
+  color: Colors.white.withValues(alpha: 0.68),
+  height: 1.45,
+);
 
 // =============================================================================
 // Componentes
@@ -846,8 +998,15 @@ class _Backdrop extends StatelessWidget {
             AnimatedAlign(
               duration: duration,
               curve: Curves.easeInOutCubic,
-              alignment: Alignment(alignments[(page + 2) % alignments.length].x * -1, 1.1),
-              child: const _GlowBlob(color: AppColors.accent, size: 300, alpha: 0.14),
+              alignment: Alignment(
+                alignments[(page + 2) % alignments.length].x * -1,
+                1.1,
+              ),
+              child: const _GlowBlob(
+                color: AppColors.accent,
+                size: 300,
+                alpha: 0.14,
+              ),
             ),
           ],
         ),
@@ -868,16 +1027,20 @@ class _GlowBlob extends StatelessWidget {
     return TweenAnimationBuilder<Color?>(
       tween: ColorTween(end: color),
       duration: const Duration(milliseconds: 900),
-      builder: (context, c, _) => Container(
-        width: size,
-        height: size,
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          gradient: RadialGradient(
-            colors: [(c ?? color).withValues(alpha: alpha), (c ?? color).withValues(alpha: 0)],
+      builder:
+          (context, c, _) => Container(
+            width: size,
+            height: size,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              gradient: RadialGradient(
+                colors: [
+                  (c ?? color).withValues(alpha: alpha),
+                  (c ?? color).withValues(alpha: 0),
+                ],
+              ),
+            ),
           ),
-        ),
-      ),
     );
   }
 }
@@ -903,9 +1066,10 @@ class _Dots extends StatelessWidget {
             width: i == index ? 26 : 7,
             height: 7,
             decoration: BoxDecoration(
-              color: i == index
-                  ? color
-                  : i < index
+              color:
+                  i == index
+                      ? color
+                      : i < index
                       ? Colors.white.withValues(alpha: 0.45)
                       : Colors.white.withValues(alpha: 0.15),
               borderRadius: BorderRadius.circular(4),
@@ -932,10 +1096,15 @@ class _Entrance extends StatelessWidget {
       tween: Tween(begin: 0, end: 1),
       duration: total,
       builder: (context, t, child) {
-        final v = Curves.easeOutCubic.transform(((t - start) / (1 - start)).clamp(0.0, 1.0));
+        final v = Curves.easeOutCubic.transform(
+          ((t - start) / (1 - start)).clamp(0.0, 1.0),
+        );
         return Opacity(
           opacity: v,
-          child: Transform.translate(offset: Offset(0, offset * (1 - v)), child: child),
+          child: Transform.translate(
+            offset: Offset(0, offset * (1 - v)),
+            child: child,
+          ),
         );
       },
       child: child,
@@ -982,7 +1151,9 @@ class _GlassCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white.withValues(alpha: 0.06),
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: borderColor ?? Colors.white.withValues(alpha: 0.1)),
+        border: Border.all(
+          color: borderColor ?? Colors.white.withValues(alpha: 0.1),
+        ),
       ),
       child: child,
     );
@@ -1011,7 +1182,12 @@ class _Notice extends StatelessWidget {
           Icon(icon, color: color, size: 20),
           const SizedBox(width: Gaps.sm),
           Expanded(
-            child: Text(text, style: context.text.bodySmall?.copyWith(color: Colors.white.withValues(alpha: 0.85))),
+            child: Text(
+              text,
+              style: context.text.bodySmall?.copyWith(
+                color: Colors.white.withValues(alpha: 0.85),
+              ),
+            ),
           ),
         ],
       ),
@@ -1030,7 +1206,9 @@ class _IntroSlide extends StatelessWidget {
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, c) {
-        final heroSize = math.min(c.maxWidth * 0.78, c.maxHeight * 0.48).clamp(180.0, 340.0);
+        final heroSize = math
+            .min(c.maxWidth * 0.78, c.maxHeight * 0.48)
+            .clamp(180.0, 340.0);
         return SingleChildScrollView(
           padding: const EdgeInsets.symmetric(horizontal: Gaps.xl),
           child: ConstrainedBox(
@@ -1070,8 +1248,12 @@ class _OrbitHero extends StatefulWidget {
   State<_OrbitHero> createState() => _OrbitHeroState();
 }
 
-class _OrbitHeroState extends State<_OrbitHero> with SingleTickerProviderStateMixin {
-  late final AnimationController _spin = AnimationController(vsync: this, duration: const Duration(seconds: 18));
+class _OrbitHeroState extends State<_OrbitHero>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _spin = AnimationController(
+    vsync: this,
+    duration: const Duration(seconds: 18),
+  );
 
   @override
   void didChangeDependencies() {
@@ -1100,10 +1282,14 @@ class _OrbitHeroState extends State<_OrbitHero> with SingleTickerProviderStateMi
       tween: Tween(begin: 0.6, end: 1),
       duration: const Duration(milliseconds: 700),
       curve: Curves.easeOutBack,
-      builder: (context, scale, child) => Transform.scale(
-        scale: scale,
-        child: Opacity(opacity: ((scale - 0.6) / 0.4).clamp(0.0, 1.0), child: child),
-      ),
+      builder:
+          (context, scale, child) => Transform.scale(
+            scale: scale,
+            child: Opacity(
+              opacity: ((scale - 0.6) / 0.4).clamp(0.0, 1.0),
+              child: child,
+            ),
+          ),
       child: SizedBox(
         width: s,
         height: s,
@@ -1122,7 +1308,11 @@ class _OrbitHeroState extends State<_OrbitHero> with SingleTickerProviderStateMi
                     height: s * f * 0.92,
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      border: Border.all(color: Colors.white.withValues(alpha: f == 1 ? 0.06 : 0.1)),
+                      border: Border.all(
+                        color: Colors.white.withValues(
+                          alpha: f == 1 ? 0.06 : 0.1,
+                        ),
+                      ),
                     ),
                   ),
                 // Brilho
@@ -1131,7 +1321,12 @@ class _OrbitHeroState extends State<_OrbitHero> with SingleTickerProviderStateMi
                   height: core * 2,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    gradient: RadialGradient(colors: [color.withValues(alpha: 0.4), color.withValues(alpha: 0)]),
+                    gradient: RadialGradient(
+                      colors: [
+                        color.withValues(alpha: 0.4),
+                        color.withValues(alpha: 0),
+                      ],
+                    ),
                   ),
                 ),
                 // Núcleo
@@ -1148,40 +1343,70 @@ class _OrbitHeroState extends State<_OrbitHero> with SingleTickerProviderStateMi
                         colors: [Color.lerp(color, Colors.white, 0.15)!, color],
                       ),
                       boxShadow: [
-                        BoxShadow(color: color.withValues(alpha: 0.5), blurRadius: 32, offset: const Offset(0, 12)),
+                        BoxShadow(
+                          color: color.withValues(alpha: 0.5),
+                          blurRadius: 32,
+                          offset: const Offset(0, 12),
+                        ),
                       ],
                     ),
                     alignment: Alignment.center,
-                    child: widget.slide.useLogo
-                        ? Padding(
-                            padding: EdgeInsets.all(core * 0.18),
-                            child: Image.asset('assets/images/logo.png', fit: BoxFit.contain),
-                          )
-                        : Icon(widget.slide.icon, color: Colors.white, size: core * 0.5),
+                    child:
+                        widget.slide.useLogo
+                            ? Padding(
+                              padding: EdgeInsets.all(core * 0.18),
+                              child: Image.asset(
+                                'assets/images/logo.png',
+                                fit: BoxFit.contain,
+                              ),
+                            )
+                            : Icon(
+                              widget.slide.icon,
+                              color: Colors.white,
+                              size: core * 0.5,
+                            ),
                   ),
                 ),
                 // Satélites
                 for (var i = 0; i < widget.slide.orbit.length; i++)
-                  Builder(builder: (context) {
-                    final a = t + i * 2 * math.pi / widget.slide.orbit.length - math.pi / 2;
-                    final chip = s * 0.17;
-                    return Transform.translate(
-                      offset: Offset(math.cos(a) * orbitR, math.sin(a) * orbitR * 0.92),
-                      child: Container(
-                        width: chip,
-                        height: chip,
-                        decoration: BoxDecoration(
-                          color: const Color(0xFF262A45),
-                          borderRadius: BorderRadius.circular(chip * 0.32),
-                          border: Border.all(color: Colors.white.withValues(alpha: 0.12)),
-                          boxShadow: [
-                            BoxShadow(color: Colors.black.withValues(alpha: 0.25), blurRadius: 16, offset: const Offset(0, 6)),
-                          ],
+                  Builder(
+                    builder: (context) {
+                      final a =
+                          t +
+                          i * 2 * math.pi / widget.slide.orbit.length -
+                          math.pi / 2;
+                      final chip = s * 0.17;
+                      return Transform.translate(
+                        offset: Offset(
+                          math.cos(a) * orbitR,
+                          math.sin(a) * orbitR * 0.92,
                         ),
-                        child: Icon(widget.slide.orbit[i], color: Colors.white.withValues(alpha: 0.9), size: chip * 0.46),
-                      ),
-                    );
-                  }),
+                        child: Container(
+                          width: chip,
+                          height: chip,
+                          decoration: BoxDecoration(
+                            color: const Color(0xFF262A45),
+                            borderRadius: BorderRadius.circular(chip * 0.32),
+                            border: Border.all(
+                              color: Colors.white.withValues(alpha: 0.12),
+                            ),
+                            boxShadow: [
+                              BoxShadow(
+                                color: Colors.black.withValues(alpha: 0.25),
+                                blurRadius: 16,
+                                offset: const Offset(0, 6),
+                              ),
+                            ],
+                          ),
+                          child: Icon(
+                            widget.slide.orbit[i],
+                            color: Colors.white.withValues(alpha: 0.9),
+                            size: chip * 0.46,
+                          ),
+                        ),
+                      );
+                    },
+                  ),
               ],
             );
           },
@@ -1226,15 +1451,25 @@ class _ModeCard extends StatelessWidget {
         duration: const Duration(milliseconds: 250),
         curve: Curves.easeOutCubic,
         decoration: BoxDecoration(
-          color: selected ? color.withValues(alpha: 0.14) : Colors.white.withValues(alpha: 0.05),
+          color:
+              selected
+                  ? color.withValues(alpha: 0.14)
+                  : Colors.white.withValues(alpha: 0.05),
           borderRadius: BorderRadius.circular(22),
           border: Border.all(
             color: selected ? color : Colors.white.withValues(alpha: 0.1),
             width: selected ? 1.8 : 1,
           ),
-          boxShadow: selected
-              ? [BoxShadow(color: color.withValues(alpha: 0.25), blurRadius: 24, offset: const Offset(0, 8))]
-              : const [],
+          boxShadow:
+              selected
+                  ? [
+                    BoxShadow(
+                      color: color.withValues(alpha: 0.25),
+                      blurRadius: 24,
+                      offset: const Offset(0, 8),
+                    ),
+                  ]
+                  : const [],
         ),
         child: Material(
           type: MaterialType.transparency,
@@ -1260,11 +1495,19 @@ class _ModeCard extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(title, style: context.text.titleMedium?.copyWith(color: Colors.white)),
+                        Text(
+                          title,
+                          style: context.text.titleMedium?.copyWith(
+                            color: Colors.white,
+                          ),
+                        ),
                         const SizedBox(height: Gaps.xs),
                         Text(
                           text,
-                          style: context.text.bodySmall?.copyWith(color: Colors.white.withValues(alpha: 0.6), height: 1.4),
+                          style: context.text.bodySmall?.copyWith(
+                            color: Colors.white.withValues(alpha: 0.6),
+                            height: 1.4,
+                          ),
                         ),
                         const SizedBox(height: Gaps.md),
                         Wrap(
@@ -1272,7 +1515,11 @@ class _ModeCard extends StatelessWidget {
                           runSpacing: Gaps.xs,
                           children: [
                             _Pill(icon: badgeIcon, text: badge, color: color),
-                            _Pill(icon: Icons.link_rounded, text: example, color: Colors.white54),
+                            _Pill(
+                              icon: Icons.link_rounded,
+                              text: example,
+                              color: Colors.white54,
+                            ),
                           ],
                         ),
                       ],
@@ -1286,9 +1533,19 @@ class _ModeCard extends StatelessWidget {
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
                       color: selected ? color : Colors.transparent,
-                      border: Border.all(color: selected ? color : Colors.white30, width: 2),
+                      border: Border.all(
+                        color: selected ? color : Colors.white30,
+                        width: 2,
+                      ),
                     ),
-                    child: selected ? const Icon(Icons.check_rounded, size: 16, color: Colors.white) : null,
+                    child:
+                        selected
+                            ? const Icon(
+                              Icons.check_rounded,
+                              size: 16,
+                              color: Colors.white,
+                            )
+                            : null,
                   ),
                 ],
               ),
@@ -1320,7 +1577,12 @@ class _Pill extends StatelessWidget {
         children: [
           Icon(icon, size: 13, color: color),
           const SizedBox(width: 4),
-          Text(text, style: context.text.labelSmall?.copyWith(color: Colors.white.withValues(alpha: 0.75))),
+          Text(
+            text,
+            style: context.text.labelSmall?.copyWith(
+              color: Colors.white.withValues(alpha: 0.75),
+            ),
+          ),
         ],
       ),
     );
@@ -1346,17 +1608,26 @@ class _ModeSwitch extends StatelessWidget {
             duration: const Duration(milliseconds: 220),
             padding: const EdgeInsets.symmetric(vertical: 10),
             decoration: BoxDecoration(
-              color: selected ? Colors.white.withValues(alpha: 0.12) : Colors.transparent,
+              color:
+                  selected
+                      ? Colors.white.withValues(alpha: 0.12)
+                      : Colors.transparent,
               borderRadius: BorderRadius.circular(12),
             ),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Icon(icon, size: 16, color: selected ? Colors.white : Colors.white54),
+                Icon(
+                  icon,
+                  size: 16,
+                  color: selected ? Colors.white : Colors.white54,
+                ),
                 const SizedBox(width: 6),
                 Text(
                   label,
-                  style: context.text.labelLarge?.copyWith(color: selected ? Colors.white : Colors.white54),
+                  style: context.text.labelLarge?.copyWith(
+                    color: selected ? Colors.white : Colors.white54,
+                  ),
                 ),
               ],
             ),
@@ -1398,13 +1669,18 @@ class _TestingCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Testando conexão…', style: context.text.titleSmall?.copyWith(color: Colors.white)),
+                Text(
+                  'Testando conexão…',
+                  style: context.text.titleSmall?.copyWith(color: Colors.white),
+                ),
                 const SizedBox(height: 2),
                 Text(
                   url,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: context.text.bodySmall?.copyWith(color: Colors.white54),
+                  style: context.text.bodySmall?.copyWith(
+                    color: Colors.white54,
+                  ),
                 ),
               ],
             ),
@@ -1424,8 +1700,10 @@ class _Radar extends StatefulWidget {
 }
 
 class _RadarState extends State<_Radar> with SingleTickerProviderStateMixin {
-  late final AnimationController _c = AnimationController(vsync: this, duration: const Duration(milliseconds: 1600))
-    ..repeat();
+  late final AnimationController _c = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 1600),
+  )..repeat();
 
   @override
   void dispose() {
@@ -1440,24 +1718,36 @@ class _RadarState extends State<_Radar> with SingleTickerProviderStateMixin {
       height: 44,
       child: AnimatedBuilder(
         animation: _c,
-        builder: (context, _) => Stack(
-          alignment: Alignment.center,
-          children: [
-            for (var i = 0; i < 2; i++)
-              Builder(builder: (context) {
-                final v = (_c.value + i * 0.5) % 1;
-                return Container(
-                  width: 16 + 28 * v,
-                  height: 16 + 28 * v,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    border: Border.all(color: AppColors.accent.withValues(alpha: (1 - v) * 0.8), width: 2),
+        builder:
+            (context, _) => Stack(
+              alignment: Alignment.center,
+              children: [
+                for (var i = 0; i < 2; i++)
+                  Builder(
+                    builder: (context) {
+                      final v = (_c.value + i * 0.5) % 1;
+                      return Container(
+                        width: 16 + 28 * v,
+                        height: 16 + 28 * v,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          border: Border.all(
+                            color: AppColors.accent.withValues(
+                              alpha: (1 - v) * 0.8,
+                            ),
+                            width: 2,
+                          ),
+                        ),
+                      );
+                    },
                   ),
-                );
-              }),
-            const Icon(Icons.wifi_tethering_rounded, color: AppColors.accent, size: 20),
-          ],
-        ),
+                const Icon(
+                  Icons.wifi_tethering_rounded,
+                  color: AppColors.accent,
+                  size: 20,
+                ),
+              ],
+            ),
       ),
     );
   }
@@ -1484,12 +1774,21 @@ class _ResultCard extends StatelessWidget {
                 tween: Tween(begin: 0, end: 1),
                 duration: const Duration(milliseconds: 500),
                 curve: Curves.elasticOut,
-                builder: (context, v, child) => Transform.scale(scale: v, child: child),
+                builder:
+                    (context, v, child) =>
+                        Transform.scale(scale: v, child: child),
                 child: Container(
                   width: 40,
                   height: 40,
-                  decoration: BoxDecoration(color: color.withValues(alpha: 0.18), shape: BoxShape.circle),
-                  child: Icon(result.ok ? Icons.check_rounded : Icons.close_rounded, color: color, size: 24),
+                  decoration: BoxDecoration(
+                    color: color.withValues(alpha: 0.18),
+                    shape: BoxShape.circle,
+                  ),
+                  child: Icon(
+                    result.ok ? Icons.check_rounded : Icons.close_rounded,
+                    color: color,
+                    size: 24,
+                  ),
                 ),
               ),
               const SizedBox(width: Gaps.md),
@@ -1497,11 +1796,18 @@ class _ResultCard extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(result.title, style: context.text.titleSmall?.copyWith(color: Colors.white)),
+                    Text(
+                      result.title,
+                      style: context.text.titleSmall?.copyWith(
+                        color: Colors.white,
+                      ),
+                    ),
                     const SizedBox(height: 2),
                     Text(
                       result.message,
-                      style: context.text.bodySmall?.copyWith(color: Colors.white.withValues(alpha: 0.7)),
+                      style: context.text.bodySmall?.copyWith(
+                        color: Colors.white.withValues(alpha: 0.7),
+                      ),
                     ),
                   ],
                 ),
@@ -1510,7 +1816,11 @@ class _ResultCard extends StatelessWidget {
           ),
           if (result.ok) ...[
             const SizedBox(height: Gaps.md),
-            _Pill(icon: Icons.link_rounded, text: result.url, color: AppColors.success),
+            _Pill(
+              icon: Icons.link_rounded,
+              text: result.url,
+              color: AppColors.success,
+            ),
           ],
           if (result.tips.isNotEmpty) ...[
             const SizedBox(height: Gaps.md),
@@ -1518,7 +1828,10 @@ class _ResultCard extends StatelessWidget {
             const SizedBox(height: Gaps.md),
             Text(
               'O que verificar',
-              style: context.text.labelMedium?.copyWith(color: Colors.white54, fontWeight: FontWeight.w700),
+              style: context.text.labelMedium?.copyWith(
+                color: Colors.white54,
+                fontWeight: FontWeight.w700,
+              ),
             ),
             const SizedBox(height: Gaps.sm),
             for (final tip in result.tips)
@@ -1532,13 +1845,19 @@ class _ResultCard extends StatelessWidget {
                       child: Container(
                         width: 5,
                         height: 5,
-                        decoration: const BoxDecoration(color: AppColors.accent, shape: BoxShape.circle),
+                        decoration: const BoxDecoration(
+                          color: AppColors.accent,
+                          shape: BoxShape.circle,
+                        ),
                       ),
                     ),
                     Expanded(
                       child: Text(
                         tip,
-                        style: context.text.bodySmall?.copyWith(color: Colors.white.withValues(alpha: 0.8), height: 1.4),
+                        style: context.text.bodySmall?.copyWith(
+                          color: Colors.white.withValues(alpha: 0.8),
+                          height: 1.4,
+                        ),
                       ),
                     ),
                   ],
@@ -1585,7 +1904,12 @@ class _SuccessBurst extends StatelessWidget {
                 height: 110 + 90 * ring,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  border: Border.all(color: AppColors.success.withValues(alpha: 0.5 * (1 - ring)), width: 2),
+                  border: Border.all(
+                    color: AppColors.success.withValues(
+                      alpha: 0.5 * (1 - ring),
+                    ),
+                    width: 2,
+                  ),
                 ),
               ),
               Container(
@@ -1594,7 +1918,10 @@ class _SuccessBurst extends StatelessWidget {
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   gradient: RadialGradient(
-                    colors: [AppColors.success.withValues(alpha: 0.35 * ring), AppColors.success.withValues(alpha: 0)],
+                    colors: [
+                      AppColors.success.withValues(alpha: 0.35 * ring),
+                      AppColors.success.withValues(alpha: 0),
+                    ],
                   ),
                 ),
               ),
@@ -1611,10 +1938,18 @@ class _SuccessBurst extends StatelessWidget {
                       colors: [Color(0xFF34D399), AppColors.success],
                     ),
                     boxShadow: [
-                      BoxShadow(color: AppColors.success.withValues(alpha: 0.45), blurRadius: 32, offset: const Offset(0, 12)),
+                      BoxShadow(
+                        color: AppColors.success.withValues(alpha: 0.45),
+                        blurRadius: 32,
+                        offset: const Offset(0, 12),
+                      ),
                     ],
                   ),
-                  child: const Icon(Icons.check_rounded, color: Colors.white, size: 58),
+                  child: const Icon(
+                    Icons.check_rounded,
+                    color: Colors.white,
+                    size: 58,
+                  ),
                 ),
               ),
             ],
