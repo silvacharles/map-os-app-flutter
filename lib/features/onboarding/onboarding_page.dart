@@ -59,7 +59,7 @@ const _slides = [
   ),
   _Slide(
     icon: Icons.assignment_rounded,
-    color: AppColors.os,
+    color: AppColors.produtos,
     title: 'Ordens de serviço\nna palma da mão',
     text:
         'Abra, acompanhe e atualize OS em campo: status, produtos, serviços, anotações e fotos.',
