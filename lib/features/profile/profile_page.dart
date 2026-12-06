@@ -6,6 +6,7 @@ import '../../app/app_state.dart';
 import '../../core/widgets/ui.dart';
 import '../../data/models/conta.dart';
 import '../../data/repositories/cadastros_repository.dart';
+import '../../l10n/app_localizations.dart';
 import 'seguranca_pages.dart';
 
 class ProfilePage extends StatefulWidget {
@@ -40,14 +41,15 @@ class _ProfilePageState extends State<ProfilePage> {
     if (arquivo == null || !mounted) return;
     final bytes = await arquivo.readAsBytes();
     if (!mounted) return;
-    final ok = await runAction(context, () => context.read<ContaRepository>().trocarFoto(bytes, arquivo.name), success: 'Foto alterada.');
+    final ok = await runAction(context, () => context.read<ContaRepository>().trocarFoto(bytes, arquivo.name), success: AppLocalizations.of(context).adminFotoAlterada);
     if (ok) _recarregar();
   }
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return Scaffold(
-      appBar: AppBar(title: const Text('Meu perfil')),
+      appBar: AppBar(title: Text(l10n.perfilMeuPerfil)),
       body: AsyncView<(Conta, Emitente?)>(
         future: _future,
         onRetry: _recarregar,
@@ -70,71 +72,71 @@ class _ProfilePageState extends State<ProfilePage> {
                         child: InitialsAvatar(u.nome, size: 96, imageUrl: u.fotoUrl),
                       ),
                     ),
-                    if (podeFoto) Center(child: TextButton(onPressed: _trocarFoto, child: const Text('Trocar foto'))),
+                    if (podeFoto) Center(child: TextButton(onPressed: _trocarFoto, child: Text(l10n.contaTrocarFoto))),
                     const SizedBox(height: Gaps.lg),
                     Text(u.nome, style: context.text.headlineSmall, textAlign: TextAlign.center),
                     Text(u.email, style: context.text.bodyMedium?.copyWith(color: context.tokens.muted), textAlign: TextAlign.center),
-                    const SectionHeader('Dados pessoais'),
+                    SectionHeader(l10n.adminDadosPessoais),
                     AppCard(
                       padding: const EdgeInsets.symmetric(horizontal: Gaps.lg, vertical: Gaps.xs),
                       child: Column(
                         children: [
-                          InfoRow(icon: Icons.badge_outlined, label: 'CPF', value: u.cpf),
-                          InfoRow(icon: Icons.phone_outlined, label: 'Telefone', value: u.telefone),
-                          InfoRow(icon: Icons.smartphone_outlined, label: 'Celular', value: u.celular),
+                          InfoRow(icon: Icons.badge_outlined, label: l10n.commonCpf, value: u.cpf),
+                          InfoRow(icon: Icons.phone_outlined, label: l10n.commonTelefone, value: u.telefone),
+                          InfoRow(icon: Icons.smartphone_outlined, label: l10n.commonCelular, value: u.celular),
                           InfoRow(
                             icon: Icons.location_on_outlined,
-                            label: 'Cidade',
+                            label: l10n.formCidade,
                             value: [u.cidade, u.estado].where((s) => s.isNotEmpty).join(' / '),
                           ),
                           InfoRow(
                             icon: Icons.event_available_outlined,
-                            label: 'Acesso válido até',
-                            value: u.dataExpiracao == null || u.dataExpiracao!.year >= 2999 ? 'Sem expiração' : Fmt.date(u.dataExpiracao),
+                            label: l10n.settingsLimiteOffline,
+                            value: u.dataExpiracao == null || u.dataExpiracao!.year >= 2999 ? l10n.adminSemExpiracao : Fmt.date(u.dataExpiracao),
                           ),
                         ],
                       ),
                     ),
                     if (e != null && e.nome.isNotEmpty) ...[
-                      const SectionHeader('Empresa'),
+                      SectionHeader(l10n.adminEmpresa),
                       AppCard(
                         padding: const EdgeInsets.symmetric(horizontal: Gaps.lg, vertical: Gaps.xs),
                         child: Column(
                           children: [
-                            InfoRow(icon: Icons.storefront_outlined, label: 'Razão social', value: e.nome),
-                            InfoRow(icon: Icons.description_outlined, label: 'CNPJ', value: e.cnpj),
-                            InfoRow(icon: Icons.phone_outlined, label: 'Telefone', value: e.telefone),
-                            InfoRow(icon: Icons.mail_outline_rounded, label: 'E-mail', value: e.email),
+                            InfoRow(icon: Icons.storefront_outlined, label: l10n.adminRazaoSocialLabel, value: e.nome),
+                            InfoRow(icon: Icons.description_outlined, label: l10n.commonCnpj, value: e.cnpj),
+                            InfoRow(icon: Icons.phone_outlined, label: l10n.commonTelefone, value: e.telefone),
+                            InfoRow(icon: Icons.mail_outline_rounded, label: l10n.commonEmail, value: e.email),
                             InfoRow(
                               icon: Icons.location_city_outlined,
-                              label: 'Cidade',
+                              label: l10n.formCidade,
                               value: [e.cidade, e.uf].where((s) => s.isNotEmpty).join(' / '),
                             ),
                           ],
                         ),
                       ),
                     ],
-                    const SectionHeader('Segurança'),
+                    SectionHeader(l10n.adminSeguranca),
                     AppCard(
                       padding: EdgeInsets.zero,
                       child: Column(
                         children: [
                           ListTile(
                             leading: const Icon(Icons.password_rounded),
-                            title: const Text('Trocar senha'),
+                            title: Text(l10n.perfilTrocarSenha),
                             trailing: const Icon(Icons.chevron_right_rounded),
                             onTap: () => _abrir(const TrocarSenhaPage()),
                           ),
                           ListTile(
                             leading: Icon(conta.doisFatoresAtivo ? Icons.verified_user_rounded : Icons.shield_outlined, color: conta.doisFatoresAtivo ? AppColors.success : null),
-                            title: const Text('Verificação em duas etapas'),
-                            subtitle: Text(conta.doisFatoresAtivo ? 'Ativa' : (conta.doisFatoresExigido ? 'Exigida pelo seu grupo: ative agora' : 'Desativada')),
+                            title: Text(l10n.common2fa),
+                            subtitle: Text(conta.doisFatoresAtivo ? l10n.perfil2faAtiva : (conta.doisFatoresExigido ? l10n.perfil2faExigidaAgora : l10n.perfil2faDesativada)),
                             trailing: const Icon(Icons.chevron_right_rounded),
                             onTap: () => _abrir(const DoisFatoresPage()),
                           ),
                           ListTile(
                             leading: const Icon(Icons.devices_rounded),
-                            title: const Text('Sessões ativas'),
+                            title: Text(l10n.perfilSessoesAtivas),
                             trailing: const Icon(Icons.chevron_right_rounded),
                             onTap: () => _abrir(const SessoesPage()),
                           ),
@@ -143,7 +145,7 @@ class _ProfilePageState extends State<ProfilePage> {
                     ),
                     const SizedBox(height: Gaps.lg),
                     Text(
-                      'Para alterar nome, e-mail e outros dados pessoais, fale com o administrador do MAP-OS.',
+                      l10n.perfilFaleAdmin,
                       style: context.text.bodySmall,
                       textAlign: TextAlign.center,
                     ),

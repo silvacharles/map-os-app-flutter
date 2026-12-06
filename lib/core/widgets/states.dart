@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:shimmer/shimmer.dart';
 
+import '../../l10n/app_localizations.dart';
 import '../network/api_exception.dart';
 import '../theme/app_theme.dart';
 
@@ -59,12 +60,13 @@ class ErrorView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final offline = error is ApiException && (error as ApiException).isNetwork;
     return EmptyView(
       icon: offline ? Icons.wifi_off_rounded : Icons.error_outline_rounded,
-      title: offline ? 'Sem conexão' : 'Não foi possível carregar',
+      title: offline ? l10n.errorSemConexao : l10n.errorNaoFoiPossivelCarregar,
       message: friendlyError(error),
-      actionLabel: 'Tentar novamente',
+      actionLabel: l10n.actionTentarNovamente,
       onAction: onRetry,
     );
   }

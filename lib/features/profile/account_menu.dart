@@ -5,6 +5,7 @@ import '../../app/app_state.dart';
 import '../../core/config/app_config.dart';
 import '../../core/widgets/ui.dart';
 import '../../data/models/conta.dart';
+import '../../l10n/app_localizations.dart';
 import '../about/about_page.dart';
 import '../agenda/agenda_page.dart';
 import '../settings/settings_page.dart';
@@ -36,11 +37,12 @@ class _AccountSheet extends StatelessWidget {
 
   Future<void> _logout(BuildContext sheet) async {
     Navigator.pop(sheet);
+    final l10n = AppLocalizations.of(parent);
     final ok = await confirmDialog(
       parent,
-      title: 'Sair da conta?',
-      message: 'Você precisará entrar novamente para acessar o app.',
-      confirmLabel: 'Sair',
+      title: l10n.dialogSairDaConta,
+      message: l10n.settingsEntrarNovamente,
+      confirmLabel: l10n.commonSair,
       destructive: true,
     );
     if (ok && parent.mounted) await parent.read<AuthState>().logout();
@@ -48,6 +50,7 @@ class _AccountSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final server = (context.read<AuthState>().serverUrl ?? '').replaceFirst(RegExp(r'^https?://'), '');
     final theme = context.watch<ThemeState>();
 
@@ -87,7 +90,7 @@ class _AccountSheet extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            usuario?.nome ?? 'Minha conta',
+                            usuario?.nome ?? l10n.contaMinha,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: context.text.titleMedium?.copyWith(color: Colors.white),
@@ -147,25 +150,25 @@ class _AccountSheet extends StatelessWidget {
                 children: [
                   _Shortcut(
                     icon: Icons.person_rounded,
-                    label: 'Perfil',
+                    label: l10n.accountPerfil,
                     color: AppColors.clientes,
                     onTap: () => _open(context, const ProfilePage()),
                   ),
                   _Shortcut(
                     icon: Icons.calendar_month_rounded,
-                    label: 'Agenda',
+                    label: l10n.accountAgenda,
                     color: AppColors.garantias,
                     onTap: () => _open(context, const AgendaPage()),
                   ),
                   _Shortcut(
                     icon: Icons.settings_rounded,
-                    label: 'Ajustes',
+                    label: l10n.accountAjustes,
                     color: AppColors.servicos,
                     onTap: () => _open(context, const SettingsPage()),
                   ),
                   _Shortcut(
                     icon: Icons.info_rounded,
-                    label: 'Sobre',
+                    label: l10n.accountSobre,
                     color: AppColors.os,
                     onTap: () => _open(context, const AboutPage()),
                   ),
@@ -180,7 +183,7 @@ class _AccountSheet extends StatelessWidget {
                   children: [
                     Icon(Icons.palette_outlined, color: context.tokens.muted),
                     const SizedBox(width: Gaps.md),
-                    Expanded(child: Text('Aparência', style: context.text.titleSmall)),
+                    Expanded(child: Text(l10n.settingsSecaoAparencia, style: context.text.titleSmall)),
                     _ThemeToggle(mode: theme.mode, onChanged: theme.setMode),
                   ],
                 ),
@@ -193,7 +196,7 @@ class _AccountSheet extends StatelessWidget {
                 child: OutlinedButton.icon(
                   onPressed: () => _logout(context),
                   icon: const Icon(Icons.logout_rounded),
-                  label: const Text('Sair da conta'),
+                  label: Text(l10n.contaSair),
                   style: OutlinedButton.styleFrom(
                     foregroundColor: AppColors.danger,
                     side: BorderSide(color: AppColors.danger.withValues(alpha: 0.4)),
@@ -248,10 +251,11 @@ class _ThemeToggle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const options = [
-      (ThemeMode.system, Icons.brightness_auto_rounded, 'Automático'),
-      (ThemeMode.light, Icons.light_mode_rounded, 'Claro'),
-      (ThemeMode.dark, Icons.dark_mode_rounded, 'Escuro'),
+    final l10n = AppLocalizations.of(context);
+    final options = [
+      (ThemeMode.system, Icons.brightness_auto_rounded, l10n.settingsTemaAutomatico),
+      (ThemeMode.light, Icons.light_mode_rounded, l10n.settingsTemaClaro),
+      (ThemeMode.dark, Icons.dark_mode_rounded, l10n.settingsTemaEscuro),
     ];
     return Container(
       padding: const EdgeInsets.all(3),

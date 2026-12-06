@@ -5,6 +5,7 @@ import '../../core/utils/input_masks.dart';
 import '../../core/widgets/ui.dart';
 import '../../data/models/cliente.dart';
 import '../../data/repositories/cadastros_repository.dart';
+import '../../l10n/app_localizations.dart';
 
 /// Formulário de criação/edição de cliente. Retorna `true` ao salvar.
 class ClienteFormPage extends StatefulWidget {
@@ -49,12 +50,13 @@ class _ClienteFormPageState extends State<ClienteFormPage> {
   }
 
   Future<void> _buscarCep() async {
+    final l10n = AppLocalizations.of(context);
     setState(() => _loadingCep = true);
     final r = await context.read<ClientesRepository>().buscarCep(_cep.text);
     if (!mounted) return;
     setState(() => _loadingCep = false);
     if (r == null) {
-      Toast.error(context, 'CEP não encontrado.');
+      Toast.error(context, l10n.formCepNaoEncontrado);
       return;
     }
     _rua.text = '${r['logradouro'] ?? ''}';
@@ -65,6 +67,7 @@ class _ClienteFormPageState extends State<ClienteFormPage> {
   }
 
   Future<void> _save() async {
+    final l10n = AppLocalizations.of(context);
     if (!_form.currentState!.validate()) return;
     setState(() => _saving = true);
     final cliente = Cliente(
@@ -93,7 +96,7 @@ class _ClienteFormPageState extends State<ClienteFormPage> {
         await repo.create(cliente, senha: _senha.text);
       }
       if (!mounted) return;
-      Toast.success(context, _editing ? 'Cliente atualizado.' : 'Cliente cadastrado.');
+      Toast.success(context, _editing ? l10n.formClienteAtualizado : l10n.formClienteCadastrado);
       Navigator.pop(context, true);
     } catch (e) {
       if (mounted) Toast.error(context, e);
@@ -104,10 +107,11 @@ class _ClienteFormPageState extends State<ClienteFormPage> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return Scaffold(
-      appBar: AppBar(title: Text(_editing ? 'Editar cliente' : 'Novo cliente')),
+      appBar: AppBar(title: Text(_editing ? l10n.clienteEditar : l10n.clienteNovo)),
       bottomNavigationBar: BottomActionBar(
-        child: LoadingButton(label: 'Salvar', icon: Icons.check_rounded, loading: _saving, onPressed: _save),
+        child: LoadingButton(label: l10n.actionSalvar, icon: Icons.check_rounded, loading: _saving, onPressed: _save),
       ),
       body: Form(
         key: _form,
@@ -119,28 +123,28 @@ class _ClienteFormPageState extends State<ClienteFormPage> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   FormSection(
-                    title: 'Identificação',
+                    title: l10n.formIdentificacao,
                     icon: Icons.badge_outlined,
                     children: [
                       SegmentedButton<bool>(
                         showSelectedIcon: false,
-                        segments: const [
-                          ButtonSegment(value: true, label: Text('Pessoa física')),
-                          ButtonSegment(value: false, label: Text('Pessoa jurídica')),
+                        segments: [
+                          ButtonSegment(value: true, label: Text(l10n.commonPessoaFisica)),
+                          ButtonSegment(value: false, label: Text(l10n.commonPessoaJuridica)),
                         ],
                         selected: {_pessoaFisica},
                         onSelectionChanged: (s) => setState(() => _pessoaFisica = s.first),
                       ),
                       AppTextField(
                         controller: _nome,
-                        label: _pessoaFisica ? 'Nome completo' : 'Razão social',
+                        label: _pessoaFisica ? l10n.formNomeCompleto : l10n.commonRazaoSocial,
                         icon: Icons.person_outline_rounded,
                         textCapitalization: TextCapitalization.words,
-                        validator: (v) => Validators.required(v, 'Nome'),
+                        validator: (v) => Validators.required(v, l10n.erroCampoObrigatorio(l10n.commonNome)),
                       ),
                       AppTextField(
                         controller: _documento,
-                        label: _pessoaFisica ? 'CPF' : 'CNPJ',
+                        label: _pessoaFisica ? l10n.commonCpf : l10n.commonCnpj,
                         icon: Icons.numbers_rounded,
                         keyboardType: TextInputType.number,
                         inputFormatters: [PatternMask.cpfCnpj()],
@@ -148,48 +152,48 @@ class _ClienteFormPageState extends State<ClienteFormPage> {
                       SwitchListTile(
                         value: _fornecedor,
                         onChanged: (v) => setState(() => _fornecedor = v),
-                        title: const Text('Também é fornecedor'),
+                        title: Text(l10n.clienteTambemFornecedor),
                         contentPadding: EdgeInsets.zero,
                       ),
                     ],
                   ),
                   const SizedBox(height: Gaps.md),
                   FormSection(
-                    title: 'Contato',
+                    title: l10n.commonContato,
                     icon: Icons.contact_phone_outlined,
                     children: [
                       AppTextField(
                         controller: _celular,
-                        label: 'Celular',
+                        label: l10n.formCelular,
                         icon: Icons.smartphone_outlined,
                         keyboardType: TextInputType.phone,
                         inputFormatters: [PatternMask.phone()],
                       ),
                       AppTextField(
                         controller: _telefone,
-                        label: 'Telefone',
+                        label: l10n.commonTelefone,
                         icon: Icons.phone_outlined,
                         keyboardType: TextInputType.phone,
                         inputFormatters: [PatternMask.phone()],
                       ),
                       AppTextField(
                         controller: _email,
-                        label: 'E-mail',
+                        label: l10n.authEmail,
                         icon: Icons.mail_outline_rounded,
                         keyboardType: TextInputType.emailAddress,
-                        validator: Validators.email,
+                        validator: (v) => Validators.email(v, l10n.errorEmailInvalido),
                       ),
-                      AppTextField(controller: _contato, label: 'Pessoa de contato', icon: Icons.person_pin_outlined),
+                      AppTextField(controller: _contato, label: l10n.formPessoaContato, icon: Icons.person_pin_outlined),
                     ],
                   ),
                   const SizedBox(height: Gaps.md),
                   FormSection(
-                    title: 'Endereço',
+                    title: l10n.commonEndereco,
                     icon: Icons.location_on_outlined,
                     children: [
                       AppTextField(
                         controller: _cep,
-                        label: 'CEP',
+                        label: l10n.commonCep,
                         icon: Icons.markunread_mailbox_outlined,
                         keyboardType: TextInputType.number,
                         inputFormatters: [PatternMask.cep()],
@@ -201,26 +205,26 @@ class _ClienteFormPageState extends State<ClienteFormPage> {
                                 padding: EdgeInsets.all(14),
                                 child: SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2)),
                               )
-                            : IconButton(tooltip: 'Buscar CEP', icon: const Icon(Icons.search_rounded), onPressed: _buscarCep),
+                            : IconButton(tooltip: l10n.formBuscarCep, icon: const Icon(Icons.search_rounded), onPressed: _buscarCep),
                       ),
-                      AppTextField(controller: _rua, label: 'Rua', icon: Icons.signpost_outlined),
+                      AppTextField(controller: _rua, label: l10n.commonRua, icon: Icons.signpost_outlined),
                       Row(
                         children: [
-                          Expanded(flex: 2, child: AppTextField(controller: _numero, label: 'Número')),
+                          Expanded(flex: 2, child: AppTextField(controller: _numero, label: l10n.commonNumero)),
                           const SizedBox(width: Gaps.md),
-                          Expanded(flex: 3, child: AppTextField(controller: _complemento, label: 'Complemento')),
+                          Expanded(flex: 3, child: AppTextField(controller: _complemento, label: l10n.commonComplemento)),
                         ],
                       ),
-                      AppTextField(controller: _bairro, label: 'Bairro'),
+                      AppTextField(controller: _bairro, label: l10n.commonBairro),
                       Row(
                         children: [
-                          Expanded(flex: 4, child: AppTextField(controller: _cidade, label: 'Cidade')),
+                          Expanded(flex: 4, child: AppTextField(controller: _cidade, label: l10n.commonCidade)),
                           const SizedBox(width: Gaps.md),
                           Expanded(
                             flex: 2,
                             child: AppTextField(
                               controller: _estado,
-                              label: 'UF',
+                              label: l10n.commonUf,
                               textCapitalization: TextCapitalization.characters,
                               textInputAction: TextInputAction.done,
                             ),
@@ -231,12 +235,12 @@ class _ClienteFormPageState extends State<ClienteFormPage> {
                   ),
                   const SizedBox(height: Gaps.md),
                   FormSection(
-                    title: 'Área do cliente',
+                    title: l10n.clienteAreaDoCliente,
                     icon: Icons.lock_outline_rounded,
                     children: [
                       AppTextField(
                         controller: _senha,
-                        label: _editing ? 'Nova senha (opcional)' : 'Senha de acesso (opcional)',
+                        label: _editing ? l10n.formNovaSenhaOpcional : l10n.formSenhaAcessoOpcional,
                         icon: Icons.key_outlined,
                         obscure: true,
                       ),

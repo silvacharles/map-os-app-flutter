@@ -7,6 +7,7 @@ import '../../app/app_state.dart';
 import '../../core/widgets/ui.dart';
 import '../../data/models/gestao.dart';
 import '../../data/repositories/gestao_repository.dart';
+import '../../l10n/app_localizations.dart';
 
 class ArquivosPage extends StatefulWidget {
   const ArquivosPage({super.key});
@@ -27,17 +28,18 @@ class _ArquivosPageState extends State<ArquivosPage> {
   }
 
   Future<void> _enviar() async {
+    final l10n = AppLocalizations.of(context);
     final escolha = await FilePicker.pickFiles();
     if (escolha.isEmpty || !mounted) return;
     final arquivo = escolha.single;
     final bytes = await arquivo.readAsBytes();
     if (!mounted) return;
-    final dados = await _pedirDados(context, nome: arquivo.name.replaceFirst(RegExp(r'\.[^.]+$'), ''), titulo: 'Enviar arquivo');
+    final dados = await _pedirDados(context, nome: arquivo.name.replaceFirst(RegExp(r'\.[^.]+$'), ''), titulo: l10n.arquivosEnviar);
     if (dados == null || !mounted) return;
     final ok = await runAction(
       context,
       () => context.read<ArquivosRepository>().enviar(bytes: bytes, nomeDoArquivo: arquivo.name, nome: dados.$1, descricao: dados.$2),
-      success: 'Arquivo enviado.',
+      success: l10n.arquivoEnviado,
     );
     if (ok) _ctrl.refresh();
   }
@@ -49,6 +51,7 @@ class _ArquivosPageState extends State<ArquivosPage> {
   }
 
   Future<void> _acoes(Arquivo a) async {
+    final l10n = AppLocalizations.of(context);
     final perms = context.read<AuthState>().permissions;
     final acao = await showModalBottomSheet<String>(
       context: context,
@@ -59,12 +62,12 @@ class _ArquivosPageState extends State<ArquivosPage> {
           children: [
             ListTile(title: Text(a.nomeDoArquivo), subtitle: Text([a.tamanho, Fmt.date(a.data)].join(' · '))),
             const Divider(height: 1),
-            ListTile(leading: const Icon(Icons.ios_share_rounded), title: const Text('Abrir ou compartilhar'), onTap: () => Navigator.pop(context, 'compartilhar')),
-            if (perms.canEdit('Arquivo')) ListTile(leading: const Icon(Icons.edit_outlined), title: const Text('Renomear'), onTap: () => Navigator.pop(context, 'editar')),
+            ListTile(leading: const Icon(Icons.ios_share_rounded), title: Text(l10n.anexoAbrirCompartilhar), onTap: () => Navigator.pop(context, 'compartilhar')),
+            if (perms.canEdit('Arquivo')) ListTile(leading: const Icon(Icons.edit_outlined), title: Text(l10n.actionRenomear), onTap: () => Navigator.pop(context, 'editar')),
             if (perms.canDelete('Arquivo'))
               ListTile(
                 leading: const Icon(Icons.delete_outline_rounded, color: AppColors.danger),
-                title: const Text('Excluir', style: TextStyle(color: AppColors.danger)),
+                title: Text(l10n.actionExcluir, style: const TextStyle(color: AppColors.danger)),
                 onTap: () => Navigator.pop(context, 'excluir'),
               ),
           ],
@@ -77,30 +80,31 @@ class _ArquivosPageState extends State<ArquivosPage> {
       case 'compartilhar':
         await _compartilhar(a);
       case 'editar':
-        final dados = await _pedirDados(context, nome: a.nome, descricao: a.descricao, titulo: 'Renomear arquivo');
-        if (dados != null && mounted && await runAction(context, () => repo.update(a.id, nome: dados.$1, descricao: dados.$2), success: 'Arquivo salvo.')) _ctrl.refresh();
+        final dados = await _pedirDados(context, nome: a.nome, descricao: a.descricao, titulo: l10n.arquivoRenomearTitulo);
+        if (dados != null && mounted && await runAction(context, () => repo.update(a.id, nome: dados.$1, descricao: dados.$2), success: l10n.arquivoSalvo)) _ctrl.refresh();
       case 'excluir':
-        final ok = await confirmDialog(context, title: 'Excluir ${a.nome}?', message: 'O arquivo é apagado do servidor.', confirmLabel: 'Excluir', destructive: true);
-        if (ok && mounted && await runAction(context, () => repo.delete(a.id), success: 'Arquivo excluído.')) _ctrl.refresh();
+        final ok = await confirmDialog(context, title: l10n.arquivoExcluirMsg(a.nome), message: l10n.arquivoApagadoMsg, confirmLabel: l10n.actionExcluir, destructive: true);
+        if (ok && mounted && await runAction(context, () => repo.delete(a.id), success: l10n.arquivoExcluido)) _ctrl.refresh();
     }
   }
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final podeAdicionar = context.watch<AuthState>().permissions.canAdd('Arquivo');
     return Scaffold(
-      appBar: AppBar(title: const Text('Arquivos')),
-      floatingActionButton: podeAdicionar ? FloatingActionButton.extended(onPressed: _enviar, icon: const Icon(Icons.upload_file_rounded), label: const Text('Enviar')) : null,
+      appBar: AppBar(title: Text(l10n.navArquivos)),
+      floatingActionButton: podeAdicionar ? FloatingActionButton.extended(onPressed: _enviar, icon: const Icon(Icons.upload_file_rounded), label: Text(l10n.actionEnviar)) : null,
       body: PagedListView<Arquivo>(
         controller: _ctrl,
         header: Padding(
           padding: const EdgeInsets.fromLTRB(Gaps.lg, 0, Gaps.lg, Gaps.sm),
-          child: ContentWidthScroll(child: SearchField(hint: 'Buscar arquivo', onChanged: _ctrl.setSearch)),
+          child: ContentWidthScroll(child: SearchField(hint: l10n.arquivosBuscar, onChanged: _ctrl.setSearch)),
         ),
         empty: (buscando) => EmptyView(
           icon: Icons.folder_open_outlined,
-          title: buscando ? 'Nenhum arquivo encontrado' : 'Nenhum arquivo',
-          message: buscando ? 'Tente outro termo de busca.' : 'Guarde contratos, notas e documentos da empresa.',
+          title: buscando ? l10n.emptyNadaEncontrado : l10n.emptyNenhumArquivo,
+          message: buscando ? l10n.clienteTenteOutroTermo : l10n.arquivosEmptyMsg,
         ),
         itemBuilder: (context, a) => AppCard(
           onTap: () => _acoes(a),
@@ -132,27 +136,30 @@ Future<(String, String)?> _pedirDados(BuildContext context, {required String nom
   final descricaoCtrl = TextEditingController(text: descricao);
   return showDialog<(String, String)>(
     context: context,
-    builder: (context) => AlertDialog(
-      title: Text(titulo),
-      content: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          TextField(controller: nomeCtrl, autofocus: true, decoration: const InputDecoration(labelText: 'Nome')),
-          const SizedBox(height: Gaps.md),
-          TextField(controller: descricaoCtrl, decoration: const InputDecoration(labelText: 'Descrição')),
-        ],
-      ),
-      actions: [
-        TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancelar')),
-        FilledButton(
-          onPressed: () {
-            if (nomeCtrl.text.trim().isEmpty) return;
-            Navigator.pop(context, (nomeCtrl.text.trim(), descricaoCtrl.text.trim()));
-          },
-          child: const Text('Salvar'),
+    builder: (context) {
+      final l10n = AppLocalizations.of(context);
+      return AlertDialog(
+        title: Text(titulo),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            TextField(controller: nomeCtrl, autofocus: true, decoration: InputDecoration(labelText: l10n.commonNome)),
+            const SizedBox(height: Gaps.md),
+            TextField(controller: descricaoCtrl, decoration: InputDecoration(labelText: l10n.commonDescricao)),
+          ],
         ),
-      ],
-    ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(context), child: Text(l10n.actionCancelar)),
+          FilledButton(
+            onPressed: () {
+              if (nomeCtrl.text.trim().isEmpty) return;
+              Navigator.pop(context, (nomeCtrl.text.trim(), descricaoCtrl.text.trim()));
+            },
+            child: Text(l10n.actionSalvar),
+          ),
+        ],
+      );
+    },
   ).whenComplete(() {
     nomeCtrl.dispose();
     descricaoCtrl.dispose();

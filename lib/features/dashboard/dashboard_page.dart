@@ -6,6 +6,7 @@ import '../../core/widgets/ui.dart';
 import '../../data/models/catalogo.dart';
 import '../../data/models/conta.dart';
 import '../../data/repositories/cadastros_repository.dart';
+import '../../l10n/app_localizations.dart';
 import '../agenda/agenda_page.dart';
 import '../clientes/cliente_form_page.dart';
 import '../garantias/garantias_pages.dart';
@@ -89,15 +90,16 @@ class _Header extends StatelessWidget {
   final DashboardData? data;
   final VoidCallback onRefresh;
 
-  String get _greeting {
+  String _greeting(AppLocalizations l10n) {
     final h = DateTime.now().hour;
-    if (h < 12) return 'Bom dia';
-    if (h < 18) return 'Boa tarde';
-    return 'Boa noite';
+    if (h < 12) return l10n.saudacaoBomDia;
+    if (h < 18) return l10n.saudacaoBoaTarde;
+    return l10n.saudacaoBoaNoite;
   }
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final firstName = (usuario?.nome ?? '').split(' ').first;
     return Container(
       decoration: const BoxDecoration(
@@ -132,7 +134,7 @@ class _Header extends StatelessWidget {
                           ),
                           const SizedBox(height: 4),
                           Text(
-                            firstName.isEmpty ? '$_greeting!' : '$_greeting, $firstName',
+                            firstName.isEmpty ? '${_greeting(l10n)}!' : '${_greeting(l10n)}, $firstName',
                             style: context.text.headlineSmall?.copyWith(color: Colors.white),
                           ),
                         ],
@@ -160,7 +162,7 @@ class _Header extends StatelessWidget {
                     Expanded(
                       child: _HeaderStat(
                         icon: Icons.autorenew_rounded,
-                        label: 'Em andamento',
+                        label: AppLocalizations.of(context).osEmAndamento,
                         value: data?.osAndamento.length,
                         color: const Color(0xFF60A5FA),
                         onTap: () => ShellScope.of(context)?.goTo(HomeShell.tabOs),
@@ -170,7 +172,7 @@ class _Header extends StatelessWidget {
                     Expanded(
                       child: _HeaderStat(
                         icon: Icons.radio_button_unchecked_rounded,
-                        label: 'Em aberto',
+                        label: AppLocalizations.of(context).osEmAberto,
                         value: data?.osAbertas.length,
                         color: const Color(0xFF4ADE80),
                         onTap: () => ShellScope.of(context)?.goTo(HomeShell.tabOs),
@@ -223,7 +225,7 @@ class _OsQuickSearchState extends State<_OsQuickSearch> {
       style: const TextStyle(color: Colors.white),
       cursorColor: AppColors.accent,
       decoration: InputDecoration(
-        hintText: 'Abrir OS pelo número',
+        hintText: AppLocalizations.of(context).osAbrirPeloNumero,
         hintStyle: TextStyle(color: Colors.white.withValues(alpha: 0.55)),
         prefixIcon: Icon(Icons.tag_rounded, color: Colors.white.withValues(alpha: 0.7)),
         filled: true,
@@ -275,12 +277,12 @@ class _BodyState extends State<_Body> {
     final cols = width >= 900 ? 6 : 3;
 
     final kpis = [
-      (Icons.assignment_rounded, 'Ordens', data.countOs, AppColors.os, () => shell?.goTo(HomeShell.tabOs)),
-      (Icons.people_rounded, 'Clientes', data.clientes, AppColors.clientes, () => shell?.goTo(HomeShell.tabClientes)),
-      (Icons.inventory_2_rounded, 'Produtos', data.produtos, AppColors.produtos, () => shell?.goTo(HomeShell.tabProdutos)),
-      (Icons.handyman_rounded, 'Serviços', data.servicos, AppColors.servicos, _abrir(context, perms.canView('Servico'), const ServicosPage())),
-      (Icons.verified_user_rounded, 'Garantias', data.garantias, AppColors.garantias, _abrir(context, perms.canView('Garantia'), const GarantiasPage())),
-      (Icons.point_of_sale_rounded, 'Vendas', data.vendas, AppColors.vendas, _abrir(context, perms.canView('Venda'), const VendasPage())),
+      (Icons.assignment_rounded, AppLocalizations.of(context).navOrdens, data.countOs, AppColors.os, () => shell?.goTo(HomeShell.tabOs)),
+      (Icons.people_rounded, AppLocalizations.of(context).navClientes, data.clientes, AppColors.clientes, () => shell?.goTo(HomeShell.tabClientes)),
+      (Icons.inventory_2_rounded, AppLocalizations.of(context).navProdutos, data.produtos, AppColors.produtos, () => shell?.goTo(HomeShell.tabProdutos)),
+      (Icons.handyman_rounded, AppLocalizations.of(context).navServicos, data.servicos, AppColors.servicos, _abrir(context, perms.canView('Servico'), const ServicosPage())),
+      (Icons.verified_user_rounded, AppLocalizations.of(context).navGarantias, data.garantias, AppColors.garantias, _abrir(context, perms.canView('Garantia'), const GarantiasPage())),
+      (Icons.point_of_sale_rounded, AppLocalizations.of(context).navVendas, data.vendas, AppColors.vendas, _abrir(context, perms.canView('Venda'), const VendasPage())),
     ];
 
     final actions = [
@@ -540,8 +542,8 @@ class _OsToggle extends StatelessWidget {
       ),
       child: Row(
         children: [
-          option(false, 'Em andamento', andamento),
-          option(true, 'Em aberto', abertas),
+          option(false, AppLocalizations.of(context).osEmAndamento, andamento),
+          option(true, AppLocalizations.of(context).osEmAberto, abertas),
         ],
       ),
     );

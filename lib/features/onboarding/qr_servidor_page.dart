@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 
 import '../../core/config/app_config.dart';
+import '../../l10n/app_localizations.dart';
 
 String? enderecoDoQr(String? conteudo) {
   final texto = (conteudo ?? '').trim();
@@ -39,7 +40,7 @@ class _QrServidorPageState extends State<QrServidorPage> {
         return;
       }
     }
-    setState(() => _aviso = 'Esse QR code não tem o endereço de um MAP-OS.');
+    setState(() => _aviso = AppLocalizations.of(context).qrServidorQrInvalido);
   }
 
   @override
@@ -49,9 +50,9 @@ class _QrServidorPageState extends State<QrServidorPage> {
       appBar: AppBar(
         backgroundColor: Colors.black,
         foregroundColor: Colors.white,
-        title: const Text('Ler QR code do servidor'),
+        title: Text(AppLocalizations.of(context).qrServidorTitulo),
         actions: [
-          IconButton(tooltip: 'Lanterna', icon: const Icon(Icons.flashlight_on_outlined), onPressed: () => _controle.toggleTorch()),
+          IconButton(tooltip: AppLocalizations.of(context).qrServidorLanterna, icon: const Icon(Icons.flashlight_on_outlined), onPressed: () => _controle.toggleTorch()),
         ],
       ),
       body: Stack(
@@ -65,8 +66,8 @@ class _QrServidorPageState extends State<QrServidorPage> {
                 padding: const EdgeInsets.all(24),
                 child: Text(
                   erro.errorCode == MobileScannerErrorCode.permissionDenied
-                      ? 'Permita o uso da câmera nas configurações do aparelho para ler o QR code.'
-                      : 'Não foi possível abrir a câmera.',
+                      ? AppLocalizations.of(context).qrServidorPermissao
+                      : AppLocalizations.of(context).qrServidorErroCam,
                   textAlign: TextAlign.center,
                   style: const TextStyle(color: Colors.white),
                 ),
@@ -88,7 +89,7 @@ class _QrServidorPageState extends State<QrServidorPage> {
             right: 24,
             bottom: 48,
             child: Text(
-              _aviso ?? 'No painel do MAP-OS, abra Configurações › API e aponte a câmera para o QR code.',
+              _aviso ?? AppLocalizations.of(context).qrServidorDica,
               textAlign: TextAlign.center,
               style: const TextStyle(color: Colors.white, fontSize: 15, shadows: [Shadow(blurRadius: 8)]),
             ),

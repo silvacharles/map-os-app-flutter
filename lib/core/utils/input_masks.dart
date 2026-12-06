@@ -54,13 +54,14 @@ class MoneyMask extends TextInputFormatter {
 }
 
 abstract final class Validators {
-  static String? required(String? v, [String label = 'Campo']) =>
-      (v == null || v.trim().isEmpty) ? '$label é obrigatório' : null;
+  static String? required(String? v, String mensagem) =>
+      (v == null || v.trim().isEmpty) ? mensagem : null;
 
-  static String? email(String? v) {
+  static String? email(String? v, String mensagemInvalida) {
     if (v == null || v.trim().isEmpty) return null;
-    return RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(v.trim()) ? null : 'E-mail inválido';
+    return RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(v.trim()) ? null : mensagemInvalida;
   }
 
-  static String? requiredEmail(String? v) => required(v, 'E-mail') ?? email(v);
+  static String? requiredEmail(String? v, String mensagemObrigatoria, String mensagemInvalida) =>
+      required(v, mensagemObrigatoria) ?? email(v, mensagemInvalida);
 }

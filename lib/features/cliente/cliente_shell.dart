@@ -14,6 +14,7 @@ import '../../data/models/conta.dart';
 import '../../data/models/ordem_servico.dart';
 import '../../data/models/venda.dart';
 import '../../data/repositories/area_cliente_repository.dart';
+import '../../l10n/app_localizations.dart';
 import '../os/widgets/os_acoes.dart';
 import '../os/widgets/os_card.dart';
 
@@ -31,6 +32,7 @@ class _ClienteShellState extends State<ClienteShell> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final paginas = [
       _InicioPage(irPara: _irPara),
       const _OrdensPage(),
@@ -43,12 +45,12 @@ class _ClienteShellState extends State<ClienteShell> {
       bottomNavigationBar: NavigationBar(
         selectedIndex: _aba,
         onDestinationSelected: _irPara,
-        destinations: const [
-          NavigationDestination(icon: Icon(Icons.home_outlined), selectedIcon: Icon(Icons.home_rounded), label: 'Início'),
-          NavigationDestination(icon: Icon(Icons.assignment_outlined), selectedIcon: Icon(Icons.assignment_rounded), label: 'Minhas OS'),
-          NavigationDestination(icon: Icon(Icons.shopping_bag_outlined), selectedIcon: Icon(Icons.shopping_bag_rounded), label: 'Compras'),
-          NavigationDestination(icon: Icon(Icons.receipt_long_outlined), selectedIcon: Icon(Icons.receipt_long_rounded), label: 'Cobranças'),
-          NavigationDestination(icon: Icon(Icons.person_outline_rounded), selectedIcon: Icon(Icons.person_rounded), label: 'Conta'),
+        destinations: [
+          NavigationDestination(icon: const Icon(Icons.home_outlined), selectedIcon: const Icon(Icons.home_rounded), label: l10n.navInicio),
+          NavigationDestination(icon: const Icon(Icons.assignment_outlined), selectedIcon: const Icon(Icons.assignment_rounded), label: l10n.osMinhasOs),
+          NavigationDestination(icon: const Icon(Icons.shopping_bag_outlined), selectedIcon: const Icon(Icons.shopping_bag_rounded), label: l10n.clienteCompras),
+          NavigationDestination(icon: const Icon(Icons.receipt_long_outlined), selectedIcon: const Icon(Icons.receipt_long_rounded), label: l10n.navCobrancas),
+          NavigationDestination(icon: const Icon(Icons.person_outline_rounded), selectedIcon: const Icon(Icons.person_rounded), label: l10n.authMinhaConta),
         ],
       ),
     );
@@ -85,6 +87,7 @@ class _InicioPageState extends State<_InicioPage> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final nome = (context.watch<AuthState>().nome ?? '').split(' ').first;
     return Scaffold(
       body: RefreshIndicator(
@@ -107,14 +110,14 @@ class _InicioPageState extends State<_InicioPage> {
                       children: [
                         Row(
                           children: [
-                            Expanded(child: _Atalho(icone: Icons.assignment_rounded, rotulo: 'Minhas OS', valor: p.totalOs, cor: AppColors.os, onTap: () => widget.irPara(1))),
+                            Expanded(child: _Atalho(icone: Icons.assignment_rounded, rotulo: l10n.osMinhasOs, valor: p.totalOs, cor: AppColors.os, onTap: () => widget.irPara(1))),
                             const SizedBox(width: Gaps.sm),
-                            Expanded(child: _Atalho(icone: Icons.shopping_bag_rounded, rotulo: 'Compras', valor: p.totalCompras, cor: AppColors.produtos, onTap: () => widget.irPara(2))),
+                            Expanded(child: _Atalho(icone: Icons.shopping_bag_rounded, rotulo: l10n.clienteCompras, valor: p.totalCompras, cor: AppColors.produtos, onTap: () => widget.irPara(2))),
                             const SizedBox(width: Gaps.sm),
-                            Expanded(child: _Atalho(icone: Icons.receipt_long_rounded, rotulo: 'Cobranças', valor: p.totalCobrancas, cor: AppColors.info, onTap: () => widget.irPara(3))),
+                            Expanded(child: _Atalho(icone: Icons.receipt_long_rounded, rotulo: l10n.navCobrancas, valor: p.totalCobrancas, cor: AppColors.info, onTap: () => widget.irPara(3))),
                           ],
                         ),
-                        SectionHeader('Em andamento', action: p.osEmAndamento > abertas.length ? 'Ver todas' : null, onAction: () => widget.irPara(1)),
+                        SectionHeader(l10n.statusEmAndamento, action: p.osEmAndamento > abertas.length ? l10n.acaoVerTodas : null, onAction: () => widget.irPara(1)),
                         if (abertas.isEmpty)
                           AppCard(
                             padding: const EdgeInsets.all(Gaps.lg),
@@ -122,7 +125,7 @@ class _InicioPageState extends State<_InicioPage> {
                               children: [
                                 const IconBadge(Icons.check_circle_outline_rounded, color: AppColors.success, size: 40),
                                 const SizedBox(width: Gaps.md),
-                                Expanded(child: Text('Nenhum atendimento em andamento. Precisa de algo? Toque em "Abrir nova OS".', style: context.text.bodyMedium)),
+                                Expanded(child: Text(l10n.clienteNenhumAtendimento, style: context.text.bodyMedium)),
                               ],
                             ),
                           )
@@ -132,7 +135,7 @@ class _InicioPageState extends State<_InicioPage> {
                             const SizedBox(height: Gaps.sm),
                           ],
                         if (historico.isNotEmpty) ...[
-                          const SectionHeader('Concluídas recentemente'),
+                          SectionHeader(l10n.clienteConcluidasRecentemente),
                           AppCard(
                             padding: EdgeInsets.zero,
                             child: Column(
@@ -142,8 +145,8 @@ class _InicioPageState extends State<_InicioPage> {
                                   ListTile(
                                     onTap: () => _abrirOs(os.id),
                                     leading: Icon(StatusColors.icon(os.status), color: StatusColors.of(os.status)),
-                                    title: Text(_titulo(os), maxLines: 1, overflow: TextOverflow.ellipsis),
-                                    subtitle: Text('OS #${os.id} · ${os.status}'),
+                                    title: Text(_titulo(os, l10n), maxLines: 1, overflow: TextOverflow.ellipsis),
+                                    subtitle: Text(l10n.osNumeroOsStatus(os.id, os.status)),
                                     trailing: Text(Fmt.money(os.total), style: context.text.titleSmall),
                                   ),
                                 ],
@@ -152,7 +155,7 @@ class _InicioPageState extends State<_InicioPage> {
                           ),
                         ],
                         if (p.ultimasCompras.isNotEmpty) ...[
-                          const SectionHeader('Últimas compras'),
+                          SectionHeader(l10n.clienteUltimasCompras),
                           for (final v in p.ultimasCompras) ...[
                             _CompraCard(venda: v),
                             const SizedBox(height: Gaps.sm),
@@ -178,9 +181,9 @@ class _InicioPageState extends State<_InicioPage> {
 
 bool _encerrada(String status) => const ['Finalizado', 'Faturado', 'Cancelado'].contains(status);
 
-String _titulo(OrdemServico os) {
+String _titulo(OrdemServico os, AppLocalizations l10n) {
   final d = Fmt.plain(os.descricaoProduto);
-  return d.isNotEmpty ? d : 'OS #${os.id}';
+  return d.isNotEmpty ? d : l10n.osNumeroOs(os.id);
 }
 
 class _Cabecalho extends StatelessWidget {
@@ -191,7 +194,9 @@ class _Cabecalho extends StatelessWidget {
   final VoidCallback onNovaOs;
 
   @override
-  Widget build(BuildContext context) => AnnotatedRegion<SystemUiOverlayStyle>(
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return AnnotatedRegion<SystemUiOverlayStyle>(
         value: SystemUiOverlayStyle.light,
         child: Container(
         decoration: const BoxDecoration(
@@ -206,14 +211,10 @@ class _Cabecalho extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(nome.isEmpty ? 'Olá!' : 'Olá, $nome!', style: context.text.headlineSmall?.copyWith(color: Colors.white, fontWeight: FontWeight.w800)),
+                  Text(nome.isEmpty ? l10n.clienteOla : l10n.clienteOlaNome(nome), style: context.text.headlineSmall?.copyWith(color: Colors.white, fontWeight: FontWeight.w800)),
                   const SizedBox(height: Gaps.xs),
                   Text(
-                    switch (emAndamento) {
-                      0 => 'Nenhum atendimento em andamento.',
-                      1 => 'Você tem 1 atendimento em andamento.',
-                      _ => 'Você tem $emAndamento atendimentos em andamento.',
-                    },
+                    l10n.clienteAtendimentos(emAndamento),
                     style: context.text.bodyMedium?.copyWith(color: Colors.white70),
                   ),
                   const SizedBox(height: Gaps.lg),
@@ -221,7 +222,7 @@ class _Cabecalho extends StatelessWidget {
                     onPressed: onNovaOs,
                     style: FilledButton.styleFrom(backgroundColor: AppColors.accent, foregroundColor: AppColors.brandDeep),
                     icon: const Icon(Icons.add_rounded),
-                    label: const Text('Abrir nova OS'),
+                    label: Text(l10n.osAbrirOrdem),
                   ),
                 ],
               ),
@@ -230,6 +231,7 @@ class _Cabecalho extends StatelessWidget {
         ),
         ),
       );
+  }
 }
 
 class _Atalho extends StatelessWidget {
@@ -264,6 +266,7 @@ class _OsEmAndamento extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final cor = StatusColors.of(os.status);
     return AppCard(
       onTap: onTap,
@@ -276,9 +279,9 @@ class _OsEmAndamento extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(_titulo(os), style: context.text.titleSmall, maxLines: 1, overflow: TextOverflow.ellipsis),
+                Text(_titulo(os, l10n), style: context.text.titleSmall, maxLines: 1, overflow: TextOverflow.ellipsis),
                 const SizedBox(height: 2),
-                Text('OS #${os.id} · desde ${Fmt.date(os.dataInicial)}', style: context.text.bodySmall),
+                Text(l10n.osDesde(os.id, Fmt.date(os.dataInicial)), style: context.text.bodySmall),
                 const SizedBox(height: Gaps.sm),
                 StatusChip(os.status, dense: true),
               ],
@@ -322,15 +325,18 @@ class _OrdensPageState extends State<_OrdensPage> {
   }
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-        appBar: AppBar(title: const Text('Minhas OS')),
-        floatingActionButton: FloatingActionButton(onPressed: _novaOs, tooltip: 'Abrir OS', child: const Icon(Icons.add_rounded)),
-        body: PagedListView<OrdemServico>(
-          controller: _ctrl,
-          empty: (_) => const EmptyView(icon: Icons.assignment_outlined, title: 'Nenhuma ordem de serviço', message: 'Quando a assistência abrir uma OS para você, ela aparece aqui.'),
-          itemBuilder: (context, os) => OsCard(os: os, destino: (id) => _OsPage(id: id), onChanged: _ctrl.refresh),
-        ),
-      );
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return Scaffold(
+      appBar: AppBar(title: Text(l10n.osMinhasOs)),
+      floatingActionButton: FloatingActionButton(onPressed: _novaOs, tooltip: l10n.osAbrirOs, child: const Icon(Icons.add_rounded)),
+      body: PagedListView<OrdemServico>(
+        controller: _ctrl,
+        empty: (_) => EmptyView(icon: Icons.assignment_outlined, title: l10n.emptyNenhumaOs, message: l10n.clienteQuandoAssistenciaAbrir),
+        itemBuilder: (context, os) => OsCard(os: os, destino: (id) => _OsPage(id: id), onChanged: _ctrl.refresh),
+      ),
+    );
+  }
 }
 
 class _NovaOsPage extends StatefulWidget {
@@ -356,12 +362,13 @@ class _NovaOsPageState extends State<_NovaOsPage> {
   }
 
   Future<void> _enviar() async {
+    final l10n = AppLocalizations.of(context);
     if (!_form.currentState!.validate()) return;
     setState(() => _salvando = true);
     try {
       final id = await context.read<AreaClienteRepository>().abrirOs(descricao: _descricao.text.trim(), defeito: _defeito.text.trim(), observacoes: _observacoes.text.trim());
       if (!mounted) return;
-      Toast.success(context, 'OS #$id aberta. A assistência vai entrar em contato.');
+      Toast.success(context, l10n.osAbertaMsg(id));
       Navigator.pop(context, id);
     } catch (e) {
       if (mounted) Toast.error(context, friendlyError(e));
@@ -371,36 +378,39 @@ class _NovaOsPageState extends State<_NovaOsPage> {
   }
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-        appBar: AppBar(title: const Text('Abrir ordem de serviço')),
-        bottomNavigationBar: BottomActionBar(child: LoadingButton(label: 'Enviar', icon: Icons.send_rounded, loading: _salvando, onPressed: _enviar)),
-        body: Form(
-          key: _form,
-          child: ListView(
-            padding: Gaps.pageOf(context),
-            children: [
-              ContentWidth(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    AppTextField(
-                      controller: _descricao,
-                      label: 'Equipamento ou serviço',
-                      maxLines: 2,
-                      textCapitalization: TextCapitalization.sentences,
-                      validator: (v) => (v ?? '').trim().isEmpty ? 'Conte o que precisa de atendimento.' : null,
-                    ),
-                    const SizedBox(height: Gaps.md),
-                    AppTextField(controller: _defeito, label: 'Qual o problema?', maxLines: 3, textCapitalization: TextCapitalization.sentences),
-                    const SizedBox(height: Gaps.md),
-                    AppTextField(controller: _observacoes, label: 'Observações', maxLines: 3, textCapitalization: TextCapitalization.sentences),
-                  ],
-                ),
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return Scaffold(
+      appBar: AppBar(title: Text(l10n.osAbrirOrdem)),
+      bottomNavigationBar: BottomActionBar(child: LoadingButton(label: l10n.actionEnviar, icon: Icons.send_rounded, loading: _salvando, onPressed: _enviar)),
+      body: Form(
+        key: _form,
+        child: ListView(
+          padding: Gaps.pageOf(context),
+          children: [
+            ContentWidth(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  AppTextField(
+                    controller: _descricao,
+                    label: l10n.osEquipamentoServico,
+                    maxLines: 2,
+                    textCapitalization: TextCapitalization.sentences,
+                    validator: (v) => (v ?? '').trim().isEmpty ? l10n.formConteAtendimento : null,
+                  ),
+                  const SizedBox(height: Gaps.md),
+                  AppTextField(controller: _defeito, label: l10n.osQualProblema, maxLines: 3, textCapitalization: TextCapitalization.sentences),
+                  const SizedBox(height: Gaps.md),
+                  AppTextField(controller: _observacoes, label: l10n.commonObservacoes, maxLines: 3, textCapitalization: TextCapitalization.sentences),
+                ],
               ),
-            ],
-          ),
+            ),
+          ],
         ),
-      );
+      ),
+    );
+  }
 }
 
 class _OsPage extends StatefulWidget {
@@ -417,9 +427,10 @@ class _OsPageState extends State<_OsPage> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final repo = context.read<AreaClienteRepository>();
     return Scaffold(
-      appBar: AppBar(title: Text('OS #${widget.id}')),
+      appBar: AppBar(title: Text(l10n.osNumeroOs(widget.id))),
       body: AsyncView<OrdemServico>(
         future: _os,
         onRetry: () => setState(() => _os = repo.os(widget.id)),
@@ -437,41 +448,41 @@ class _OsPageState extends State<_OsPage> {
                       children: [
                         Row(children: [StatusChip(os.status), const Spacer(), Text(Fmt.money(os.total), style: context.text.titleLarge)]),
                         const SizedBox(height: Gaps.md),
-                        InfoRow(icon: Icons.event_outlined, label: 'Entrada', value: Fmt.date(os.dataInicial)),
-                        InfoRow(icon: Icons.event_available_outlined, label: 'Previsão', value: Fmt.date(os.dataFinal)),
-                        if (os.garantiaAte != null) InfoRow(icon: Icons.verified_user_outlined, label: 'Garantia até', value: Fmt.date(os.garantiaAte)),
-                        InfoRow(icon: Icons.engineering_outlined, label: 'Técnico', value: os.responsavel),
+                        InfoRow(icon: Icons.event_outlined, label: l10n.commonEntrada, value: Fmt.date(os.dataInicial)),
+                        InfoRow(icon: Icons.event_available_outlined, label: l10n.commonPrevisao, value: Fmt.date(os.dataFinal)),
+                        if (os.garantiaAte != null) InfoRow(icon: Icons.verified_user_outlined, label: l10n.garantiaAte, value: Fmt.date(os.garantiaAte)),
+                        InfoRow(icon: Icons.engineering_outlined, label: l10n.commonTecnico, value: os.responsavel),
                       ],
                     ),
                   ),
                   const SizedBox(height: Gaps.md),
                   if (os.total > 0 && !os.faturado)
                     FilledButton.icon(
-                      onPressed: () => showPixSheet(context, carregar: () => repo.pixDaOs(os.id), titulo: 'Pagar a OS #${os.id}'),
+                      onPressed: () => showPixSheet(context, carregar: () => repo.pixDaOs(os.id), titulo: l10n.clientePagarOs(os.id)),
                       icon: const Icon(Icons.qr_code_2_rounded),
-                      label: const Text('Pagar com PIX'),
+                      label: Text(l10n.cobrancaPagarPix),
                     ),
-                  const SectionHeader('Detalhes'),
+                  SectionHeader(l10n.commonDetalhes),
                   AppCard(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        TextBlock(title: 'Equipamento', text: os.descricaoProduto, icon: Icons.devices_other_outlined),
+                        TextBlock(title: l10n.commonEquipamento, text: os.descricaoProduto, icon: Icons.devices_other_outlined),
                         const Divider(height: Gaps.xl),
-                        TextBlock(title: 'Defeito', text: os.defeito, icon: Icons.report_problem_outlined),
+                        TextBlock(title: l10n.osDefeitoRelatado, text: os.defeito, icon: Icons.report_problem_outlined),
                         if (os.laudoTecnico.isNotEmpty) ...[
                           const Divider(height: Gaps.xl),
-                          TextBlock(title: 'Laudo técnico', text: os.laudoTecnico, icon: Icons.fact_check_outlined),
+                          TextBlock(title: l10n.osLaudoTecnico, text: os.laudoTecnico, icon: Icons.fact_check_outlined),
                         ],
                       ],
                     ),
                   ),
                   if (os.produtos.isNotEmpty || os.servicos.isNotEmpty) ...[
-                    const SectionHeader('Itens'),
+                    SectionHeader(l10n.osItens),
                     _Itens(itens: [...os.produtos, ...os.servicos], desconto: os.valorDoDesconto, total: os.total),
                   ],
                   if (os.anexos.isNotEmpty) ...[
-                    const SectionHeader('Anexos'),
+                    SectionHeader(l10n.osAnexos),
                     Wrap(
                       spacing: Gaps.sm,
                       runSpacing: Gaps.sm,
@@ -479,7 +490,7 @@ class _OsPageState extends State<_OsPage> {
                     ),
                   ],
                   if (os.historico.isNotEmpty) ...[
-                    const SectionHeader('Andamento'),
+                    SectionHeader(l10n.commonAndamento),
                     AppCard(
                       child: Column(
                         children: [
@@ -513,23 +524,26 @@ class _Itens extends StatelessWidget {
   final double total;
 
   @override
-  Widget build(BuildContext context) => AppCard(
-        child: Column(
-          children: [
-            for (final i in itens)
-              ListTile(
-                dense: true,
-                contentPadding: EdgeInsets.zero,
-                title: Text(i.nome),
-                subtitle: Text('${Fmt.number(i.quantidade)} × ${Fmt.money(i.preco)}'),
-                trailing: Text(Fmt.money(i.subTotal)),
-              ),
-            if (desconto > 0) ListTile(dense: true, contentPadding: EdgeInsets.zero, title: const Text('Desconto'), trailing: Text('- ${Fmt.money(desconto)}')),
-            const Divider(),
-            ListTile(dense: true, contentPadding: EdgeInsets.zero, title: const Text('Total'), trailing: Text(Fmt.money(total), style: context.text.titleMedium)),
-          ],
-        ),
-      );
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return AppCard(
+      child: Column(
+        children: [
+          for (final i in itens)
+            ListTile(
+              dense: true,
+              contentPadding: EdgeInsets.zero,
+              title: Text(i.nome),
+              subtitle: Text('${Fmt.number(i.quantidade)} × ${Fmt.money(i.preco)}'),
+              trailing: Text(Fmt.money(i.subTotal)),
+            ),
+          if (desconto > 0) ListTile(dense: true, contentPadding: EdgeInsets.zero, title: Text(l10n.commonDesconto), trailing: Text('- ${Fmt.money(desconto)}')),
+          const Divider(),
+          ListTile(dense: true, contentPadding: EdgeInsets.zero, title: Text(l10n.commonTotal), trailing: Text(Fmt.money(total), style: context.text.titleMedium)),
+        ],
+      ),
+    );
+  }
 }
 
 class _Anexo extends StatelessWidget {
@@ -572,14 +586,17 @@ class _ComprasPageState extends State<_ComprasPage> {
   }
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-        appBar: AppBar(title: const Text('Compras')),
-        body: PagedListView<Venda>(
-          controller: _ctrl,
-          empty: (_) => const EmptyView(icon: Icons.shopping_bag_outlined, title: 'Nenhuma compra', message: 'Suas compras na assistência aparecem aqui.'),
-          itemBuilder: (context, v) => _CompraCard(venda: v),
-        ),
-      );
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return Scaffold(
+      appBar: AppBar(title: Text(l10n.clienteCompras)),
+      body: PagedListView<Venda>(
+        controller: _ctrl,
+        empty: (_) => EmptyView(icon: Icons.shopping_bag_outlined, title: l10n.emptyNenhumaCompra, message: l10n.clienteSuasCompras),
+        itemBuilder: (context, v) => _CompraCard(venda: v),
+      ),
+    );
+  }
 }
 
 class _CompraCard extends StatelessWidget {
@@ -588,7 +605,9 @@ class _CompraCard extends StatelessWidget {
   final Venda venda;
 
   @override
-  Widget build(BuildContext context) => AppCard(
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return AppCard(
         onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => _CompraPage(id: venda.id))),
         padding: const EdgeInsets.all(Gaps.lg),
         child: Row(
@@ -599,7 +618,7 @@ class _CompraCard extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Compra #${venda.id}', style: context.text.titleSmall),
+                  Text(l10n.compraNumero(venda.id), style: context.text.titleSmall),
                   Text(Fmt.date(venda.dataVenda), style: context.text.bodySmall),
                 ],
               ),
@@ -611,6 +630,7 @@ class _CompraCard extends StatelessWidget {
           ],
         ),
       );
+  }
 }
 
 class _CompraPage extends StatelessWidget {
@@ -620,9 +640,10 @@ class _CompraPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final repo = context.read<AreaClienteRepository>();
     return Scaffold(
-      appBar: AppBar(title: Text('Compra #$id')),
+      appBar: AppBar(title: Text(l10n.compraNumero(id))),
       body: AsyncView<Venda>(
         future: repo.compra(id),
         onRetry: () => (context as Element).markNeedsBuild(),
@@ -639,22 +660,22 @@ class _CompraPage extends StatelessWidget {
                       children: [
                         Row(children: [StatusChip(v.status), const Spacer(), Text(Fmt.money(v.total), style: context.text.titleLarge)]),
                         const SizedBox(height: Gaps.md),
-                        InfoRow(icon: Icons.event_outlined, label: 'Data', value: Fmt.date(v.dataVenda)),
-                        if (v.garantiaAte != null) InfoRow(icon: Icons.verified_user_outlined, label: 'Garantia até', value: Fmt.date(v.garantiaAte)),
+                        InfoRow(icon: Icons.event_outlined, label: l10n.commonData, value: Fmt.date(v.dataVenda)),
+                        if (v.garantiaAte != null) InfoRow(icon: Icons.verified_user_outlined, label: l10n.garantiaAte, value: Fmt.date(v.garantiaAte)),
                       ],
                     ),
                   ),
                   const SizedBox(height: Gaps.md),
                   if (v.total > 0 && !v.faturado)
                     FilledButton.icon(
-                      onPressed: () => showPixSheet(context, carregar: () => repo.pixDaCompra(v.id), titulo: 'Pagar a compra #${v.id}'),
+                      onPressed: () => showPixSheet(context, carregar: () => repo.pixDaCompra(v.id), titulo: l10n.clientePagarCompra(v.id)),
                       icon: const Icon(Icons.qr_code_2_rounded),
-                      label: const Text('Pagar com PIX'),
+                      label: Text(l10n.cobrancaPagarPix),
                     ),
-                  const SectionHeader('Produtos'),
+                  SectionHeader(l10n.navProdutos),
                   _Itens(itens: v.produtos, desconto: v.valorDoDesconto, total: v.total),
                   if (v.observacoesCliente.isNotEmpty) ...[
-                    const SectionHeader('Observações'),
+                    SectionHeader(l10n.commonObservacoes),
                     AppCard(child: Text(v.observacoesCliente)),
                   ],
                 ],
@@ -684,33 +705,36 @@ class _CobrancasPageState extends State<_CobrancasPage> {
   }
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-        appBar: AppBar(title: const Text('Cobranças')),
-        body: PagedListView<Cobranca>(
-          controller: _ctrl,
-          empty: (_) => const EmptyView(icon: Icons.receipt_long_outlined, title: 'Nenhuma cobrança', message: 'Boletos e links de pagamento aparecem aqui.'),
-          itemBuilder: (context, c) => AppCard(
-            padding: const EdgeInsets.all(Gaps.lg),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Row(
-                  children: [
-                    Expanded(child: Text(c.origem, style: context.text.titleSmall)),
-                    Text(Fmt.money(c.valor), style: context.text.titleSmall),
-                  ],
-                ),
-                const SizedBox(height: Gaps.xs),
-                Text([c.situacao, if (c.vencimento != null) 'vence ${Fmt.date(c.vencimento)}', c.formaPagamento].where((s) => s.isNotEmpty).join(' · '), style: context.text.bodySmall),
-                if (!c.paga && c.link.isNotEmpty) ...[
-                  const SizedBox(height: Gaps.md),
-                  OutlinedButton.icon(onPressed: () => Launch.url(c.link), icon: const Icon(Icons.open_in_new_rounded), label: const Text('Abrir para pagar')),
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return Scaffold(
+      appBar: AppBar(title: Text(l10n.navCobrancas)),
+      body: PagedListView<Cobranca>(
+        controller: _ctrl,
+        empty: (_) => EmptyView(icon: Icons.receipt_long_outlined, title: l10n.emptyNenhumaCobranca, message: l10n.cobrancasEmptyMsg),
+        itemBuilder: (context, c) => AppCard(
+          padding: const EdgeInsets.all(Gaps.lg),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Row(
+                children: [
+                  Expanded(child: Text(c.origem, style: context.text.titleSmall)),
+                  Text(Fmt.money(c.valor), style: context.text.titleSmall),
                 ],
+              ),
+              const SizedBox(height: Gaps.xs),
+              Text([c.situacao, if (c.vencimento != null) l10n.cobrancaVence(Fmt.date(c.vencimento)), c.formaPagamento].where((s) => s.isNotEmpty).join(' · '), style: context.text.bodySmall),
+              if (!c.paga && c.link.isNotEmpty) ...[
+                const SizedBox(height: Gaps.md),
+                OutlinedButton.icon(onPressed: () => Launch.url(c.link), icon: const Icon(Icons.open_in_new_rounded), label: Text(l10n.cobrancaAbrirParaPagar)),
               ],
-            ),
+            ],
           ),
         ),
-      );
+      ),
+    );
+  }
 }
 
 class _ContaPage extends StatefulWidget {
@@ -726,74 +750,78 @@ class _ContaPageState extends State<_ContaPage> {
   void _recarregar() => setState(() => _cliente = context.read<AreaClienteRepository>().conta());
 
   Future<void> _sair() async {
-    final ok = await confirmDialog(context, title: 'Sair da conta?', message: 'Você vai precisar entrar de novo.', confirmLabel: 'Sair');
+    final l10n = AppLocalizations.of(context);
+    final ok = await confirmDialog(context, title: l10n.dialogSairDaConta, message: l10n.clienteSairMsg, confirmLabel: l10n.commonSair);
     if (ok && mounted) await context.read<AuthState>().logout();
   }
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-        appBar: AppBar(title: const Text('Minha conta')),
-        body: AsyncView<Cliente>(
-          future: _cliente,
-          onRetry: _recarregar,
-          builder: (context, c) => ListView(
-            padding: Gaps.pageOf(context),
-            children: [
-              ContentWidth(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Center(child: InitialsAvatar(c.nome, size: 80)),
-                    const SizedBox(height: Gaps.md),
-                    Text(c.nome, style: context.text.headlineSmall, textAlign: TextAlign.center),
-                    Text(c.email, textAlign: TextAlign.center),
-                    const SectionHeader('Dados'),
-                    AppCard(
-                      padding: const EdgeInsets.symmetric(horizontal: Gaps.lg, vertical: Gaps.xs),
-                      child: Column(
-                        children: [
-                          InfoRow(icon: Icons.badge_outlined, label: 'CPF/CNPJ', value: c.documento),
-                          InfoRow(icon: Icons.phone_outlined, label: 'Telefone', value: c.telefone),
-                          InfoRow(icon: Icons.smartphone_outlined, label: 'Celular', value: c.celular),
-                          InfoRow(icon: Icons.location_on_outlined, label: 'Endereço', value: c.enderecoCompleto),
-                        ],
-                      ),
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return Scaffold(
+      appBar: AppBar(title: Text(l10n.authMinhaConta)),
+      body: AsyncView<Cliente>(
+        future: _cliente,
+        onRetry: _recarregar,
+        builder: (context, c) => ListView(
+          padding: Gaps.pageOf(context),
+          children: [
+            ContentWidth(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Center(child: InitialsAvatar(c.nome, size: 80)),
+                  const SizedBox(height: Gaps.md),
+                  Text(c.nome, style: context.text.headlineSmall, textAlign: TextAlign.center),
+                  Text(c.email, textAlign: TextAlign.center),
+                  SectionHeader(l10n.commonDados),
+                  AppCard(
+                    padding: const EdgeInsets.symmetric(horizontal: Gaps.lg, vertical: Gaps.xs),
+                    child: Column(
+                      children: [
+                        InfoRow(icon: Icons.badge_outlined, label: l10n.commonCpfCnpj, value: c.documento),
+                        InfoRow(icon: Icons.phone_outlined, label: l10n.commonTelefone, value: c.telefone),
+                        InfoRow(icon: Icons.smartphone_outlined, label: l10n.formCelular, value: c.celular),
+                        InfoRow(icon: Icons.location_on_outlined, label: l10n.commonEndereco, value: c.enderecoCompleto),
+                      ],
                     ),
-                    const SizedBox(height: Gaps.md),
-                    AppCard(
-                      padding: EdgeInsets.zero,
-                      child: Column(
-                        children: [
-                          ListTile(
-                            leading: const Icon(Icons.edit_outlined),
-                            title: const Text('Editar meus dados'),
-                            trailing: const Icon(Icons.chevron_right_rounded),
-                            onTap: () async {
-                              final salvou = await Navigator.push<bool>(context, MaterialPageRoute(builder: (_) => _EditarContaPage(cliente: c)));
-                              if (salvou == true) _recarregar();
-                            },
-                          ),
-                          ListTile(
-                            leading: const Icon(Icons.devices_rounded),
-                            title: const Text('Sessões ativas'),
-                            trailing: const Icon(Icons.chevron_right_rounded),
-                            onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const _SessoesClientePage())),
-                          ),
-                          ListTile(
-                            leading: const Icon(Icons.logout_rounded, color: AppColors.danger),
-                            title: const Text('Sair', style: TextStyle(color: AppColors.danger)),
-                            onTap: _sair,
-                          ),
-                        ],
-                      ),
+                  ),
+                  const SizedBox(height: Gaps.md),
+                  AppCard(
+                    padding: EdgeInsets.zero,
+                    child: Column(
+                      children: [
+                        ListTile(
+                          leading: const Icon(Icons.edit_outlined),
+                          title: Text(l10n.perfilEditarDados),
+                          trailing: const Icon(Icons.chevron_right_rounded),
+                          onTap: () async {
+                            final salvou = await Navigator.push<bool>(context, MaterialPageRoute(builder: (_) => _EditarContaPage(cliente: c)));
+                            if (salvou == true) _recarregar();
+                          },
+                        ),
+                        ListTile(
+                          leading: const Icon(Icons.devices_rounded),
+                          title: Text(l10n.perfilSessaoAtivas),
+                          trailing: const Icon(Icons.chevron_right_rounded),
+                          onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const _SessoesClientePage())),
+                        ),
+                        ListTile(
+                          leading: const Icon(Icons.logout_rounded, color: AppColors.danger),
+                          title: Text(l10n.commonSair, style: const TextStyle(color: AppColors.danger)),
+                          onTap: _sair,
+                        ),
+                      ],
                     ),
-                  ],
-                ),
+                  ),
+                ],
               ),
-            ],
-          ),
+            ),
+          ],
         ),
-      );
+      ),
+    );
+  }
 }
 
 class _EditarContaPage extends StatefulWidget {
@@ -840,7 +868,7 @@ class _EditarContaPageState extends State<_EditarContaPage> {
         if (_precisaSenhaAtual) 'senha_atual': _senhaAtual.text,
       });
       if (!mounted) return;
-      Toast.success(context, 'Dados salvos.');
+      Toast.success(context, AppLocalizations.of(context).contaDadosSalvos);
       Navigator.pop(context, true);
     } on ApiException catch (e) {
       if (mounted) setState(() => _erros = e.erros);
@@ -862,28 +890,31 @@ class _EditarContaPageState extends State<_EditarContaPage> {
       );
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-        appBar: AppBar(title: const Text('Editar meus dados')),
-        bottomNavigationBar: BottomActionBar(child: LoadingButton(label: 'Salvar', icon: Icons.check_rounded, loading: _salvando, onPressed: _salvar)),
-        body: ListView(
-          padding: Gaps.pageOf(context),
-          children: [
-            ContentWidth(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  _campo(_nome, 'Nome', 'nome'),
-                  _campo(_email, 'E-mail', 'email', teclado: TextInputType.emailAddress),
-                  _campo(_telefone, 'Telefone', 'telefone', teclado: TextInputType.phone),
-                  _campo(_celular, 'Celular', 'celular', teclado: TextInputType.phone),
-                  _campo(_senha, 'Nova senha (opcional)', 'senha', senha: true),
-                  if (_precisaSenhaAtual) _campo(_senhaAtual, 'Senha atual', 'senha_atual', senha: true),
-                ],
-              ),
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return Scaffold(
+      appBar: AppBar(title: Text(l10n.perfilEditarDados)),
+      bottomNavigationBar: BottomActionBar(child: LoadingButton(label: l10n.actionSalvar, icon: Icons.check_rounded, loading: _salvando, onPressed: _salvar)),
+      body: ListView(
+        padding: Gaps.pageOf(context),
+        children: [
+          ContentWidth(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                _campo(_nome, l10n.commonNome, 'nome'),
+                _campo(_email, l10n.authEmail, 'email', teclado: TextInputType.emailAddress),
+                _campo(_telefone, l10n.commonTelefone, 'telefone', teclado: TextInputType.phone),
+                _campo(_celular, l10n.formCelular, 'celular', teclado: TextInputType.phone),
+                _campo(_senha, l10n.formNovaSenhaOpcional, 'senha', senha: true),
+                if (_precisaSenhaAtual) _campo(_senhaAtual, l10n.perfilSenhaAtual, 'senha_atual', senha: true),
+              ],
             ),
-          ],
-        ),
-      );
+          ),
+        ],
+      ),
+    );
+  }
 }
 
 class _SessoesClientePage extends StatefulWidget {
@@ -899,31 +930,34 @@ class _SessoesClientePageState extends State<_SessoesClientePage> {
   void _recarregar() => setState(() => _sessoes = context.read<AreaClienteRepository>().sessoes());
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-        appBar: AppBar(title: const Text('Sessões ativas')),
-        body: AsyncView<List<Sessao>>(
-          future: _sessoes,
-          onRetry: _recarregar,
-          builder: (context, sessoes) => ListView(
-            padding: Gaps.pageOf(context),
-            children: [
-              for (final s in sessoes)
-                ListTile(
-                  leading: Icon(s.atual ? Icons.smartphone_rounded : Icons.devices_other_outlined),
-                  title: Text(s.rotulo),
-                  subtitle: Text([if (s.atual) 'Este aparelho', 'Último uso ${Fmt.dateTime(s.ultimoUso)}'].join(' · ')),
-                  trailing: s.atual
-                      ? null
-                      : IconButton(
-                          icon: const Icon(Icons.logout_rounded),
-                          onPressed: () async {
-                            final ok = await runAction(context, () => context.read<AreaClienteRepository>().encerrarSessao(s.id), success: 'Sessão encerrada.');
-                            if (ok) _recarregar();
-                          },
-                        ),
-                ),
-            ],
-          ),
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return Scaffold(
+      appBar: AppBar(title: Text(l10n.perfilSessaoAtivas)),
+      body: AsyncView<List<Sessao>>(
+        future: _sessoes,
+        onRetry: _recarregar,
+        builder: (context, sessoes) => ListView(
+          padding: Gaps.pageOf(context),
+          children: [
+            for (final s in sessoes)
+              ListTile(
+                leading: Icon(s.atual ? Icons.smartphone_rounded : Icons.devices_other_outlined),
+                title: Text(s.rotulo),
+                subtitle: Text([if (s.atual) l10n.sessaoEsteAparelho, l10n.sessaoUltimoUso(Fmt.dateTime(s.ultimoUso))].join(' · ')),
+                trailing: s.atual
+                    ? null
+                    : IconButton(
+                        icon: const Icon(Icons.logout_rounded),
+                        onPressed: () async {
+                          final ok = await runAction(context, () => context.read<AreaClienteRepository>().encerrarSessao(s.id), success: l10n.sessaoEncerrada);
+                          if (ok) _recarregar();
+                        },
+                      ),
+              ),
+          ],
         ),
-      );
+      ),
+    );
+  }
 }

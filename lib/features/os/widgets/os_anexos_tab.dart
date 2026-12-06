@@ -9,6 +9,7 @@ import 'package:share_plus/share_plus.dart';
 import '../../../core/widgets/ui.dart';
 import '../../../data/models/ordem_servico.dart';
 import '../../../data/repositories/os_repository.dart';
+import '../../../l10n/app_localizations.dart';
 
 class OsAnexosTab extends StatelessWidget {
   const OsAnexosTab({super.key, required this.os, required this.canEdit, required this.onChanged});
@@ -28,12 +29,12 @@ class OsAnexosTab extends StatelessWidget {
           children: [
             ListTile(
               leading: const Icon(Icons.photo_camera_outlined),
-              title: const Text('Tirar foto'),
+              title: Text(AppLocalizations.of(sheet).anexoTirarFoto),
               onTap: () => Navigator.pop(sheet, ImageSource.camera),
             ),
             ListTile(
               leading: const Icon(Icons.photo_library_outlined),
-              title: const Text('Escolher da galeria'),
+              title: Text(AppLocalizations.of(sheet).anexoEscolherGaleria),
               onTap: () => Navigator.pop(sheet, ImageSource.gallery),
             ),
           ],
@@ -46,7 +47,7 @@ class OsAnexosTab extends StatelessWidget {
     try {
       file = await ImagePicker().pickImage(source: source, imageQuality: 82, maxWidth: 2200);
     } catch (e) {
-      if (context.mounted) Toast.error(context, 'Não foi possível acessar a câmera/galeria.');
+      if (context.mounted) Toast.error(context, AppLocalizations.of(context).anexoAcessoNegado);
       return;
     }
     if (file == null || !context.mounted) return;
@@ -57,13 +58,14 @@ class OsAnexosTab extends StatelessWidget {
     final ok = await runAction(
       context,
       () => context.read<OsRepository>().uploadAnexo(os.id, bytes, name),
-      success: 'Anexo enviado.',
+      success: AppLocalizations.of(context).anexoEnviado,
     );
     if (ok) await onChanged();
   }
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final width = MediaQuery.sizeOf(context).width;
     final cols = width >= 900 ? 5 : (width >= 600 ? 4 : 3);
     return ListView(
@@ -74,9 +76,9 @@ class OsAnexosTab extends StatelessWidget {
             padding: const EdgeInsets.only(top: Gaps.xl),
             child: EmptyView(
               icon: Icons.photo_library_outlined,
-              title: 'Nenhum anexo',
-              message: 'Registre fotos do equipamento, peças e do serviço realizado.',
-              actionLabel: canEdit ? 'Adicionar foto' : null,
+              title: l10n.emptyNenhumAnexo,
+              message: l10n.osRegistrarFotos,
+              actionLabel: canEdit ? l10n.anexoAdicionarFoto : null,
               onAction: () => _add(context),
             ),
           )
@@ -112,7 +114,7 @@ class OsAnexosTab extends StatelessWidget {
             OutlinedButton.icon(
               onPressed: () => _add(context),
               icon: const Icon(Icons.add_a_photo_outlined),
-              label: const Text('Adicionar foto'),
+              label: Text(l10n.anexoAdicionarFoto),
             ),
           ],
         ],
@@ -218,23 +220,24 @@ class _AnexoViewerPageState extends State<AnexoViewerPage> {
     final a = _current;
     await runAction(context, () async {
       final bytes = await context.read<OsRepository>().anexoBytes(a.url);
-      await SharePlus.instance.share(ShareParams(files: [XFile.fromData(bytes, name: a.nome, mimeType: _mime(a.nome))], text: 'OS #${widget.os.id}'));
+      await SharePlus.instance.share(ShareParams(files: [XFile.fromData(bytes, name: a.nome, mimeType: _mime(a.nome))], text: AppLocalizations.of(context).osNumeroOs(widget.os.id)));
     });
   }
 
   Future<void> _delete() async {
+    final l10n = AppLocalizations.of(context);
     final ok = await confirmDialog(
       context,
-      title: 'Excluir anexo?',
-      message: 'A imagem será removida da OS.',
-      confirmLabel: 'Excluir',
+      title: l10n.dialogExcluirAnexo,
+      message: l10n.osAnexoRemovidoMsg,
+      confirmLabel: l10n.actionExcluir,
       destructive: true,
     );
     if (!ok || !mounted) return;
     final done = await runAction(
       context,
       () => context.read<OsRepository>().removeAnexo(widget.os.id, _current.id),
-      success: 'Anexo excluído.',
+      success: l10n.anexoExcluido,
     );
     if (done && mounted) {
       Navigator.pop(context);
@@ -255,17 +258,18 @@ class _AnexoViewerPageState extends State<AnexoViewerPage> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final total = widget.os.anexos.length;
     return Scaffold(
       backgroundColor: Colors.black,
       appBar: AppBar(
         backgroundColor: Colors.black,
         foregroundColor: Colors.white,
-        title: Text('${_index + 1} de $total', style: const TextStyle(color: Colors.white, fontSize: 16)),
+        title: Text(l10n.osAnexoContador(_index + 1, total), style: const TextStyle(color: Colors.white, fontSize: 16)),
         actions: [
-          IconButton(tooltip: 'Compartilhar', icon: const Icon(Icons.ios_share_rounded), onPressed: _share),
+          IconButton(tooltip: l10n.actionCompartilhar, icon: const Icon(Icons.ios_share_rounded), onPressed: _share),
           if (widget.canDelete)
-            IconButton(tooltip: 'Excluir', icon: const Icon(Icons.delete_outline_rounded), onPressed: _delete),
+            IconButton(tooltip: l10n.actionExcluir, icon: const Icon(Icons.delete_outline_rounded), onPressed: _delete),
         ],
       ),
       body: PageView.builder(

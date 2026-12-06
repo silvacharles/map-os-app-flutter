@@ -6,6 +6,7 @@ import '../../app/app_state.dart';
 import '../../core/widgets/ui.dart';
 import '../../data/models/gestao.dart';
 import '../../data/repositories/gestao_repository.dart';
+import '../../l10n/app_localizations.dart';
 
 typedef _Linha = Map<String, dynamic>;
 
@@ -37,45 +38,45 @@ class TipoDeRelatorio {
   final bool porPeriodo;
 }
 
-final tiposDeRelatorio = <TipoDeRelatorio>[
+List<TipoDeRelatorio> tiposDeRelatorio(AppLocalizations l10n) => <TipoDeRelatorio>[
   TipoDeRelatorio(
     id: 'os',
-    titulo: 'Ordens de serviço',
+    titulo: l10n.relatorioOs,
     icone: Icons.assignment_outlined,
     cor: AppColors.os,
     permissao: 'rOs',
-    titulo1: (l) => 'OS #${_t(l, 'id_os')} · ${_t(l, 'nome_cliente')}',
+    titulo1: (l) => l10n.relatorioOsLinha(_t(l, 'id_os'), _t(l, 'nome_cliente')),
     detalhe: (l) => '${_t(l, 'status')} · ${_data(l, 'data_inicial')}',
     valor: (l) => _dinheiro(l, 'valor_total'),
   ),
   TipoDeRelatorio(
     id: 'vendas',
-    titulo: 'Vendas',
+    titulo: l10n.relatorioVendas,
     icone: Icons.point_of_sale_outlined,
     cor: AppColors.vendas,
     permissao: 'rVenda',
-    titulo1: (l) => 'Venda #${_t(l, 'id_vendas')} · ${_t(l, 'nome_cliente')}',
+    titulo1: (l) => l10n.relatorioVendaLinha(_t(l, 'id_vendas'), _t(l, 'nome_cliente')),
     detalhe: (l) => [_data(l, 'data_venda'), _t(l, 'nome')].where((s) => s.isNotEmpty).join(' · '),
     valor: (l) => _dinheiro(l, 'valor_total'),
   ),
   TipoDeRelatorio(
     id: 'financeiro',
-    titulo: 'Financeiro',
+    titulo: l10n.finTitulo,
     icone: Icons.account_balance_wallet_outlined,
     cor: AppColors.success,
     permissao: 'rFinanceiro',
     titulo1: (l) => _t(l, 'descricao'),
     detalhe: (l) => [
-      _t(l, 'tipo') == 'receita' ? 'Receita' : 'Despesa',
+      _t(l, 'tipo') == 'receita' ? l10n.finTipoReceitas : l10n.finTipoDespesas,
       _t(l, 'cliente_fornecedor'),
-      'vence ${_data(l, 'data_vencimento')}',
-      _t(l, 'baixado') == '1' ? 'pago' : 'pendente',
+      l10n.cobrancaVence(_data(l, 'data_vencimento')),
+      _t(l, 'baixado') == '1' ? l10n.finSitPagoLabel : l10n.finSitPendenteLabel,
     ].where((s) => s.isNotEmpty).join(' · '),
     valor: (l) => _dinheiro(l, 'valor'),
   ),
   TipoDeRelatorio(
     id: 'clientes',
-    titulo: 'Clientes',
+    titulo: l10n.relatorioClientes,
     icone: Icons.people_outline_rounded,
     cor: AppColors.clientes,
     permissao: 'rCliente',
@@ -84,18 +85,18 @@ final tiposDeRelatorio = <TipoDeRelatorio>[
   ),
   TipoDeRelatorio(
     id: 'produtos',
-    titulo: 'Produtos e estoque',
+    titulo: l10n.relatorioProdutos,
     icone: Icons.inventory_2_outlined,
     cor: AppColors.produtos,
     permissao: 'rProduto',
     porPeriodo: false,
     titulo1: (l) => _t(l, 'descricao'),
-    detalhe: (l) => 'Estoque ${_t(l, 'estoque')} (mínimo ${_t(l, 'estoque_minimo')}) · ${_dinheiro(l, 'valor_estoque')} em estoque',
+    detalhe: (l) => l10n.relatorioEstoque(_t(l, 'estoque'), _t(l, 'estoque_minimo'), _dinheiro(l, 'valor_estoque')),
     valor: (l) => _dinheiro(l, 'preco_venda'),
   ),
   TipoDeRelatorio(
     id: 'servicos',
-    titulo: 'Serviços',
+    titulo: l10n.relatorioServicos,
     icone: Icons.handyman_outlined,
     cor: AppColors.servicos,
     permissao: 'rServico',
@@ -106,12 +107,12 @@ final tiposDeRelatorio = <TipoDeRelatorio>[
   ),
   TipoDeRelatorio(
     id: 'sku',
-    titulo: 'Produtos vendidos por cliente',
+    titulo: l10n.relatorioSku,
     icone: Icons.qr_code_rounded,
     cor: AppColors.garantias,
     permissao: 'rProduto',
     titulo1: (l) => '${_t(l, 'descricao')} × ${_t(l, 'quantidade')}',
-    detalhe: (l) => '${_t(l, 'nome_cliente')} · ${_t(l, 'origem') == 'os' ? 'OS' : 'Venda'} #${_t(l, 'id_relacionado')} · ${_data(l, 'data_ocorrencia')}',
+    detalhe: (l) => '${_t(l, 'nome_cliente')} · ${_t(l, 'origem') == 'os' ? 'OS' : l10n.relatorioOrigemVenda} #${_t(l, 'id_relacionado')} · ${_data(l, 'data_ocorrencia')}',
     valor: (l) => _dinheiro(l, 'preco_total'),
   ),
 ];
@@ -121,12 +122,13 @@ class RelatoriosPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final perms = context.watch<AuthState>().permissions;
-    final tipos = tiposDeRelatorio.where((t) => perms.can(t.permissao)).toList();
+    final tipos = tiposDeRelatorio(l10n).where((t) => perms.can(t.permissao)).toList();
     return Scaffold(
-      appBar: AppBar(title: const Text('Relatórios')),
+      appBar: AppBar(title: Text(l10n.relatorioTitulo)),
       body: tipos.isEmpty
-          ? const EmptyView(icon: Icons.lock_outline_rounded, title: 'Sem acesso a relatórios', message: 'Peça ao administrador a permissão de relatórios.')
+          ? EmptyView(icon: Icons.lock_outline_rounded, title: l10n.relatorioSemAcesso, message: l10n.relatorioSemAcessoMsg)
           : ListView(
               padding: Gaps.pageOf(context),
               children: [
@@ -206,18 +208,19 @@ class _RelatorioPageState extends State<_RelatorioPage> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final t = widget.tipo;
     return Scaffold(
       appBar: AppBar(
         title: Text(t.titulo),
         actions: [
           PopupMenuButton<String>(
-            tooltip: 'Exportar',
+            tooltip: l10n.relatorioExportar,
             icon: const Icon(Icons.ios_share_rounded),
             onSelected: _exportar,
-            itemBuilder: (_) => const [
-              PopupMenuItem(value: 'pdf', child: Text('Exportar PDF')),
-              PopupMenuItem(value: 'xlsx', child: Text('Exportar planilha (XLSX)')),
+            itemBuilder: (_) => [
+              PopupMenuItem(value: 'pdf', child: Text(l10n.relatorioExportarPdf)),
+              PopupMenuItem(value: 'xlsx', child: Text(l10n.relatorioExportarXlsx)),
             ],
           ),
         ],
@@ -239,12 +242,12 @@ class _RelatorioPageState extends State<_RelatorioPage> {
                         OutlinedButton.icon(
                           onPressed: _escolherPeriodo,
                           icon: const Icon(Icons.date_range_rounded),
-                          label: Text('${Fmt.date(_periodo.start)} a ${Fmt.date(_periodo.end)}'),
+                          label: Text(l10n.relatorioPeriodo(Fmt.date(_periodo.start), Fmt.date(_periodo.end))),
                         ),
                       if (t.id == 'produtos')
                         SwitchListTile(
                           contentPadding: EdgeInsets.zero,
-                          title: const Text('Só estoque baixo'),
+                          title: Text(l10n.relatorioSoEstoqueBaixo),
                           value: _estoqueBaixo,
                           onChanged: (v) {
                             _estoqueBaixo = v;
@@ -263,14 +266,14 @@ class _RelatorioPageState extends State<_RelatorioPage> {
                             spacing: Gaps.xl,
                             runSpacing: Gaps.md,
                             children: [
-                              _Total(rotulo: 'Registros', valor: '${r.linhas.length}'),
+                              _Total(rotulo: l10n.relatorioRegistros, valor: '${r.linhas.length}'),
                               for (final e in r.totais.entries.where((e) => e.key != 'quantidade')) _Total(rotulo: _rotulo(e.key), valor: _valorDoTotal(e.key, e.value)),
                             ],
                           ),
                         ),
                         const SizedBox(height: Gaps.md),
                         if (r.linhas.isEmpty)
-                          const EmptyView(icon: Icons.insights_outlined, title: 'Nada neste filtro', message: 'Mude o período ou os filtros.')
+                          EmptyView(icon: Icons.insights_outlined, title: l10n.relatorioNadaFiltro, message: l10n.relatorioMudeFiltro)
                         else
                           AppCard(
                             padding: EdgeInsets.zero,

@@ -6,8 +6,16 @@ import '../../core/network/api_exception.dart';
 import '../../core/widgets/ui.dart';
 import '../../data/models/gestao.dart';
 import '../../data/repositories/gestao_repository.dart';
+import '../../l10n/app_localizations.dart';
 
-const _periodos = [('dia', 'Hoje'), ('semana', 'Semana'), ('mes', 'Este mês'), ('mes_anterior', 'Mês passado'), ('mes_posterior', 'Próximo mês'), ('ano', 'Ano')];
+List<(String, String)> _periodos(AppLocalizations l10n) => [
+      ('dia', l10n.finPeriodoDia),
+      ('semana', l10n.finPeriodoSemana),
+      ('mes', l10n.finPeriodoMes),
+      ('mes_anterior', l10n.finPeriodoMesAnterior),
+      ('mes_posterior', l10n.finPeriodoMesPosterior),
+      ('ano', l10n.finPeriodoAno),
+    ];
 
 class FinanceiroPage extends StatefulWidget {
   const FinanceiroPage({super.key});
@@ -62,10 +70,11 @@ class _FinanceiroPageState extends State<FinanceiroPage> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final podeAdicionar = context.watch<AuthState>().permissions.canAdd('Lancamento');
     return Scaffold(
-      appBar: AppBar(title: const Text('Financeiro')),
-      floatingActionButton: podeAdicionar ? FloatingActionButton.extended(onPressed: _abrir, icon: const Icon(Icons.add_rounded), label: const Text('Lançamento')) : null,
+      appBar: AppBar(title: Text(l10n.finTitulo)),
+      floatingActionButton: podeAdicionar ? FloatingActionButton.extended(onPressed: _abrir, icon: const Icon(Icons.add_rounded), label: Text(l10n.finNovo)) : null,
       body: PagedListView<Lancamento>(
         controller: _ctrl,
         header: Padding(
@@ -81,36 +90,36 @@ class _FinanceiroPageState extends State<FinanceiroPage> {
                     if (r == null) return const SizedBox.shrink();
                     return Row(
                       children: [
-                        Expanded(child: _Valor(rotulo: 'Saldo realizado', valor: r.saldoRealizado, cor: r.saldoRealizado >= 0 ? AppColors.success : AppColors.danger)),
+                        Expanded(child: _Valor(rotulo: l10n.finSaldoRealizado, valor: r.saldoRealizado, cor: r.saldoRealizado >= 0 ? AppColors.success : AppColors.danger)),
                         const SizedBox(width: Gaps.sm),
-                        Expanded(child: _Valor(rotulo: 'A receber', valor: r.aReceber, cor: AppColors.info)),
+                        Expanded(child: _Valor(rotulo: l10n.finAReceber, valor: r.aReceber, cor: AppColors.info)),
                         const SizedBox(width: Gaps.sm),
-                        Expanded(child: _Valor(rotulo: 'A pagar', valor: r.aPagar, cor: AppColors.warning)),
+                        Expanded(child: _Valor(rotulo: l10n.finAPagar, valor: r.aPagar, cor: AppColors.warning)),
                       ],
                     );
                   },
                 ),
                 const SizedBox(height: Gaps.md),
-                SearchField(hint: 'Descrição ou cliente/fornecedor', onChanged: _ctrl.setSearch),
+                SearchField(hint: l10n.finBuscar, onChanged: _ctrl.setSearch),
                 const SizedBox(height: Gaps.sm),
                 Wrap(
                   spacing: Gaps.sm,
                   children: [
-                    _filtro<String>('Período', _periodo, [for (final p in _periodos) (p.$1, p.$2)], (v) => setState(() => _periodo = v ?? 'mes')),
-                    _filtro<String>('Tipo', _tipo, const [(null, 'Receitas e despesas'), ('receita', 'Receitas'), ('despesa', 'Despesas')], (v) => setState(() => _tipo = v)),
-                    _filtro<String>('Situação', _situacao, const [(null, 'Todas as situações'), ('pendente', 'Pendentes'), ('pago', 'Pagos'), ('vencido', 'Vencidos')], (v) => setState(() => _situacao = v)),
+                    _filtro<String>(l10n.finFiltroPeriodo, _periodo, [for (final p in _periodos(l10n)) (p.$1, p.$2)], (v) => setState(() => _periodo = v ?? 'mes')),
+                    _filtro<String>(l10n.finFiltroTipo, _tipo, [(null, l10n.finTipoTodas), ('receita', l10n.finTipoReceitas), ('despesa', l10n.finTipoDespesas)], (v) => setState(() => _tipo = v)),
+                    _filtro<String>(l10n.finFiltroSituacao, _situacao, [(null, l10n.finSitTodas), ('pendente', l10n.finSitPendente), ('pago', l10n.finSitPago), ('vencido', l10n.finSitVencido)], (v) => setState(() => _situacao = v)),
                   ],
                 ),
                 const SizedBox(height: Gaps.sm),
                 Text(
-                  'Receitas ${Fmt.money(_totais.receitas)} · Despesas ${Fmt.money(_totais.despesas)} · Saldo ${Fmt.money(_totais.saldo)}',
+                  l10n.finResumo(Fmt.money(_totais.receitas), Fmt.money(_totais.despesas), Fmt.money(_totais.saldo)),
                   style: context.text.bodySmall,
                 ),
               ],
             ),
           ),
         ),
-        empty: (buscando) => const EmptyView(icon: Icons.account_balance_wallet_outlined, title: 'Nenhum lançamento', message: 'Nada neste período com esses filtros.'),
+        empty: (buscando) => EmptyView(icon: Icons.account_balance_wallet_outlined, title: l10n.finNenhum, message: l10n.finEmptyMsg),
         itemBuilder: (context, l) => _LancamentoCard(lancamento: l, onTap: () => _abrir(l)),
       ),
     );
@@ -145,11 +154,12 @@ class _LancamentoCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final l = lancamento;
     final (rotulo, cor) = switch (l.situacao) {
-      'pago' => ('Pago', AppColors.success),
-      'vencido' => ('Vencido', AppColors.danger),
-      _ => ('Pendente', AppColors.warning),
+      'pago' => (l10n.finSitPagoLabel, AppColors.success),
+      'vencido' => (l10n.finSitVencidoLabel, AppColors.danger),
+      _ => (l10n.finSitPendenteLabel, AppColors.warning),
     };
     return AppCard(
       onTap: onTap,
@@ -164,7 +174,7 @@ class _LancamentoCard extends StatelessWidget {
               children: [
                 Text(l.descricao, style: context.text.titleSmall, maxLines: 1, overflow: TextOverflow.ellipsis),
                 if (l.clienteFornecedor.isNotEmpty) Text(l.clienteFornecedor, maxLines: 1, overflow: TextOverflow.ellipsis),
-                Text(['vence ${Fmt.date(l.vencimento)}', if (l.formaPagamento.isNotEmpty) l.formaPagamento].join(' · '), style: context.text.bodySmall),
+                Text([l10n.cobrancaVence(Fmt.date(l.vencimento)), if (l.formaPagamento.isNotEmpty) l.formaPagamento].join(' · '), style: context.text.bodySmall),
               ],
             ),
           ),
@@ -244,7 +254,7 @@ class _LancamentoFormPageState extends State<LancamentoFormPage> {
       final repo = context.read<LancamentosRepository>();
       _l == null ? await repo.create(dados) : await repo.update(_l!.id, dados);
       if (!mounted) return;
-      Toast.success(context, 'Lançamento salvo.');
+      Toast.success(context, AppLocalizations.of(context).finSalvo);
       Navigator.pop(context, true);
     } on ApiException catch (e) {
       if (mounted) setState(() => _erros = e.erros);
@@ -255,9 +265,9 @@ class _LancamentoFormPageState extends State<LancamentoFormPage> {
   }
 
   Future<void> _excluir() async {
-    final ok = await confirmDialog(context, title: 'Excluir o lançamento?', message: _l!.descricao, confirmLabel: 'Excluir', destructive: true);
+    final ok = await confirmDialog(context, title: AppLocalizations.of(context).finExcluirTitulo, message: _l!.descricao, confirmLabel: AppLocalizations.of(context).actionExcluir, destructive: true);
     if (!ok || !mounted) return;
-    if (await runAction(context, () => context.read<LancamentosRepository>().delete(_l!.id), success: 'Lançamento excluído.') && mounted) Navigator.pop(context, true);
+    if (await runAction(context, () => context.read<LancamentosRepository>().delete(_l!.id), success: AppLocalizations.of(context).finExcluido) && mounted) Navigator.pop(context, true);
   }
 
   Widget _campo(TextEditingController c, String rotulo, String chave, {TextInputType? teclado, int linhas = 1}) => Padding(
@@ -271,7 +281,9 @@ class _LancamentoFormPageState extends State<LancamentoFormPage> {
         ),
       );
 
-  Widget _campoDePessoa(BuildContext context) => RawAutocomplete<({int? clienteId, String nome, String detalhe})>(
+  Widget _campoDePessoa(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return RawAutocomplete<({int? clienteId, String nome, String detalhe})>(
         textEditingController: _pessoa,
         focusNode: _pessoaFoco,
         displayStringForOption: (o) => o.nome,
@@ -295,8 +307,8 @@ class _LancamentoFormPageState extends State<LancamentoFormPage> {
             if (_clienteId != null && texto != _nomeDoCliente) setState(() => _clienteId = null);
           },
           decoration: InputDecoration(
-            labelText: _tipo == 'receita' ? 'Cliente' : 'Fornecedor',
-            helperText: _clienteId != null ? 'Cliente cadastrado' : 'Digite para buscar nos clientes ou escreva um nome livre.',
+            labelText: _tipo == 'receita' ? l10n.finCliente : l10n.commonFornecedor,
+            helperText: _clienteId != null ? l10n.finClienteCadastrado : l10n.finPessoaHelper,
             prefixIcon: Icon(_clienteId != null ? Icons.how_to_reg_rounded : Icons.person_search_outlined),
             errorText: _erros['cliente_fornecedor'] ?? _erros['cliente_id'],
           ),
@@ -325,20 +337,22 @@ class _LancamentoFormPageState extends State<LancamentoFormPage> {
           ),
         ),
       );
+  }
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final perms = context.watch<AuthState>().permissions;
     final podeSalvar = _l == null ? perms.canAdd('Lancamento') : perms.canEdit('Lancamento');
     final dinheiro = const TextInputType.numberWithOptions(decimal: true);
     return Scaffold(
       appBar: AppBar(
-        title: Text(_l == null ? 'Novo lançamento' : 'Lançamento #${_l!.id}'),
+        title: Text(_l == null ? l10n.finNovoTitulo : l10n.finEditarTitulo(_l!.id)),
         actions: [
-          if (_l != null && perms.canDelete('Lancamento')) IconButton(tooltip: 'Excluir', icon: const Icon(Icons.delete_outline_rounded), onPressed: _excluir),
+          if (_l != null && perms.canDelete('Lancamento')) IconButton(tooltip: l10n.actionExcluir, icon: const Icon(Icons.delete_outline_rounded), onPressed: _excluir),
         ],
       ),
-      bottomNavigationBar: podeSalvar ? BottomActionBar(child: LoadingButton(label: 'Salvar', icon: Icons.check_rounded, loading: _salvando, onPressed: _salvar)) : null,
+      bottomNavigationBar: podeSalvar ? BottomActionBar(child: LoadingButton(label: l10n.actionSalvar, icon: Icons.check_rounded, loading: _salvando, onPressed: _salvar)) : null,
       body: ListView(
         padding: Gaps.pageOf(context),
         children: [
@@ -347,29 +361,29 @@ class _LancamentoFormPageState extends State<LancamentoFormPage> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 SegmentedButton<String>(
-                  segments: const [
-                    ButtonSegment(value: 'receita', icon: Icon(Icons.south_west_rounded), label: Text('Receita')),
-                    ButtonSegment(value: 'despesa', icon: Icon(Icons.north_east_rounded), label: Text('Despesa')),
+                  segments: [
+                    ButtonSegment(value: 'receita', icon: const Icon(Icons.south_west_rounded), label: Text(l10n.finReceita)),
+                    ButtonSegment(value: 'despesa', icon: const Icon(Icons.north_east_rounded), label: Text(l10n.finDespesa)),
                   ],
                   selected: {_tipo},
                   onSelectionChanged: (s) => setState(() => _tipo = s.first),
                 ),
                 const SizedBox(height: Gaps.lg),
-                _campo(_descricao, 'Descrição', 'descricao'),
+                _campo(_descricao, l10n.commonDescricao, 'descricao'),
                 Padding(padding: const EdgeInsets.only(bottom: Gaps.md), child: _campoDePessoa(context)),
                 Row(
                   children: [
-                    Expanded(child: _campo(_valor, 'Valor (R\$)', 'valor', teclado: dinheiro)),
+                    Expanded(child: _campo(_valor, l10n.finValor, 'valor', teclado: dinheiro)),
                     const SizedBox(width: Gaps.md),
-                    Expanded(child: _campo(_desconto, 'Desconto (R\$)', 'desconto', teclado: dinheiro)),
+                    Expanded(child: _campo(_desconto, l10n.finDesconto, 'desconto', teclado: dinheiro)),
                   ],
                 ),
-                DateField(label: _l == null && (int.tryParse(_parcelas.text) ?? 1) > 1 ? 'Vencimento da 1ª parcela' : 'Vencimento', value: _vencimento, onChanged: (d) => setState(() => _vencimento = d)),
+                DateField(label: _l == null && (int.tryParse(_parcelas.text) ?? 1) > 1 ? l10n.finVencimentoParcela : l10n.finVencimento, value: _vencimento, onChanged: (d) => setState(() => _vencimento = d)),
                 if (_erros['data_vencimento'] != null) Text(_erros['data_vencimento']!, style: TextStyle(color: context.colors.error)),
                 const SizedBox(height: Gaps.md),
                 DropdownButtonFormField<String>(
                   initialValue: _forma,
-                  decoration: InputDecoration(labelText: 'Forma de pagamento', errorText: _erros['forma_pagamento']),
+                  decoration: InputDecoration(labelText: l10n.finFormaPagamento, errorText: _erros['forma_pagamento']),
                   items: [for (final f in formasDeLancamento) DropdownMenuItem(value: f, child: Text(f))],
                   onChanged: (v) => setState(() => _forma = v),
                 ),
@@ -379,22 +393,22 @@ class _LancamentoFormPageState extends State<LancamentoFormPage> {
                     controller: _parcelas,
                     keyboardType: TextInputType.number,
                     onChanged: (_) => setState(() {}),
-                    decoration: InputDecoration(labelText: 'Parcelas', helperText: 'Mais de uma cria um lançamento por mês.', errorText: _erros['parcelas']),
+                    decoration: InputDecoration(labelText: l10n.finParcelas, helperText: l10n.finParcelasHelper, errorText: _erros['parcelas']),
                   ),
                 ],
                 SwitchListTile(
                   contentPadding: EdgeInsets.zero,
-                  title: Text(_tipo == 'receita' ? 'Recebido' : 'Pago'),
+                  title: Text(_tipo == 'receita' ? l10n.finRecebido : l10n.finSitPagoLabel),
                   value: _pago,
                   onChanged: (v) => setState(() => _pago = v),
                 ),
                 if (_pago) ...[
-                  DateField(label: 'Data do pagamento', value: _dataPagamento, onChanged: (d) => setState(() => _dataPagamento = d)),
+                  DateField(label: l10n.finDataPagamento, value: _dataPagamento, onChanged: (d) => setState(() => _dataPagamento = d)),
                   if (_erros['data_pagamento'] != null) Text(_erros['data_pagamento']!, style: TextStyle(color: context.colors.error)),
                   const SizedBox(height: Gaps.md),
                 ],
-                _campo(_observacoes, 'Observações', 'observacoes', linhas: 3),
-                if (_l?.vendaId != null) Text('Gerado pela venda #${_l!.vendaId}.', style: context.text.bodySmall),
+                _campo(_observacoes, l10n.finObservacoes, 'observacoes', linhas: 3),
+                if (_l?.vendaId != null) Text(l10n.finGeradoVenda(_l!.vendaId!), style: context.text.bodySmall),
               ],
             ),
           ),

@@ -5,6 +5,7 @@ import '../../core/utils/input_masks.dart';
 import '../../core/widgets/ui.dart';
 import '../../data/models/catalogo.dart';
 import '../../data/repositories/cadastros_repository.dart';
+import '../../l10n/app_localizations.dart';
 
 class ServicoFormPage extends StatefulWidget {
   const ServicoFormPage({super.key, this.servico});
@@ -32,6 +33,7 @@ class _ServicoFormPageState extends State<ServicoFormPage> {
   }
 
   Future<void> _save() async {
+    final l10n = AppLocalizations.of(context);
     if (!_form.currentState!.validate()) return;
     setState(() => _saving = true);
     final s = Servico(
@@ -44,7 +46,7 @@ class _ServicoFormPageState extends State<ServicoFormPage> {
     try {
       _s == null ? await repo.create(s) : await repo.update(s);
       if (!mounted) return;
-      Toast.success(context, _s == null ? 'Serviço cadastrado.' : 'Serviço atualizado.');
+      Toast.success(context, _s == null ? l10n.formServicoCadastrado : l10n.formServicoAtualizado);
       Navigator.pop(context, true);
     } catch (e) {
       if (mounted) Toast.error(context, e);
@@ -55,10 +57,11 @@ class _ServicoFormPageState extends State<ServicoFormPage> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return Scaffold(
-      appBar: AppBar(title: Text(_s == null ? 'Novo serviço' : 'Editar serviço')),
+      appBar: AppBar(title: Text(_s == null ? l10n.servicoNovo : l10n.servicoEditar)),
       bottomNavigationBar: BottomActionBar(
-        child: LoadingButton(label: 'Salvar', icon: Icons.check_rounded, loading: _saving, onPressed: _save),
+        child: LoadingButton(label: l10n.actionSalvar, icon: Icons.check_rounded, loading: _saving, onPressed: _save),
       ),
       body: Form(
         key: _form,
@@ -67,27 +70,27 @@ class _ServicoFormPageState extends State<ServicoFormPage> {
           children: [
             ContentWidth(
               child: FormSection(
-                title: 'Serviço',
+                title: l10n.commonServico,
                 icon: Icons.handyman_outlined,
                 children: [
                   AppTextField(
                     controller: _nome,
-                    label: 'Nome',
+                    label: l10n.commonNome,
                     icon: Icons.label_outline_rounded,
                     textCapitalization: TextCapitalization.sentences,
-                    validator: (v) => Validators.required(v, 'Nome'),
+                    validator: (v) => Validators.required(v, l10n.erroCampoObrigatorio(l10n.commonNome)),
                   ),
                   AppTextField(
                     controller: _preco,
-                    label: 'Preço',
+                    label: l10n.commonPreco,
                     icon: Icons.payments_outlined,
                     keyboardType: TextInputType.number,
                     inputFormatters: [MoneyMask()],
-                    validator: (v) => Fmt.parseMoney(v ?? '') <= 0 ? 'Informe o preço' : null,
+                    validator: (v) => Fmt.parseMoney(v ?? '') <= 0 ? l10n.formInformePreco : null,
                   ),
                   AppTextField(
                     controller: _descricao,
-                    label: 'Descrição',
+                    label: l10n.commonDescricao,
                     maxLines: 4,
                     textCapitalization: TextCapitalization.sentences,
                   ),

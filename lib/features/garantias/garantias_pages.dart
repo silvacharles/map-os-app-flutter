@@ -6,6 +6,7 @@ import '../../core/network/api_exception.dart';
 import '../../core/widgets/ui.dart';
 import '../../data/models/gestao.dart';
 import '../../data/repositories/gestao_repository.dart';
+import '../../l10n/app_localizations.dart';
 
 class GarantiasPage extends StatefulWidget {
   const GarantiasPage({super.key});
@@ -32,20 +33,21 @@ class _GarantiasPageState extends State<GarantiasPage> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final podeAdicionar = context.watch<AuthState>().permissions.canAdd('Garantia');
     return Scaffold(
-      appBar: AppBar(title: const Text('Termos de garantia')),
-      floatingActionButton: podeAdicionar ? FloatingActionButton.extended(onPressed: _abrir, icon: const Icon(Icons.add_rounded), label: const Text('Novo termo')) : null,
+      appBar: AppBar(title: Text(l10n.garantiaTitulo)),
+      floatingActionButton: podeAdicionar ? FloatingActionButton.extended(onPressed: _abrir, icon: const Icon(Icons.add_rounded), label: Text(l10n.garantiaNovo)) : null,
       body: PagedListView<TermoDeGarantia>(
         controller: _ctrl,
         header: Padding(
           padding: const EdgeInsets.fromLTRB(Gaps.lg, 0, Gaps.lg, Gaps.sm),
-          child: ContentWidthScroll(child: SearchField(hint: 'Buscar termo', onChanged: _ctrl.setSearch)),
+          child: ContentWidthScroll(child: SearchField(hint: l10n.garantiaBuscar, onChanged: _ctrl.setSearch)),
         ),
         empty: (buscando) => EmptyView(
           icon: Icons.verified_user_outlined,
-          title: buscando ? 'Nenhum termo encontrado' : 'Nenhum termo de garantia',
-          message: buscando ? 'Tente outro termo de busca.' : 'Crie um termo para anexar às OS.',
+          title: buscando ? l10n.garantiaNenhumEncontrado : l10n.garantiaNenhum,
+          message: buscando ? l10n.clienteTenteOutroTermo : l10n.garantiaEmptyMsg,
         ),
         itemBuilder: (context, t) => AppCard(
           onTap: () => _abrir(t),
@@ -58,7 +60,7 @@ class _GarantiasPageState extends State<GarantiasPage> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(t.referencia.isEmpty ? 'Termo #${t.id}' : t.referencia, style: context.text.titleSmall),
+                    Text(t.referencia.isEmpty ? AppLocalizations.of(context).garantiaSemRef(t.id) : t.referencia, style: context.text.titleSmall),
                     Text(Fmt.plain(t.texto), maxLines: 2, overflow: TextOverflow.ellipsis, style: context.text.bodySmall),
                   ],
                 ),
@@ -101,7 +103,7 @@ class _TermoFormPageState extends State<_TermoFormPage> {
     try {
       await context.read<GarantiasRepository>().salvar(widget.termo?.id, referencia: _referencia.text.trim(), texto: textoParaHtml(_texto.text));
       if (!mounted) return;
-      Toast.success(context, 'Termo salvo.');
+      Toast.success(context, AppLocalizations.of(context).garantiaSalvo);
       Navigator.pop(context, true);
     } on ApiException catch (e) {
       if (mounted) setState(() => _erros = e.erros);
@@ -112,23 +114,24 @@ class _TermoFormPageState extends State<_TermoFormPage> {
   }
 
   Future<void> _excluir() async {
-    final ok = await confirmDialog(context, title: 'Excluir o termo?', message: 'As OS que usam este termo ficam sem ele.', confirmLabel: 'Excluir', destructive: true);
+    final ok = await confirmDialog(context, title: AppLocalizations.of(context).garantiaExcluirTitulo, message: AppLocalizations.of(context).garantiaExcluirMsg, confirmLabel: AppLocalizations.of(context).actionExcluir, destructive: true);
     if (!ok || !mounted) return;
-    if (await runAction(context, () => context.read<GarantiasRepository>().delete(widget.termo!.id), success: 'Termo excluído.') && mounted) Navigator.pop(context, true);
+    if (await runAction(context, () => context.read<GarantiasRepository>().delete(widget.termo!.id), success: AppLocalizations.of(context).garantiaExcluido) && mounted) Navigator.pop(context, true);
   }
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final perms = context.watch<AuthState>().permissions;
     final podeSalvar = widget.termo == null ? perms.canAdd('Garantia') : perms.canEdit('Garantia');
     return Scaffold(
       appBar: AppBar(
-        title: Text(widget.termo == null ? 'Novo termo' : 'Termo #${widget.termo!.id}'),
+        title: Text(widget.termo == null ? l10n.garantiaNovo : l10n.garantiaSemRef(widget.termo!.id)),
         actions: [
-          if (widget.termo != null && perms.canDelete('Garantia')) IconButton(tooltip: 'Excluir', icon: const Icon(Icons.delete_outline_rounded), onPressed: _excluir),
+          if (widget.termo != null && perms.canDelete('Garantia')) IconButton(tooltip: l10n.actionExcluir, icon: const Icon(Icons.delete_outline_rounded), onPressed: _excluir),
         ],
       ),
-      bottomNavigationBar: podeSalvar ? BottomActionBar(child: LoadingButton(label: 'Salvar', icon: Icons.check_rounded, loading: _salvando, onPressed: _salvar)) : null,
+      bottomNavigationBar: podeSalvar ? BottomActionBar(child: LoadingButton(label: l10n.actionSalvar, icon: Icons.check_rounded, loading: _salvando, onPressed: _salvar)) : null,
       body: ListView(
         padding: Gaps.pageOf(context),
         children: [
@@ -136,7 +139,7 @@ class _TermoFormPageState extends State<_TermoFormPage> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                TextField(controller: _referencia, readOnly: !podeSalvar, decoration: InputDecoration(labelText: 'Referência', errorText: _erros['referencia'])),
+                TextField(controller: _referencia, readOnly: !podeSalvar, decoration: InputDecoration(labelText: l10n.garantiaReferencia, errorText: _erros['referencia'])),
                 const SizedBox(height: Gaps.md),
                 TextField(
                   controller: _texto,
@@ -144,11 +147,11 @@ class _TermoFormPageState extends State<_TermoFormPage> {
                   minLines: 8,
                   maxLines: 20,
                   textCapitalization: TextCapitalization.sentences,
-                  decoration: InputDecoration(labelText: 'Texto do termo', alignLabelWithHint: true, errorText: _erros['texto']),
+                  decoration: InputDecoration(labelText: l10n.garantiaTexto, alignLabelWithHint: true, errorText: _erros['texto']),
                 ),
                 if (widget.termo?.autor.isNotEmpty ?? false) ...[
                   const SizedBox(height: Gaps.md),
-                  Text('Criado por ${widget.termo!.autor} em ${Fmt.date(widget.termo!.data)}.', style: context.text.bodySmall),
+                  Text(l10n.garantiaCriadoPor(widget.termo!.autor, Fmt.date(widget.termo!.data)), style: context.text.bodySmall),
                 ],
               ],
             ),

@@ -8,6 +8,7 @@ import '../../core/widgets/ui.dart';
 import '../../data/models/cliente.dart';
 import '../../data/repositories/cadastros_repository.dart';
 import '../../data/models/ordem_servico.dart';
+import '../../l10n/app_localizations.dart';
 import '../os/os_detail_page.dart';
 import '../os/os_form_page.dart';
 import 'cliente_form_page.dart';
@@ -39,15 +40,16 @@ class _ClienteDetailPageState extends State<ClienteDetailPage> {
   }
 
   Future<void> _delete(Cliente c) async {
+    final l10n = AppLocalizations.of(context);
     final ok = await confirmDialog(
       context,
-      title: 'Excluir cliente?',
-      message: '"${c.nome}" será removido permanentemente.',
-      confirmLabel: 'Excluir',
+      title: l10n.dialogExcluirCliente,
+      message: l10n.clienteExcluirMensagem(c.nome),
+      confirmLabel: l10n.actionExcluir,
       destructive: true,
     );
     if (!ok || !mounted) return;
-    final done = await runAction(context, () => context.read<ClientesRepository>().delete(c.id), success: 'Cliente excluído.');
+    final done = await runAction(context, () => context.read<ClientesRepository>().delete(c.id), success: l10n.clienteExcluido);
     if (done && mounted) Navigator.pop(context, true);
   }
 
@@ -65,11 +67,13 @@ class _ClienteDetailPageState extends State<ClienteDetailPage> {
   }
 
   void _copy(String value) {
+    final l10n = AppLocalizations.of(context);
     Clipboard.setData(ClipboardData(text: value));
-    Toast.info(context, 'Copiado');
+    Toast.info(context, l10n.toastCopiado);
   }
 
   Widget _osSection(BuildContext context, Cliente c) {
+    final l10n = AppLocalizations.of(context);
     final perms = context.read<AuthState>().permissions;
     final ordens = c.ordens;
     final visible = _showAllOs ? ordens : ordens.take(5).toList();
@@ -84,8 +88,8 @@ class _ClienteDetailPageState extends State<ClienteDetailPage> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         SectionHeader(
-          'Ordens de serviço · ${c.totalOs > ordens.length ? c.totalOs : ordens.length}',
-          action: perms.canAdd('Os') ? 'Nova OS' : null,
+          '${l10n.osOrdensDeServico} · ${c.totalOs > ordens.length ? c.totalOs : ordens.length}',
+          action: perms.canAdd('Os') ? l10n.osNovaOs : null,
           onAction: () => _newOs(c),
         ),
         if (ordens.isEmpty)
@@ -96,7 +100,7 @@ class _ClienteDetailPageState extends State<ClienteDetailPage> {
                 const SizedBox(width: Gaps.md),
                 Expanded(
                   child: Text(
-                    'Este cliente ainda não tem ordens de serviço.',
+                    l10n.clienteSemOrdens,
                     style: context.text.bodyMedium?.copyWith(color: context.tokens.muted),
                   ),
                 ),
@@ -106,11 +110,11 @@ class _ClienteDetailPageState extends State<ClienteDetailPage> {
         else ...[
           Row(
             children: [
-              Expanded(child: _OsStat(label: 'Total', value: c.totalOs > ordens.length ? c.totalOs : ordens.length, color: AppColors.os)),
+              Expanded(child: _OsStat(label: l10n.commonTotal, value: c.totalOs > ordens.length ? c.totalOs : ordens.length, color: AppColors.os)),
               const SizedBox(width: Gaps.sm),
-              Expanded(child: _OsStat(label: 'Em aberto', value: abertas, color: AppColors.info)),
+              Expanded(child: _OsStat(label: l10n.osEmAberto, value: abertas, color: AppColors.info)),
               const SizedBox(width: Gaps.sm),
-              Expanded(child: _OsStat(label: 'Concluídas', value: ordens.length - abertas, color: AppColors.success)),
+              Expanded(child: _OsStat(label: l10n.osConcluidas, value: ordens.length - abertas, color: AppColors.success)),
             ],
           ),
           const SizedBox(height: Gaps.sm),
@@ -126,7 +130,7 @@ class _ClienteDetailPageState extends State<ClienteDetailPage> {
                   TextButton.icon(
                     onPressed: () => setState(() => _showAllOs = !_showAllOs),
                     icon: Icon(_showAllOs ? Icons.expand_less_rounded : Icons.expand_more_rounded),
-                    label: Text(_showAllOs ? 'Mostrar menos' : 'Ver todas (${ordens.length})'),
+                    label: Text(_showAllOs ? l10n.osMostrarMenos : l10n.osVerTodas(ordens.length)),
                   ),
                 ],
               ],
@@ -139,6 +143,7 @@ class _ClienteDetailPageState extends State<ClienteDetailPage> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final perms = context.watch<AuthState>().permissions;
     return PopScope(
       canPop: false,
@@ -151,19 +156,19 @@ class _ClienteDetailPageState extends State<ClienteDetailPage> {
           final c = snap.data;
           return Scaffold(
             appBar: AppBar(
-              title: const Text('Cliente'),
+              title: Text(l10n.commonCliente),
               actions: [
                 if (c != null && perms.canEdit('Cliente'))
-                  IconButton(tooltip: 'Editar', icon: const Icon(Icons.edit_outlined), onPressed: () => _edit(c)),
+                  IconButton(tooltip: l10n.actionEditar, icon: const Icon(Icons.edit_outlined), onPressed: () => _edit(c)),
                 if (c != null && perms.canDelete('Cliente'))
                   PopupMenuButton<String>(
                     onSelected: (_) => _delete(c),
-                    itemBuilder: (_) => const [
+                    itemBuilder: (_) => [
                       PopupMenuItem(
                         value: 'delete',
                         child: ListTile(
                           leading: Icon(Icons.delete_outline_rounded, color: AppColors.danger),
-                          title: Text('Excluir'),
+                          title: Text(l10n.actionExcluir),
                           contentPadding: EdgeInsets.zero,
                         ),
                       ),
@@ -183,6 +188,7 @@ class _ClienteDetailPageState extends State<ClienteDetailPage> {
   }
 
   Widget _content(BuildContext context, Cliente c) {
+    final l10n = AppLocalizations.of(context);
     return RefreshIndicator(
       onRefresh: () async => _reload(),
       child: ListView(
@@ -204,9 +210,9 @@ class _ClienteDetailPageState extends State<ClienteDetailPage> {
                         spacing: Gaps.sm,
                         alignment: WrapAlignment.center,
                         children: [
-                          _Tag(c.pessoaFisica ? 'Pessoa física' : 'Pessoa jurídica'),
-                          if (c.fornecedor) const _Tag('Fornecedor'),
-                          if (c.dataCadastro != null) _Tag('Desde ${Fmt.date(c.dataCadastro)}'),
+                          _Tag(c.pessoaFisica ? l10n.commonPessoaFisica : l10n.commonPessoaJuridica),
+                          if (c.fornecedor) _Tag(l10n.commonFornecedor),
+                          if (c.dataCadastro != null) _Tag(l10n.commonDesde(Fmt.date(c.dataCadastro))),
                         ],
                       ),
                       if (c.phone.isNotEmpty || c.email.isNotEmpty) ...[
@@ -215,47 +221,47 @@ class _ClienteDetailPageState extends State<ClienteDetailPage> {
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             if (c.phone.isNotEmpty) ...[
-                              _ActionButton(icon: Icons.call_outlined, label: 'Ligar', onTap: () => Launch.phone(c.phone)),
+                              _ActionButton(icon: Icons.call_outlined, label: l10n.acaoLigar, onTap: () => Launch.phone(c.phone)),
                               _ActionButton(
                                 icon: Icons.chat_outlined,
-                                label: 'WhatsApp',
+                                label: l10n.commonWhatsapp,
                                 color: const Color(0xFF25D366),
                                 onTap: () => Launch.whatsapp(c.phone),
                               ),
                             ],
                             if (c.email.isNotEmpty)
-                              _ActionButton(icon: Icons.mail_outline_rounded, label: 'E-mail', onTap: () => Launch.email(c.email)),
+                              _ActionButton(icon: Icons.mail_outline_rounded, label: l10n.authEmail, onTap: () => Launch.email(c.email)),
                           ],
                         ),
                       ],
                     ],
                   ),
                 ),
-                const SectionHeader('Contato'),
+                SectionHeader(l10n.commonContato),
                 AppCard(
                   padding: const EdgeInsets.symmetric(horizontal: Gaps.lg, vertical: Gaps.xs),
                   child: Column(
                     children: [
                       InfoRow(
                         icon: Icons.badge_outlined,
-                        label: c.pessoaFisica ? 'CPF' : 'CNPJ',
+                        label: c.pessoaFisica ? l10n.commonCpf : l10n.commonCnpj,
                         value: c.documento,
                         onTap: () => _copy(c.documento),
                         trailing: const Icon(Icons.copy_rounded, size: 18),
                       ),
-                      InfoRow(icon: Icons.smartphone_outlined, label: 'Celular', value: c.celular, onTap: () => Launch.phone(c.celular)),
-                      InfoRow(icon: Icons.phone_outlined, label: 'Telefone', value: c.telefone, onTap: () => Launch.phone(c.telefone)),
-                      InfoRow(icon: Icons.mail_outline_rounded, label: 'E-mail', value: c.email, onTap: () => Launch.email(c.email)),
-                      if (c.contato.isNotEmpty) InfoRow(icon: Icons.person_outline_rounded, label: 'Contato', value: c.contato),
+                      InfoRow(icon: Icons.smartphone_outlined, label: l10n.formCelular, value: c.celular, onTap: () => Launch.phone(c.celular)),
+                      InfoRow(icon: Icons.phone_outlined, label: l10n.commonTelefone, value: c.telefone, onTap: () => Launch.phone(c.telefone)),
+                      InfoRow(icon: Icons.mail_outline_rounded, label: l10n.authEmail, value: c.email, onTap: () => Launch.email(c.email)),
+                      if (c.contato.isNotEmpty) InfoRow(icon: Icons.person_outline_rounded, label: l10n.commonContato, value: c.contato),
                     ],
                   ),
                 ),
-                const SectionHeader('Endereço'),
+                SectionHeader(l10n.commonEndereco),
                 AppCard(
                   padding: const EdgeInsets.symmetric(horizontal: Gaps.lg, vertical: Gaps.xs),
                   child: InfoRow(
                     icon: Icons.location_on_outlined,
-                    label: 'Endereço',
+                    label: l10n.commonEndereco,
                     value: c.enderecoCompleto,
                     onTap: () => Launch.maps(c.enderecoCompleto.replaceAll('\n', ', ')),
                     trailing: const Icon(Icons.map_outlined, size: 18),
@@ -305,6 +311,7 @@ class _OsTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final desc = os.descricaoProduto.isNotEmpty ? Fmt.plain(os.descricaoProduto) : Fmt.plain(os.defeito);
     final color = StatusColors.of(os.status);
     return InkWell(
@@ -321,7 +328,7 @@ class _OsTile extends StatelessWidget {
                 children: [
                   Row(
                     children: [
-                      Text('OS #${os.id}', style: context.text.titleSmall),
+                      Text(l10n.osNumeroOs(os.id), style: context.text.titleSmall),
                       if (os.dataInicial != null) ...[
                         Text('  ·  ', style: context.text.bodySmall),
                         Text(Fmt.date(os.dataInicial), style: context.text.bodySmall),
@@ -330,7 +337,7 @@ class _OsTile extends StatelessWidget {
                   ),
                   const SizedBox(height: 2),
                   Text(
-                    desc.isEmpty ? 'Sem descrição' : desc,
+                    desc.isEmpty ? l10n.commonSemDescricao : desc,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: context.text.bodySmall,

@@ -9,6 +9,7 @@ import '../../core/config/app_config.dart';
 import '../../core/network/api_exception.dart';
 import '../../core/utils/input_masks.dart';
 import '../../core/widgets/ui.dart';
+import '../../l10n/app_localizations.dart';
 import '../easter_egg/julio_page.dart';
 import '../onboarding/onboarding_page.dart';
 
@@ -170,6 +171,7 @@ class _LoginPageState extends State<LoginPage> {
   }
 
   Widget _buildForm(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     if (_desafio != null) return _buildSegundoFator(context);
     return Form(
       key: _form,
@@ -177,10 +179,10 @@ class _LoginPageState extends State<LoginPage> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text('Entrar', style: context.text.headlineSmall),
+            Text(l10n.authEntrar, style: context.text.headlineSmall),
             const SizedBox(height: Gaps.xs),
             Text(
-              _tipo == TipoDeConta.cliente ? 'Acompanhe suas OS, compras e cobranças.' : 'Acesse sua conta do MAP-OS para continuar.',
+              _tipo == TipoDeConta.cliente ? l10n.authSubtituloCliente : l10n.authSubtituloAssistencia,
               style: context.text.bodyMedium?.copyWith(color: context.tokens.muted),
             ),
             const SizedBox(height: Gaps.xl),
@@ -188,23 +190,23 @@ class _LoginPageState extends State<LoginPage> {
             const SizedBox(height: Gaps.md),
             AppTextField(
               controller: _email,
-              label: 'E-mail',
+              label: l10n.authEmail,
               icon: Icons.mail_outline_rounded,
               keyboardType: TextInputType.emailAddress,
               autofillHints: const [AutofillHints.email, AutofillHints.username],
-              validator: Validators.requiredEmail,
+              validator: (v) => Validators.requiredEmail(v, l10n.erroCampoObrigatorio(l10n.commonEmail), l10n.errorEmailInvalido),
             ),
             const SizedBox(height: Gaps.md),
             AppTextField(
               controller: _password,
-              label: 'Senha',
+              label: l10n.authSenha,
               icon: Icons.lock_outline_rounded,
               obscure: _obscure,
               textInputAction: TextInputAction.done,
               autofillHints: const [AutofillHints.password],
-              validator: (v) => Validators.required(v, 'Senha'),
+              validator: (v) => Validators.required(v, l10n.erroCampoObrigatorio(l10n.authSenha)),
               suffix: IconButton(
-                tooltip: _obscure ? 'Mostrar senha' : 'Ocultar senha',
+                tooltip: _obscure ? l10n.authMostrarSenha : l10n.authOcultarSenha,
                 icon: Icon(_obscure ? Icons.visibility_outlined : Icons.visibility_off_outlined),
                 onPressed: () => setState(() => _obscure = !_obscure),
               ),
@@ -229,7 +231,7 @@ class _LoginPageState extends State<LoginPage> {
               ),
             ],
             const SizedBox(height: Gaps.xl),
-            SizedBox(height: 52, child: LoadingButton(label: 'Entrar', loading: _loading, onPressed: _submit)),
+            SizedBox(height: 52, child: LoadingButton(label: l10n.authEntrar, loading: _loading, onPressed: _submit)),
           ],
         ),
       ),
@@ -237,40 +239,41 @@ class _LoginPageState extends State<LoginPage> {
   }
 
   Widget _buildSegundoFator(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return Form(
       key: _form,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text('Verificação em duas etapas', style: context.text.headlineSmall),
+          Text(l10n.authVerificacaoDuasEtapas, style: context.text.headlineSmall),
           const SizedBox(height: Gaps.xs),
           Text(
-            'Digite o código de 6 dígitos do aplicativo autenticador ou um código de recuperação.',
+            l10n.authVerificacaoDuasEtapasDescricao,
             style: context.text.bodyMedium?.copyWith(color: context.tokens.muted),
           ),
           const SizedBox(height: Gaps.xl),
           AppTextField(
             controller: _codigo,
-            label: 'Código',
+            label: l10n.authCodigo,
             icon: Icons.pin_outlined,
             keyboardType: TextInputType.visiblePassword,
             textInputAction: TextInputAction.done,
             autofillHints: const [AutofillHints.oneTimeCode],
-            validator: (v) => Validators.required(v, 'Código'),
+            validator: (v) => Validators.required(v, l10n.erroCampoObrigatorio(l10n.authCodigo)),
           ),
           if (_error != null) ...[
             const SizedBox(height: Gaps.lg),
             Text(_error!, style: const TextStyle(color: AppColors.danger)),
           ],
           const SizedBox(height: Gaps.xl),
-          SizedBox(height: 52, child: LoadingButton(label: 'Confirmar', loading: _loading, onPressed: _submit)),
+          SizedBox(height: 52, child: LoadingButton(label: l10n.actionConfirmar, loading: _loading, onPressed: _submit)),
           const SizedBox(height: Gaps.sm),
           TextButton(
             onPressed: _loading ? null : () => setState(() {
               _desafio = null;
               _error = null;
             }),
-            child: const Text('Voltar'),
+            child: Text(l10n.actionVoltar),
           ),
         ],
       ),
@@ -278,6 +281,7 @@ class _LoginPageState extends State<LoginPage> {
   }
 
   Widget _serverField(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final empty = _server.text.isEmpty;
     final local = _server.text.startsWith('http://');
     final cliente = _tipo == TipoDeConta.cliente;
@@ -297,11 +301,11 @@ class _LoginPageState extends State<LoginPage> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  [cliente ? 'Cliente' : 'Assistência', if (!empty) local ? 'rede local' : 'hospedado'].join(' · '),
+                  [cliente ? l10n.authTipoCliente : l10n.authTipoAssistencia, if (!empty) local ? l10n.authRedeLocal : l10n.authHospedado].join(' · '),
                   style: context.text.bodySmall,
                 ),
                 Text(
-                  empty ? 'Toque para configurar' : _server.text.replaceFirst(RegExp(r'^https?://'), ''),
+                  empty ? l10n.authServidorVazio : _server.text.replaceFirst(RegExp(r'^https?://'), ''),
                   style: context.text.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
@@ -309,7 +313,7 @@ class _LoginPageState extends State<LoginPage> {
               ],
             ),
           ),
-          Text(empty ? 'Configurar' : 'Alterar', style: context.text.labelLarge?.copyWith(color: AppColors.accent)),
+          Text(empty ? l10n.actionConfigurar : l10n.actionAlterar, style: context.text.labelLarge?.copyWith(color: AppColors.accent)),
         ],
       ),
     );
@@ -326,6 +330,7 @@ class _BrandPanel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return Container(
       width: double.infinity,
       decoration: const BoxDecoration(
@@ -368,7 +373,7 @@ class _BrandPanel extends StatelessWidget {
                             children: [
                               SizedBox(height: expanded ? Gaps.xxl : Gaps.xl),
                               Text(
-                                'Suas ordens de serviço,\nonde você estiver.',
+                                l10n.brandHeadline,
                                 style: (expanded ? context.text.headlineMedium : context.text.headlineSmall)?.copyWith(
                                   color: Colors.white,
                                   height: 1.2,
@@ -376,7 +381,7 @@ class _BrandPanel extends StatelessWidget {
                               ),
                               const SizedBox(height: Gaps.sm),
                               Text(
-                                'Clientes, produtos, serviços e OS sincronizados com o seu MAP-OS.',
+                                l10n.brandSubtitle,
                                 style: context.text.bodyMedium?.copyWith(color: Colors.white.withValues(alpha: 0.7)),
                               ),
                             ],
@@ -445,8 +450,8 @@ class _CreditsState extends State<_Credits> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final muted = context.text.bodySmall;
-    final strong = muted?.copyWith(fontWeight: FontWeight.w700, color: context.colors.onSurface);
 
     Widget link(IconData icon, String tooltip, String url, Color color) => IconButton(
           tooltip: tooltip,
@@ -461,9 +466,9 @@ class _CreditsState extends State<_Credits> {
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            link(Icons.code_rounded, 'Projeto no GitHub', AppConfig.projectUrl, context.tokens.muted),
-            link(Icons.forum_outlined, 'Comunidade no WhatsApp', AppConfig.communityUrl, const Color(0xFF25D366)),
-            link(Icons.public_rounded, 'Site do app', AppConfig.appSiteUrl, context.tokens.muted),
+            link(Icons.code_rounded, l10n.creditosProjetoGithub, AppConfig.projectUrl, context.tokens.muted),
+            link(Icons.forum_outlined, l10n.creditosComunidadeWhatsapp, AppConfig.communityUrl, const Color(0xFF25D366)),
+            link(Icons.public_rounded, l10n.creditosSiteApp, AppConfig.appSiteUrl, context.tokens.muted),
           ],
         ),
         const SizedBox(height: Gaps.xs),
@@ -471,15 +476,7 @@ class _CreditsState extends State<_Credits> {
           TextSpan(
             style: muted,
             children: [
-              const TextSpan(text: 'Desenvolvido por '),
-              TextSpan(text: 'Felipe Santt', style: strong),
-              const TextSpan(text: ' & '),
-              TextSpan(
-                text: 'Julio Lobo',
-                style: strong,
-                recognizer: _secret,
-                mouseCursor: SystemMouseCursors.basic,
-              ),
+              TextSpan(text: l10n.creditosDesenvolvidoPor('Felipe Santt & Julio Lobo')),
             ],
           ),
           textAlign: TextAlign.center,

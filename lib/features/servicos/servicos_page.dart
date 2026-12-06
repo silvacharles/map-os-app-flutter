@@ -5,6 +5,7 @@ import '../../app/app_state.dart';
 import '../../core/widgets/ui.dart';
 import '../../data/models/catalogo.dart';
 import '../../data/repositories/cadastros_repository.dart';
+import '../../l10n/app_localizations.dart';
 import 'servico_form_page.dart';
 
 class ServicosPage extends StatefulWidget {
@@ -31,6 +32,7 @@ class _ServicosPageState extends State<ServicosPage> {
   }
 
   Future<void> _showDetail(Servico s) async {
+    final l10n = AppLocalizations.of(context);
     final perms = context.read<AuthState>().permissions;
     await showModalBottomSheet<void>(
       context: context,
@@ -52,7 +54,7 @@ class _ServicosPageState extends State<ServicosPage> {
             Text(Fmt.money(s.preco), style: context.text.headlineMedium),
             const SizedBox(height: Gaps.md),
             Text(
-              s.descricao.isEmpty ? 'Sem descrição.' : s.descricao,
+              s.descricao.isEmpty ? l10n.servicoSemDescricao : s.descricao,
               style: context.text.bodyMedium?.copyWith(color: context.tokens.muted, height: 1.4),
             ),
             const SizedBox(height: Gaps.xl),
@@ -63,21 +65,21 @@ class _ServicosPageState extends State<ServicosPage> {
                     child: OutlinedButton.icon(
                       style: OutlinedButton.styleFrom(foregroundColor: AppColors.danger),
                       icon: const Icon(Icons.delete_outline_rounded),
-                      label: const Text('Excluir'),
+                      label: Text(l10n.actionExcluir),
                       onPressed: () async {
                         Navigator.pop(sheet);
                         final ok = await confirmDialog(
                           context,
-                          title: 'Excluir serviço?',
-                          message: '"${s.nome}" será removido permanentemente.',
-                          confirmLabel: 'Excluir',
+                          title: l10n.dialogExcluirServico,
+                          message: l10n.servicoExcluirMsg(s.nome),
+                          confirmLabel: l10n.actionExcluir,
                           destructive: true,
                         );
                         if (!ok || !mounted) return;
                         final done = await runAction(
                           context,
                           () => context.read<ServicosRepository>().delete(s.id),
-                          success: 'Serviço excluído.',
+                          success: l10n.servicoExcluido,
                         );
                         if (done) _ctrl.refresh();
                       },
@@ -106,24 +108,25 @@ class _ServicosPageState extends State<ServicosPage> {
   @override
   Widget build(BuildContext context) {
     final canAdd = context.watch<AuthState>().permissions.canAdd('Servico');
+    final l10n = AppLocalizations.of(context);
     return Scaffold(
-      appBar: AppBar(title: const Text('Serviços')),
+      appBar: AppBar(title: Text(l10n.servicosTitulo)),
       floatingActionButton: canAdd
           ? FloatingActionButton.extended(
               onPressed: () => _open(),
               icon: const Icon(Icons.add_rounded),
-              label: const Text('Novo'),
+              label: Text(l10n.commonNovo),
             )
           : null,
       body: PagedListView<Servico>(
         controller: _ctrl,
         header: Padding(
           padding: const EdgeInsets.fromLTRB(Gaps.lg, 0, Gaps.lg, Gaps.sm),
-          child: ContentWidthScroll(child: SearchField(hint: 'Buscar serviço', onChanged: _ctrl.setSearch)),
+          child: ContentWidthScroll(child: SearchField(hint: l10n.servicoBuscar, onChanged: _ctrl.setSearch)),
         ),
         empty: (searching) => EmptyView(
           icon: Icons.handyman_outlined,
-          title: searching ? 'Nenhum serviço encontrado' : 'Nenhum serviço cadastrado',
+          title: searching ? l10n.servicoNenhumEncontrado : l10n.servicoNenhumCadastrado,
         ),
         itemBuilder: (context, s) => AppCard(
           padding: const EdgeInsets.symmetric(horizontal: Gaps.lg, vertical: Gaps.md),

@@ -1,0 +1,3724 @@
+{
+  "@@locale": "pt",
+
+  "appTitle": "MAP-OS Mobile",
+  "@appTitle": {
+    "description": "Nome do aplicativo exibido no título da janela"
+  },
+
+  "navInicio": "Início",
+  "@navInicio": {
+    "description": "Item de navegação: Início"
+  },
+  "navOrdens": "Ordens",
+  "@navOrdens": {
+    "description": "Item de navegação: Ordens de serviço"
+  },
+  "navClientes": "Clientes",
+  "@navClientes": {
+    "description": "Item de navegação: Clientes"
+  },
+  "navProdutos": "Produtos",
+  "@navProdutos": {
+    "description": "Item de navegação: Produtos"
+  },
+  "navMais": "Mais",
+  "@navMais": {
+    "description": "Item de navegação: Mais módulos"
+  },
+  "navVendas": "Vendas",
+  "@navVendas": {
+    "description": "Módulo: Vendas"
+  },
+  "navFinanceiro": "Financeiro",
+  "@navFinanceiro": {
+    "description": "Módulo: Financeiro"
+  },
+  "navCobrancas": "Cobranças",
+  "@navCobrancas": {
+    "description": "Módulo: Cobranças"
+  },
+  "navServicos": "Serviços",
+  "@navServicos": {
+    "description": "Módulo: Serviços"
+  },
+  "navGarantias": "Garantias",
+  "@navGarantias": {
+    "description": "Módulo: Garantias"
+  },
+  "navArquivos": "Arquivos",
+  "@navArquivos": {
+    "description": "Módulo: Arquivos"
+  },
+  "navRelatorios": "Relatórios",
+  "@navRelatorios": {
+    "description": "Módulo: Relatórios"
+  },
+  "navAgenda": "Agenda",
+  "@navAgenda": {
+    "description": "Módulo: Agenda"
+  },
+  "navAdministracao": "Administração",
+  "@navAdministracao": {
+    "description": "Módulo: Administração"
+  },
+
+  "actionSalvar": "Salvar",
+  "@actionSalvar": {
+    "description": "Botão de ação: salvar"
+  },
+  "actionCancelar": "Cancelar",
+  "@actionCancelar": {
+    "description": "Botão de ação: cancelar"
+  },
+  "actionExcluir": "Excluir",
+  "@actionExcluir": {
+    "description": "Botão de ação: excluir"
+  },
+  "actionEditar": "Editar",
+  "@actionEditar": {
+    "description": "Botão de ação: editar"
+  },
+  "actionNovo": "Novo",
+  "@actionNovo": {
+    "description": "Botão de ação: novo"
+  },
+  "actionBuscar": "Buscar",
+  "@actionBuscar": {
+    "description": "Botão de ação: buscar"
+  },
+  "actionConfirmar": "Confirmar",
+  "@actionConfirmar": {
+    "description": "Botão de ação: confirmar"
+  },
+  "actionFechar": "Fechar",
+  "@actionFechar": {
+    "description": "Botão de ação: fechar"
+  },
+  "actionVoltar": "Voltar",
+  "@actionVoltar": {
+    "description": "Botão de ação: voltar"
+  },
+  "actionEnviar": "Enviar",
+  "@actionEnviar": {
+    "description": "Botão de ação: enviar"
+  },
+  "actionCopiar": "Copiar",
+  "@actionCopiar": {
+    "description": "Botão de ação: copiar"
+  },
+  "actionRemover": "Remover",
+  "@actionRemover": {
+    "description": "Botão de ação: remover"
+  },
+  "actionGerar": "Gerar",
+  "@actionGerar": {
+    "description": "Botão de ação: gerar"
+  },
+  "actionAdicionar": "Adicionar",
+  "@actionAdicionar": {
+    "description": "Botão de ação: adicionar"
+  },
+  "actionAlterar": "Alterar",
+  "@actionAlterar": {
+    "description": "Botão de ação: alterar"
+  },
+  "actionRenomear": "Renomear",
+  "@actionRenomear": {
+    "description": "Botão de ação: renomear"
+  },
+  "actionAjustar": "Ajustar",
+  "@actionAjustar": {
+    "description": "Botão de ação: ajustar"
+  },
+  "actionConfigurar": "Configurar",
+  "@actionConfigurar": {
+    "description": "Botão de ação: configurar"
+  },
+  "actionTrocar": "Trocar",
+  "@actionTrocar": {
+    "description": "Botão de ação: trocar"
+  },
+  "actionLimpar": "Limpar",
+  "@actionLimpar": {
+    "description": "Botão de ação: limpar"
+  },
+  "actionExportarPdf": "Exportar PDF",
+  "@actionExportarPdf": {
+    "description": "Botão de ação: exportar PDF"
+  },
+  "actionExportarPlanilha": "Exportar planilha (XLSX)",
+  "@actionExportarPlanilha": {
+    "description": "Botão de ação: exportar planilha XLSX"
+  },
+  "actionFaturar": "Faturar",
+  "@actionFaturar": {
+    "description": "Botão de ação: faturar"
+  },
+  "actionAplicarDesconto": "Aplicar desconto",
+  "@actionAplicarDesconto": {
+    "description": "Botão de ação: aplicar desconto"
+  },
+  "actionAjustarEstoque": "Ajustar estoque",
+  "@actionAjustarEstoque": {
+    "description": "Botão de ação: ajustar estoque"
+  },
+
+  "authEntrar": "Entrar",
+  "@authEntrar": {
+    "description": "Botão de login"
+  },
+  "authEmail": "E-mail",
+  "@authEmail": {
+    "description": "Campo de e-mail"
+  },
+  "authSenha": "Senha",
+  "@authSenha": {
+    "description": "Campo de senha"
+  },
+  "authCodigo": "Código",
+  "@authCodigo": {
+    "description": "Campo de código de verificação"
+  },
+  "authCodigoSeisDigitos": "Código de 6 dígitos",
+  "@authCodigoSeisDigitos": {
+    "description": "Descrição do campo de código de 6 dígitos"
+  },
+  "authMostrarSenha": "Mostrar senha",
+  "@authMostrarSenha": {
+    "description": "Tooltip do botão mostrar senha"
+  },
+  "authOcultarSenha": "Ocultar senha",
+  "@authOcultarSenha": {
+    "description": "Tooltip do botão ocultar senha"
+  },
+  "authVerificacaoDuasEtapas": "Verificação em duas etapas",
+  "@authVerificacaoDuasEtapas": {
+    "description": "Título do desafio de segundo fator"
+  },
+  "authVerificacaoDuasEtapasDescricao": "Digite o código de 6 dígitos do aplicativo autenticador ou um código de recuperação.",
+  "@authVerificacaoDuasEtapasDescricao": {
+    "description": "Descrição do desafio de segundo fator"
+  },
+  "authSubtituloCliente": "Acompanhe suas OS, compras e cobranças.",
+  "@authSubtituloCliente": {
+    "description": "Subtítulo da tela de login para clientes"
+  },
+  "authSubtituloAssistencia": "Acesse sua conta do MAP-OS para continuar.",
+  "@authSubtituloAssistencia": {
+    "description": "Subtítulo da tela de login para assistência"
+  },
+  "authServidorVazio": "Toque para configurar",
+  "@authServidorVazio": {
+    "description": "Texto quando o servidor não está configurado"
+  },
+  "authRedeLocal": "rede local",
+  "@authRedeLocal": {
+    "description": "Rótulo de servidor na rede local"
+  },
+  "authHospedado": "hospedado",
+  "@authHospedado": {
+    "description": "Rótulo de servidor hospedado"
+  },
+  "authTipoCliente": "Cliente",
+  "@authTipoCliente": {
+    "description": "Tipo de conta: cliente"
+  },
+  "authTipoAssistencia": "Assistência",
+  "@authTipoAssistencia": {
+    "description": "Tipo de conta: assistência"
+  },
+  "authMinhaConta": "Minha conta",
+  "@authMinhaConta": {
+    "description": "Rótulo genérico para conta do usuário"
+  },
+  "authPerfilEAjustes": "Perfil e ajustes",
+  "@authPerfilEAjustes": {
+    "description": "Rótulo para perfil e ajustes"
+  },
+
+  "brandHeadline": "Suas ordens de serviço,\nonde você estiver.",
+  "@brandHeadline": {
+    "description": "Título do painel de marca na tela de login"
+  },
+  "brandSubtitle": "Clientes, produtos, serviços e OS sincronizados com o seu MAP-OS.",
+  "@brandSubline": {
+    "description": "Subtítulo do painel de marca na tela de login"
+  },
+
+  "onboardingTitulo1": "Bem-vindo ao\nMAP-OS Mobile",
+  "@onboardingTitulo1": {
+    "description": "Título do slide 1 do onboarding"
+  },
+  "onboardingTexto1": "Seu sistema de ordens de serviço no bolso, sincronizado com o MAP-OS da sua empresa.",
+  "@onboardingTexto1": {
+    "description": "Texto do slide 1 do onboarding"
+  },
+  "onboardingTitulo2": "Ordens de serviço\nna palma da mão",
+  "@onboardingTitulo2": {
+    "description": "Título do slide 2 do onboarding"
+  },
+  "onboardingTexto2": "Abra, acompanhe e atualize OS em campo: status, produtos, serviços, anotações e fotos.",
+  "@onboardingTexto2": {
+    "description": "Texto do slide 2 do onboarding"
+  },
+  "onboardingTitulo3": "Clientes, estoque\ne agenda",
+  "@onboardingTitulo3": {
+    "description": "Título do slide 3 do onboarding"
+  },
+  "onboardingTexto3": "Ligue ou chame no WhatsApp com um toque, consulte produtos e serviços e veja sua agenda.",
+  "@onboardingTexto3": {
+    "description": "Texto do slide 3 do onboarding"
+  },
+  "onboardingTitulo4": "Direto no\nseu servidor",
+  "@onboardingTitulo4": {
+    "description": "Título do slide 4 do onboarding"
+  },
+  "onboardingTexto4": "O app conversa só com o seu MAP-OS, sem intermediários. E o que você já abriu continua disponível sem internet.",
+  "@onboardingTexto4": {
+    "description": "Texto do slide 4 do onboarding"
+  },
+
+  "commonHoje": "Hoje",
+  "@commonHoje": {
+    "description": "Rótulo: hoje"
+  },
+  "commonTotal": "Total",
+  "@commonTotal": {
+    "description": "Rótulo: total"
+  },
+  "commonDesconto": "Desconto",
+  "@commonDesconto": {
+    "description": "Rótulo: desconto"
+  },
+  "commonEstoque": "Estoque",
+  "@commonEstoque": {
+    "description": "Rótulo: estoque"
+  },
+  "commonNome": "Nome",
+  "@commonNome": {
+    "description": "Campo: nome"
+  },
+  "commonData": "Data",
+  "@commonData": {
+    "description": "Campo: data"
+  },
+  "commonPreco": "Preço",
+  "@commonPreco": {
+    "description": "Campo: preço"
+  },
+  "commonQuantidade": "Quantidade",
+  "@commonQuantidade": {
+    "description": "Campo: quantidade"
+  },
+  "commonDescricao": "Descrição",
+  "@commonDescricao": {
+    "description": "Campo: descrição"
+  },
+  "commonObservacoes": "Observações",
+  "@commonObservacoes": {
+    "description": "Campo: observações"
+  },
+  "commonTelefone": "Telefone",
+  "@commonTelefone": {
+    "description": "Campo: telefone"
+  },
+  "commonEndereco": "Endereço",
+  "@commonEndereco": {
+    "description": "Campo: endereço"
+  },
+  "commonCep": "CEP",
+  "@commonCep": {
+    "description": "Campo: CEP"
+  },
+  "commonCidade": "Cidade",
+  "@commonCidade": {
+    "description": "Campo: cidade"
+  },
+  "commonBairro": "Bairro",
+  "@commonBairro": {
+    "description": "Campo: bairro"
+  },
+  "commonRua": "Rua",
+  "@commonRua": {
+    "description": "Campo: rua"
+  },
+  "commonUf": "UF",
+  "@commonUf": {
+    "description": "Campo: UF"
+  },
+  "commonNumero": "Número",
+  "@commonNumero": {
+    "description": "Campo: número"
+  },
+  "commonComplemento": "Complemento",
+  "@commonComplemento": {
+    "description": "Campo: complemento"
+  },
+  "commonCpfCnpj": "CPF/CNPJ",
+  "@commonCpfCnpj": {
+    "description": "Campo: CPF ou CNPJ"
+  },
+  "commonRazaoSocial": "Razão social",
+  "@commonRazaoSocial": {
+    "description": "Campo: razão social"
+  },
+  "commonContato": "Contato",
+  "@commonContato": {
+    "description": "Campo: contato"
+  },
+  "commonCliente": "Cliente",
+  "@commonCliente": {
+    "description": "Rótulo: cliente"
+  },
+  "commonProduto": "Produto",
+  "@commonProduto": {
+    "description": "Rótulo: produto"
+  },
+  "commonServico": "Serviço",
+  "@commonServico": {
+    "description": "Rótulo: serviço"
+  },
+  "commonTecnico": "Técnico",
+  "@commonTecnico": {
+    "description": "Rótulo: técnico"
+  },
+  "commonTecnicoResponsavel": "Técnico responsável",
+  "@commonTecnicoResponsavel": {
+    "description": "Rótulo: técnico responsável"
+  },
+  "commonVendedor": "Vendedor",
+  "@commonVendedor": {
+    "description": "Rótulo: vendedor"
+  },
+  "commonResponsavel": "Responsável",
+  "@commonResponsavel": {
+    "description": "Rótulo: responsável"
+  },
+  "commonStatus": "Status",
+  "@commonStatus": {
+    "description": "Rótulo: status"
+  },
+  "commonValor": "Valor",
+  "@commonValor": {
+    "description": "Rótulo: valor"
+  },
+  "commonCusto": "Custo",
+  "@commonCusto": {
+    "description": "Rótulo: custo"
+  },
+  "commonMargem": "Margem",
+  "@commonMargem": {
+    "description": "Rótulo: margem"
+  },
+  "commonReceita": "Receita",
+  "@commonReceita": {
+    "description": "Rótulo: receita"
+  },
+  "commonDespesa": "Despesa",
+  "@commonDespesa": {
+    "description": "Rótulo: despesa"
+  },
+  "commonPrecoUnitario": "Preço unitário",
+  "@commonPrecoUnitario": {
+    "description": "Rótulo: preço unitário"
+  },
+  "commonEstoqueMinimo": "Estoque mínimo",
+  "@commonEstoqueMinimo": {
+    "description": "Rótulo: estoque mínimo"
+  },
+  "commonGarantiaDias": "Garantia (dias)",
+  "@commonGarantiaDias": {
+    "description": "Rótulo: garantia em dias"
+  },
+  "commonFormaPagamento": "Forma de pagamento",
+  "@commonFormaPagamento": {
+    "description": "Rótulo: forma de pagamento"
+  },
+  "commonVencimento": "Vencimento",
+  "@commonVencimento": {
+    "description": "Rótulo: vencimento"
+  },
+  "commonCodigo": "Código",
+  "@commonCodigo": {
+    "description": "Rótulo: código"
+  },
+  "commonAtivo": "Ativo",
+  "@commonAtivo": {
+    "description": "Rótulo: ativo"
+  },
+  "commonPerfil": "Perfil",
+  "@commonPerfil": {
+    "description": "Rótulo: perfil"
+  },
+  "commonSistema": "Sistema",
+  "@commonSistema": {
+    "description": "Rótulo: sistema"
+  },
+  "commonAuditoria": "Auditoria",
+  "@commonAuditoria": {
+    "description": "Rótulo: auditoria"
+  },
+  "commonServidor": "Servidor",
+  "@commonServidor": {
+    "description": "Rótulo: servidor"
+  },
+  "commonConfiguracoes": "Configurações",
+  "@commonConfiguracoes": {
+    "description": "Rótulo: configurações"
+  },
+  "commonSobre": "Sobre",
+  "@commonSobre": {
+    "description": "Rótulo: sobre"
+  },
+  "commonSair": "Sair",
+  "@commonSair": {
+    "description": "Botão de ação: sair"
+  },
+  "commonWhatsapp": "WhatsApp",
+  "@commonWhatsapp": {
+    "description": "Rótulo: WhatsApp"
+  },
+  "commonPix": "PIX",
+  "@commonPix": {
+    "description": "Rótulo: PIX"
+  },
+  "commonPessoaFisica": "Pessoa física",
+  "@commonPessoaFisica": {
+    "description": "Tipo de pessoa: física"
+  },
+  "commonPessoaJuridica": "Pessoa jurídica",
+  "@commonPessoaJuridica": {
+    "description": "Tipo de pessoa: jurídica"
+  },
+  "commonPercentual": "Percentual (%)",
+  "@commonPercentual": {
+    "description": "Campo: percentual"
+  },
+  "commonMinimo": "Mínimo",
+  "@commonMinimo": {
+    "description": "Rótulo: mínimo"
+  },
+  "commonPrevisao": "Previsão",
+  "@commonPrevisao": {
+    "description": "Rótulo: previsão"
+  },
+  "commonConclusao": "Conclusão",
+  "@commonConclusao": {
+    "description": "Rótulo: conclusão"
+  },
+  "commonIndefinido": "Ainda não definido.",
+  "@commonIndefinido": {
+    "description": "Texto para valor não definido"
+  },
+  "commonMobile": "Mobile",
+  "@commonMobile": {
+    "description": "Rótulo do subtítulo do logo"
+  },
+
+  "statusAberto": "Aberto",
+  "@statusAberto": {
+    "description": "Status de OS ou venda: aberto"
+  },
+  "statusEmAndamento": "Em andamento",
+  "@statusEmAndamento": {
+    "description": "Status: em andamento"
+  },
+  "statusConcluida": "Concluída",
+  "@statusConcluida": {
+    "description": "Status: concluída"
+  },
+  "statusAguardandoPecas": "Aguardando Peças",
+  "@statusAguardandoPecas": {
+    "description": "Status: aguardando peças"
+  },
+  "statusCancelada": "Cancelada",
+  "@statusCancelada": {
+    "description": "Status: cancelada"
+  },
+  "statusEmAberto": "Em aberto",
+  "@statusEmAberto": {
+    "description": "Status financeiro: em aberto"
+  },
+  "statusPago": "Pago",
+  "@statusPago": {
+    "description": "Status: pago"
+  },
+  "statusRecebido": "Recebido",
+  "@statusRecebido": {
+    "description": "Status: recebido"
+  },
+  "statusPendente": "Pendente",
+  "@statusPendente": {
+    "description": "Status: pendente"
+  },
+  "statusAndamento": "Andamento",
+  "@statusAndamento": {
+    "description": "Rótulo: andamento"
+  },
+
+  "emptyNadaPorAqui": "Nada por aqui",
+  "@emptyNadaPorAqui": {
+    "description": "Título de estado vazio"
+  },
+  "emptyNadaEncontrado": "Nada encontrado",
+  "@emptyNadaEncontrado": {
+    "description": "Título de estado vazio: nada encontrado"
+  },
+  "emptyNadaNesteFiltro": "Nada neste filtro",
+  "@emptyNadaNesteFiltro": {
+    "description": "Título de estado vazio: nada neste filtro"
+  },
+  "emptyNadaNestePeriodo": "Nada neste período com esses filtros.",
+  "@emptyNadaNestePeriodo": {
+    "description": "Mensagem de estado vazio por período"
+  },
+  "emptySemAcessoModulos": "Seu usuário não tem acesso a outros módulos.",
+  "@emptySemAcessoModulos": {
+    "description": "Mensagem quando o usuário não tem módulos"
+  },
+  "emptySemAcessoRelatorios": "Peça ao administrador a permissão de relatórios.",
+  "@emptySemAcessoRelatorios": {
+    "description": "Mensagem quando não há acesso a relatórios"
+  },
+  "emptyNenhumRegistro": "Nenhum registro",
+  "@emptyNenhumRegistro": {
+    "description": "Mensagem de estado vazio: nenhum registro"
+  },
+  "emptyNenhumProduto": "Nenhum produto",
+  "@emptyNenhumProduto": {
+    "description": "Mensagem de estado vazio: nenhum produto"
+  },
+  "emptyNenhumUsuario": "Nenhum usuário encontrado",
+  "@emptyNenhumUsuario": {
+    "description": "Mensagem de estado vazio: nenhum usuário"
+  },
+  "emptyNenhumAnexo": "Nenhum anexo",
+  "@emptyNenhumAnexo": {
+    "description": "Mensagem de estado vazio: nenhum anexo"
+  },
+  "emptyNenhumaAnotacao": "Nenhuma anotação",
+  "@emptyNenhumaAnotacao": {
+    "description": "Mensagem de estado vazio: nenhuma anotação"
+  },
+  "emptyNenhumaCobranca": "Nenhuma cobrança",
+  "@emptyNenhumaCobranca": {
+    "description": "Mensagem de estado vazio: nenhuma cobrança"
+  },
+  "emptyNenhumaCompra": "Nenhuma compra",
+  "@emptyNenhumaCompra": {
+    "description": "Mensagem de estado vazio: nenhuma compra"
+  },
+  "emptyNenhumaOs": "Nenhuma ordem de serviço",
+  "@emptyNenhumaOs": {
+    "description": "Mensagem de estado vazio: nenhuma OS"
+  },
+  "emptyNenhumLancamento": "Nenhum lançamento",
+  "@emptyNenhumLancamento": {
+    "description": "Mensagem de estado vazio: nenhum lançamento"
+  },
+  "emptyNenhumEmail": "Nenhum e-mail",
+  "@emptyNenhumEmail": {
+    "description": "Mensagem de estado vazio: nenhum e-mail"
+  },
+
+  "errorCarregar": "Erro ao carregar. Tentar novamente",
+  "@errorCarregar": {
+    "description": "Mensagem de erro genérica de carregamento"
+  },
+  "errorGenerico": "Algo deu errado. Tente novamente.",
+  "@errorGenerico": {
+    "description": "Mensagem de erro genérica"
+  },
+  "errorEmailInvalido": "E-mail inválido",
+  "@errorEmailInvalido": {
+    "description": "Mensagem de erro: e-mail inválido"
+  },
+  "errorUsuarioInativo": "Usuário inativo não consegue entrar.",
+  "@errorUsuarioInativo": {
+    "description": "Mensagem de erro: usuário inativo"
+  },
+  "errorSemInternet": "Sem conexão com o servidor.",
+  "@errorSemInternet": {
+    "description": "Mensagem de erro: sem conexão"
+  },
+
+  "dialogExcluirCliente": "Excluir cliente?",
+  "@dialogExcluirCliente": {
+    "description": "Confirmação de exclusão de cliente"
+  },
+  "dialogExcluirProduto": "Excluir produto?",
+  "@dialogExcluirProduto": {
+    "description": "Confirmação de exclusão de produto"
+  },
+  "dialogExcluirServico": "Excluir serviço?",
+  "@dialogExcluirServico": {
+    "description": "Confirmação de exclusão de serviço"
+  },
+  "dialogExcluirOs": "Excluir OS #${id}?",
+  "@dialogExcluirOs": {
+    "description": "Confirmação de exclusão de OS",
+    "placeholders": {
+      "id": {
+        "type": "int",
+        "example": "42"
+      }
+    }
+  },
+  "dialogExcluirVenda": "Excluir a venda #${id}?",
+  "@dialogExcluirVenda": {
+    "description": "Confirmação de exclusão de venda",
+    "placeholders": {
+      "id": {
+        "type": "int",
+        "example": "42"
+      }
+    }
+  },
+  "dialogExcluirCobranca": "Excluir a cobrança #${id}?",
+  "@dialogExcluirCobranca": {
+    "description": "Confirmação de exclusão de cobrança",
+    "placeholders": {
+      "id": {
+        "type": "int",
+        "example": "42"
+      }
+    }
+  },
+  "dialogExcluirLancamento": "Excluir o lançamento?",
+  "@dialogExcluirLancamento": {
+    "description": "Confirmação de exclusão de lançamento"
+  },
+  "dialogExcluirAnexo": "Excluir anexo?",
+  "@dialogExcluirAnexo": {
+    "description": "Confirmação de exclusão de anexo"
+  },
+  "dialogExcluirAnotacao": "Excluir anotação?",
+  "@dialogExcluirAnotacao": {
+    "description": "Confirmação de exclusão de anotação"
+  },
+  "dialogExcluirTermo": "Excluir o termo?",
+  "@dialogExcluirTermo": {
+    "description": "Confirmação de exclusão de termo de garantia"
+  },
+  "dialogSairDaConta": "Sair da conta?",
+  "@dialogSairDaConta": {
+    "description": "Confirmação de saída da conta"
+  },
+  "dialogRedefinir2fa": "Redefinir a verificação em duas etapas?",
+  "@dialogRedefinir2fa": {
+    "description": "Confirmação de redefinição do segundo fator"
+  },
+  "dialogGerarNovaChave": "Gerar uma chave nova?",
+  "@dialogGerarNovaChave": {
+    "description": "Confirmação para gerar nova chave de recuperação"
+  },
+  "dialogEncerrarSessoes": "Encerrar todas as outras?",
+  "@dialogEncerrarSessoes": {
+    "description": "Confirmação para encerrar outras sessões"
+  },
+  "dialogRemoverItem": "Remover item?",
+  "@dialogRemoverItem": {
+    "description": "Confirmação de remoção de item"
+  },
+  "dialogLimparAuditoria": "Limpar a auditoria?",
+  "@dialogLimparAuditoria": {
+    "description": "Confirmação de limpeza da auditoria"
+  },
+
+  "osNovaOs": "Nova OS",
+  "@osNovaOs": {
+    "description": "Botão: nova ordem de serviço"
+  },
+  "osMinhasOs": "Minhas OS",
+  "@osMinhasOs": {
+    "description": "Rótulo: minhas ordens de serviço"
+  },
+  "osOrdensDeServico": "Ordens de serviço",
+  "@osOrdensDeServico": {
+    "description": "Título: ordens de serviço"
+  },
+  "osAbrirOrdem": "Abrir ordem de serviço",
+  "@osAbrirOrdem": {
+    "description": "Ação: abrir ordem de serviço"
+  },
+  "osNumeroOs": "OS #${id}",
+  "@osNumeroOs": {
+    "description": "Identificador de ordem de serviço",
+    "placeholders": {
+      "id": {
+        "type": "int",
+        "example": "42"
+      }
+    }
+  },
+  "osNumeroOsStatus": "OS #${id} · ${status}",
+  "@osNumeroOsStatus": {
+    "description": "Identificador de OS com status",
+    "placeholders": {
+      "id": {
+        "type": "int",
+        "example": "42"
+      },
+      "status": {
+        "type": "String",
+        "example": "Aberto"
+      }
+    }
+  },
+  "osBuscarPorNumero": "Buscar por cliente ou número",
+  "@osBuscarPorNumero": {
+    "description": "Placeholder de busca de OS"
+  },
+  "osAbrirPeloNumero": "Abrir OS pelo número",
+  "@osAbrirPeloNumero": {
+    "description": "Ação: abrir OS pelo número"
+  },
+  "osEquipamentoProblema": "Equipamento e problema",
+  "@osEquipamentoProblema": {
+    "description": "Campo: equipamento e problema"
+  },
+  "osEquipamentoServico": "Equipamento ou serviço",
+  "@osEquipamentoServico": {
+    "description": "Campo: equipamento ou serviço"
+  },
+  "osQualProblema": "Qual o problema?",
+  "@osQualProblema": {
+    "description": "Campo: qual o problema"
+  },
+  "osDefeitoRelatado": "Defeito relatado",
+  "@osDefeitoRelatado": {
+    "description": "Campo: defeito relatado"
+  },
+  "osDescrevaAnotacao": "Escreva uma anotação...",
+  "@osDescrevaAnotacao": {
+    "description": "Placeholder de anotação"
+  },
+  "osLaudoTecnico": "Laudo técnico",
+  "@osLaudoTecnico": {
+    "description": "Campo: laudo técnico"
+  },
+  "osObservacoesInternas": "Observações internas",
+  "@osObservacoesInternas": {
+    "description": "Campo: observações internas"
+  },
+  "osObservacoesCliente": "Observações para o cliente",
+  "@osObservacoesCliente": {
+    "description": "Campo: observações para o cliente"
+  },
+  "osParelhoCliente": "Para o cliente",
+  "@osParelhoCliente": {
+    "description": "Rótulo: para o cliente"
+  },
+  "osRegistrarFotos": "Registre fotos do equipamento, peças e do serviço realizado.",
+  "@osRegistrarFotos": {
+    "description": "Instrução para registrar fotos"
+  },
+  "osRegistrarAndamento": "Registre o andamento do atendimento para a equipe.",
+  "@osRegistrarAndamento": {
+    "description": "Instrução para registrar andamento"
+  },
+  "osAnotacoes": "Anotações",
+  "@osAnotacoes": {
+    "description": "Aba: anotações"
+  },
+  "osItens": "Itens",
+  "@osItens": {
+    "description": "Aba: itens"
+  },
+  "osAnexos": "Anexos",
+  "@osAnexos": {
+    "description": "Aba: anexos"
+  },
+  "osAnexosContagem": "Anexos · {count}",
+  "@osAnexosContagem": {
+    "description": "Contagem de anexos",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "osQuantidadePreco": "Defina quantidade e preço",
+  "@osQuantidadePreco": {
+    "description": "Instrução para quantidade e preço"
+  },
+  "osDescontoItem": "Desconto do item",
+  "@osDescontoItem": {
+    "description": "Rótulo: desconto do item"
+  },
+  "osEstoqueItem": "Estoque: {estoque}",
+  "@osEstoqueItem": {
+    "description": "Estoque do item",
+    "placeholders": {
+      "estoque": {
+        "type": "int",
+        "example": "10"
+      }
+    }
+  },
+  "osEstoqueAtual": "Estoque atual: {estoque} {unidade}",
+  "@osEstoqueAtual": {
+    "description": "Estoque atual do produto",
+    "placeholders": {
+      "estoque": {
+        "type": "String",
+        "example": "10"
+      },
+      "unidade": {
+        "type": "String",
+        "example": "un"
+      }
+    }
+  },
+  "osOpcoes": "{count} opções",
+  "@osOpcoes": {
+    "description": "Contagem de opções",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "osValorDesconto": "Desconto de {valor}",
+  "@osValorDesconto": {
+    "description": "Valor do desconto",
+    "placeholders": {
+      "valor": {
+        "type": "String",
+        "example": "R$ 10,00"
+      }
+    }
+  },
+  "osNovoStatus": "Mudar status",
+  "@osNovoStatus": {
+    "description": "Ação: mudar status da OS"
+  },
+
+  "clienteNovo": "Novo cliente",
+  "@clienteNovo": {
+    "description": "Botão: novo cliente"
+  },
+  "clienteEditar": "Editar cliente",
+  "@clienteEditar": {
+    "description": "Ação: editar cliente"
+  },
+  "clienteBuscar": "Buscar por nome, telefone ou documento",
+  "@clienteBuscar": {
+    "description": "Placeholder de busca de clientes"
+  },
+  "clienteSelecionar": "Selecionar cliente",
+  "@clienteSelecionar": {
+    "description": "Ação: selecionar cliente"
+  },
+  "clienteAreaDoCliente": "Área do cliente",
+  "@clienteAreaDoCliente": {
+    "description": "Rótulo: área do cliente"
+  },
+  "clienteCompras": "Compras",
+  "@clienteCompras": {
+    "description": "Rótulo: compras"
+  },
+  "clienteSuasCompras": "Suas compras na assistência aparecem aqui.",
+  "@clienteSuasCompras": {
+    "description": "Mensagem da área do cliente sobre compras"
+  },
+  "clienteAcompanhe": "Acompanhe suas ordens de serviço, compras e cobranças, e pague com PIX.",
+  "@clienteAcompanhe": {
+    "description": "Mensagem da área do cliente"
+  },
+  "clienteQuandoAssistenciaAbrir": "Quando a assistência abrir uma OS para você, ela aparece aqui.",
+  "@clienteQuandoAssistenciaAbrir": {
+    "description": "Mensagem da área do cliente sobre OS"
+  },
+  "clienteSouCliente": "Sou cliente",
+  "@clienteSouCliente": {
+    "description": "Opção: sou cliente"
+  },
+  "clienteSouAssistencia": "Sou da assistência",
+  "@clienteSouAssistencia": {
+    "description": "Opção: sou da assistência"
+  },
+  "clienteTambemFornecedor": "Também é fornecedor",
+  "@clienteTambemFornecedor": {
+    "description": "Opção: também é fornecedor"
+  },
+  "clienteExcluirMensagem": "Excluir {nome}?",
+  "@clienteExcluirMensagem": {
+    "description": "Confirmação de exclusão com nome",
+    "placeholders": {
+      "nome": {
+        "type": "String",
+        "example": "Maria"
+      }
+    }
+  },
+
+  "produtoNovo": "Novo produto",
+  "@produtoNovo": {
+    "description": "Botão: novo produto"
+  },
+  "produtoEditar": "Editar produto",
+  "@produtoEditar": {
+    "description": "Ação: editar produto"
+  },
+  "produtoBuscar": "Buscar produto",
+  "@produtoBuscar": {
+    "description": "Placeholder de busca de produtos"
+  },
+  "produtoDescricaoEquipamento": "Descrição do produto/equipamento",
+  "@produtoDescricaoEquipamento": {
+    "description": "Campo: descrição do produto/equipamento"
+  },
+  "produtoServicos": "Serviços",
+  "@produtoServicos": {
+    "description": "Rótulo: serviços"
+  },
+  "produtoPrecos": "Preços",
+  "@produtoPrecos": {
+    "description": "Rótulo: preços"
+  },
+  "produtoSomenteEstoqueBaixo": "Só estoque baixo",
+  "@produtoSomenteEstoqueBaixo": {
+    "description": "Filtro: somente estoque baixo"
+  },
+
+  "servicoNovo": "Novo serviço",
+  "@servicoNovo": {
+    "description": "Botão: novo serviço"
+  },
+  "servicoEditar": "Editar serviço",
+  "@servicoEditar": {
+    "description": "Ação: editar serviço"
+  },
+  "servicoBuscar": "Buscar serviço",
+  "@servicoBuscar": {
+    "description": "Placeholder de busca de serviços"
+  },
+
+  "vendaNova": "Nova venda",
+  "@vendaNova": {
+    "description": "Botão: nova venda"
+  },
+  "vendaNumero": "Venda #${id}",
+  "@vendaNumero": {
+    "description": "Identificador de venda",
+    "placeholders": {
+      "id": {
+        "type": "int",
+        "example": "42"
+      }
+    }
+  },
+  "vendaDataVenda": "Data da venda",
+  "@vendaDataVenda": {
+    "description": "Campo: data da venda"
+  },
+  "vendaAdicioneProdutos": "Adicione os produtos vendidos.",
+  "@vendaAdicioneProdutos": {
+    "description": "Instrução para adicionar produtos vendidos"
+  },
+  "vendaEditar": "Editar venda #${id}",
+  "@vendaEditar": {
+    "description": "Ação: editar venda",
+    "placeholders": {
+      "id": {
+        "type": "int",
+        "example": "42"
+      }
+    }
+  },
+
+  "financeiroLancamento": "Lançamento",
+  "@financeiroLancamento": {
+    "description": "Rótulo: lançamento"
+  },
+  "financeiroDescricaoLancamento": "Descrição do lançamento",
+  "@financeiroDescricaoLancamento": {
+    "description": "Campo: descrição do lançamento"
+  },
+  "financeiroDataPagamento": "Data do pagamento",
+  "@financeiroDataPagamento": {
+    "description": "Campo: data do pagamento"
+  },
+  "financeiroDataRecebimento": "Data do recebimento",
+  "@financeiroDataRecebimento": {
+    "description": "Campo: data do recebimento"
+  },
+  "financeiroMaisDeUmaCriaLancamento": "Mais de uma cria um lançamento por mês.",
+  "@financeiroMaisDeUmaCriaLancamento": {
+    "description": "Dica sobre recorrência de lançamento"
+  },
+
+  "cobrancaGerar": "Gerar cobrança",
+  "@cobrancaGerar": {
+    "description": "Botão: gerar cobrança"
+  },
+  "cobrancaNumero": "Cobrança #{id} · {origem}",
+  "@cobrancaNumero": {
+    "description": "Identificador de cobrança",
+    "placeholders": {
+      "id": {
+        "type": "int",
+        "example": "42"
+      },
+      "origem": {
+        "type": "String",
+        "example": "Venda"
+      }
+    }
+  },
+  "cobrancaAbrirBoleto": "Abrir boleto ou link",
+  "@cobrancaAbrirBoleto": {
+    "description": "Ação: abrir boleto ou link"
+  },
+  "cobrancaPagarPix": "Pagar com PIX",
+  "@cobrancaPagarPix": {
+    "description": "Ação: pagar com PIX"
+  },
+  "cobrancaCobrarPix": "Cobrar com PIX",
+  "@cobrancaCobrarPix": {
+    "description": "Ação: cobrar com PIX"
+  },
+  "cobrancaConfirmarPagamento": "Confirmar pagamento",
+  "@cobrancaConfirmarPagamento": {
+    "description": "Ação: confirmar pagamento"
+  },
+  "cobrancaCancelarNoGateway": "Cancelar no gateway",
+  "@cobrancaCancelarNoGateway": {
+    "description": "Ação: cancelar no gateway"
+  },
+  "cobrancaConsultarGateway": "Consultar status no gateway",
+  "@cobrancaConsultarGateway": {
+    "description": "Ação: consultar status no gateway"
+  },
+  "cobrancaCopiarPix": "Copiar PIX copia e cola",
+  "@cobrancaCopiarPix": {
+    "description": "Ação: copiar PIX copia e cola"
+  },
+  "cobrancaCopiarCodigoBarras": "Copiar código de barras",
+  "@cobrancaCopiarCodigoBarras": {
+    "description": "Ação: copiar código de barras"
+  },
+  "cobrancaAbrirParaPagar": "Abrir para pagar",
+  "@cobrancaAbrirParaPagar": {
+    "description": "Ação: abrir para pagar"
+  },
+  "cobrancaCodigoBarras": "Código de barras",
+  "@cobrancaCodigoBarras": {
+    "description": "Rótulo: código de barras"
+  },
+  "cobrancaCancelarMensagem": "Cancelar a cobrança #{id}?",
+  "@cobrancaCancelarMensagem": {
+    "description": "Confirmação de cancelamento de cobrança",
+    "placeholders": {
+      "id": {
+        "type": "int",
+        "example": "42"
+      }
+    }
+  },
+  "cobrancaNenhumGateway": "Nenhum gateway de pagamento está configurado no MAP-OS. Configure em Configurações › Pagamentos no painel.",
+  "@cobrancaNenhumGateway": {
+    "description": "Aviso quando não há gateway configurado"
+  },
+
+  "garantiaTermos": "Termos de garantia",
+  "@garantiaTermos": {
+    "description": "Rótulo: termos de garantia"
+  },
+  "garantiaTermo": "Termo de garantia",
+  "@garantiaTermo": {
+    "description": "Rótulo: termo de garantia"
+  },
+  "garantiaNovoTermo": "Novo termo",
+  "@garantiaNovoTermo": {
+    "description": "Botão: novo termo de garantia"
+  },
+  "garantiaBuscarTermo": "Buscar termo",
+  "@garantiaBuscarTermo": {
+    "description": "Placeholder de busca de termos"
+  },
+  "garantiaAte": "Garantia até",
+  "@garantiaAte": {
+    "description": "Rótulo: garantia até"
+  },
+
+  "arquivosBuscar": "Buscar arquivo",
+  "@arquivosBuscar": {
+    "description": "Placeholder de busca de arquivos"
+  },
+  "arquivosEnviar": "Enviar arquivo",
+  "@arquivosEnviar": {
+    "description": "Ação: enviar arquivo"
+  },
+
+  "relatorioGerar": "Gerar",
+  "@relatorioGerar": {
+    "description": "Botão: gerar relatório"
+  },
+
+  "adminUsuarios": "Usuários",
+  "@adminUsuarios": {
+    "description": "Módulo: usuários"
+  },
+  "adminGrupos": "Grupos de permissão",
+  "@adminGrupos": {
+    "description": "Módulo: grupos de permissão"
+  },
+  "adminNovoGrupo": "Novo grupo",
+  "@adminNovoGrupo": {
+    "description": "Botão: novo grupo"
+  },
+  "adminBuscarUsuario": "Buscar usuário",
+  "@adminBuscarUsuario": {
+    "description": "Placeholder de busca de usuários"
+  },
+  "adminEditarUsuario": "Editar usuário",
+  "@adminEditarUsuario": {
+    "description": "Ação: editar usuário"
+  },
+  "adminConfiguracoesSistema": "Configurações do sistema",
+  "@adminConfiguracoesSistema": {
+    "description": "Módulo: configurações do sistema"
+  },
+  "adminDadosEmpresa": "Dados da empresa",
+  "@adminDadosEmpresa": {
+    "description": "Seção: dados da empresa"
+  },
+  "adminEmitente": "Emitente",
+  "@adminEmitente": {
+    "description": "Seção: emitente"
+  },
+  "adminPreferencias": "Preferências",
+  "@adminPreferencias": {
+    "description": "Rótulo: preferências"
+  },
+
+  "perfilMeuPerfil": "Meu perfil",
+  "@perfilMeuPerfil": {
+    "description": "Rótulo: meu perfil"
+  },
+  "perfilEditarDados": "Editar meus dados",
+  "@perfilEditarDados": {
+    "description": "Ação: editar meus dados"
+  },
+  "perfilTrocarSenha": "Trocar senha",
+  "@perfilTrocarSenha": {
+    "description": "Ação: trocar senha"
+  },
+  "perfilSessaoAtivas": "Sessões ativas",
+  "@perfilSessaoAtivas": {
+    "description": "Rótulo: sessões ativas"
+  },
+  "perfilRedefinir2fa": "Redefinir 2FA",
+  "@perfilRedefinir2fa": {
+    "description": "Ação: redefinir segundo fator"
+  },
+  "perfilExigir2fa": "Exigir verificação em duas etapas",
+  "@perfilExigir2fa": {
+    "description": "Opção: exigir verificação em duas etapas"
+  },
+  "perfilSenhaAtual": "Senha atual",
+  "@perfilSenhaAtual": {
+    "description": "Campo: senha atual"
+  },
+  "perfilNovaSenha": "Nova senha",
+  "@perfilNovaSenha": {
+    "description": "Campo: nova senha"
+  },
+  "perfilRepitaNovaSenha": "Repita a nova senha",
+  "@perfilRepitaNovaSenha": {
+    "description": "Campo: repita a nova senha"
+  },
+  "perfilCodigosRecuperacao": "Códigos de recuperação",
+  "@perfilCodigosRecuperacao": {
+    "description": "Rótulo: códigos de recuperação"
+  },
+  "perfilGerarCodigos": "Gerar novos códigos de recuperação",
+  "@perfilGerarCodigos": {
+    "description": "Ação: gerar novos códigos de recuperação"
+  },
+  "perfilAvisoCodigos": "Guarde estes códigos num lugar seguro. Cada um vale uma vez, no lugar do código do aplicativo. Eles não aparecem de novo.",
+  "@perfilAvisoCodigos": {
+    "description": "Aviso sobre códigos de recuperação"
+  },
+  "perfilGuardei": "Guardei",
+  "@perfilGuardei": {
+    "description": "Botão: guardei"
+  },
+  "perfilDesligarApi": "Desligar a API?",
+  "@perfilDesligarApi": {
+    "description": "Confirmação de desligamento da API"
+  },
+  "perfilEncerrarSessoes": "Encerrar as outras sessões?",
+  "@perfilEncerrarSessoes": {
+    "description": "Confirmação de encerramento das outras sessões"
+  },
+  "perfilAvisoDesligarApi": "O aplicativo para de funcionar para todos, inclusive aqui. Só dá para ligar de novo pelo painel web.",
+  "@perfilAvisoDesligarApi": {
+    "description": "Aviso ao desligar a API"
+  },
+  "perfilAvisoEncerrarSessoes": "Os outros aparelhos vão precisar entrar de novo.",
+  "@perfilAvisoEncerrarSessoes": {
+    "description": "Aviso ao encerrar as outras sessões"
+  },
+  "perfilAvisoSair": "Todos os aparelhos saem da conta, inclusive este. Você vai precisar entrar de novo.",
+  "@perfilAvisoSair": {
+    "description": "Aviso ao sair da conta"
+  },
+
+  "settingsSobreApp": "Sobre o app",
+  "@settingsSobreApp": {
+    "description": "Item de configurações: sobre o app"
+  },
+  "settingsLimparOffline": "Limpar dados offline",
+  "@settingsLimparOffline": {
+    "description": "Ação: limpar dados offline"
+  },
+  "settingsAvisoOffline": "Remove as informações salvas para uso sem internet",
+  "@settingsAvisoOffline": {
+    "description": "Descrição da ação limpar dados offline"
+  },
+  "settingsApoieProjeto": "Apoie o projeto",
+  "@settingsApoieProjeto": {
+    "description": "Item de configurações: apoie o projeto"
+  },
+  "settingsAjudeEvoluir": "Ajude a manter o MAP-OS evoluindo",
+  "@settingsAjudeEvoluir": {
+    "description": "Subtítulo: ajude a manter o MAP-OS evoluindo"
+  },
+  "settingsCodigoFonte": "Código-fonte do app",
+  "@settingsCodigoFonte": {
+    "description": "Item de configurações: código-fonte do app"
+  },
+  "settingsUltimaVersao": "Última versão",
+  "@settingsUltimaVersao": {
+    "description": "Rótulo: última versão"
+  },
+  "settingsVersaoInstalada": "Versão instalada",
+  "@settingsVersaoInstalada": {
+    "description": "Rótulo: versão instalada"
+  },
+  "settingsConectado": "Conexão estabelecida!",
+  "@settingsConectado": {
+    "description": "Mensagem de conexão bem-sucedida"
+  },
+  "settingsTrocarServidor": "Para trocar de servidor, saia e entre novamente",
+  "@settingsTrocarServidor": {
+    "description": "Aviso ao tentar trocar de servidor"
+  },
+  "settingsLimiteOffline": "Acesso válido até",
+  "@settingsLimiteOffline": {
+    "description": "Rótulo: acesso offline válido até"
+  },
+
+  "agendaNenhumaOsDia": "Nenhuma OS neste dia",
+  "@agendaNenhumaOsDia": {
+    "description": "Mensagem de agenda sem OS"
+  },
+
+  "onboardingErroServidor": "Não foi possível conectar ao servidor.",
+  "@onboardingErroServidor": {
+    "description": "Erro ao conectar ao servidor"
+  },
+  "onboardingPular": "Pular",
+  "@onboardingPular": {
+    "description": "Botão: pular onboarding"
+  },
+  "onboardingQrServidor": "Escanear QR code do servidor",
+  "@onboardingQrServidor": {
+    "description": "Ação: escanear QR code do servidor"
+  },
+  "onboardingLerQrServidor": "Ler QR code do servidor",
+  "@onboardingLerQrServidor": {
+    "description": "Ação: ler QR code do servidor"
+  },
+  "onboardingAbrirNavegador": "Abra o endereço no navegador: deve aparecer a tela de login do MAP-OS.",
+  "@onboardingAbrirNavegador": {
+    "description": "Instrução para abrir o endereço no navegador"
+  },
+  "onboardingBloqueadoNavegador": "Acesso bloqueado pelo navegador",
+  "@onboardingBloqueadoNavegador": {
+    "description": "Erro: acesso bloqueado pelo navegador"
+  },
+
+  "anexoAdicionarFoto": "Adicionar foto",
+  "@anexoAdicionarFoto": {
+    "description": "Ação: adicionar foto"
+  },
+  "anexoTirarFoto": "Tirar foto",
+  "@anexoTirarFoto": {
+    "description": "Ação: tirar foto"
+  },
+  "anexoEscolherGaleria": "Escolher da galeria",
+  "@anexoEscolherGaleria": {
+    "description": "Ação: escolher da galeria"
+  },
+  "anexoTrocarFoto": "Trocar foto",
+  "@anexoTrocarFoto": {
+    "description": "Ação: trocar foto"
+  },
+  "anexoAbrirCompartilhar": "Abrir ou compartilhar",
+  "@anexoAbrirCompartilhar": {
+    "description": "Ação: abrir ou compartilhar anexo"
+  },
+  "anexoEnviado": "Anexo enviado.",
+  "@anexoEnviado": {
+    "description": "Mensagem: anexo enviado"
+  },
+  "anexoExcluido": "Anexo excluído.",
+  "@anexoExcluido": {
+    "description": "Mensagem: anexo excluído"
+  },
+
+  "emailFila": "Fila de e-mails",
+  "@emailFila": {
+    "description": "Rótulo: fila de e-mails"
+  },
+  "emailEnviadoNaFila": "E-mail na fila de envio.",
+  "@emailEnviadoNaFila": {
+    "description": "Mensagem: e-mail na fila de envio"
+  },
+  "emailRemovido": "E-mail removido.",
+  "@emailRemovido": {
+    "description": "Mensagem: e-mail removido"
+  },
+
+  "creditosDesenvolvidoPor": "Desenvolvido por {nomes}",
+  "@creditosDesenvolvidoPor": {
+    "description": "Créditos dos desenvolvedores",
+    "placeholders": {
+      "nomes": {
+        "type": "String",
+        "example": "Felipe Santt & Julio Lobo"
+      }
+    }
+  },
+  "creditosProjetoGithub": "Projeto no GitHub",
+  "@creditosProjetoGithub": {
+    "description": "Tooltip do link do GitHub"
+  },
+  "creditosComunidadeWhatsapp": "Comunidade no WhatsApp",
+  "@creditosComunidadeWhatsapp": {
+    "description": "Tooltip do link do WhatsApp"
+  },
+  "creditosSiteApp": "Site do app",
+  "@creditosSiteApp": {
+    "description": "Tooltip do link do site do app"
+  },
+
+  "easterEggNovaObra": "Mais uma! 🔥",
+  "@easterEggNovaObra": {
+    "description": "Texto do easter egg"
+  },
+  "easterEggBackEnd": "Ai! Isso doeu no back-end 😵",
+  "@easterEggBackEnd": {
+    "description": "Texto do easter egg"
+  },
+
+  "onboardingComecar": "Começar",
+  "@onboardingComecar": {
+    "description": "Botão do onboarding: começar"
+  },
+  "onboardingProximo": "Próximo",
+  "@onboardingProximo": {
+    "description": "Botão do onboarding: próximo"
+  },
+  "onboardingContinuar": "Continuar",
+  "@onboardingContinuar": {
+    "description": "Botão do onboarding: continuar"
+  },
+  "onboardingUsarServidor": "Usar este servidor",
+  "@onboardingUsarServidor": {
+    "description": "Botão do onboarding: usar este servidor"
+  },
+  "onboardingTestarConexao": "Testar conexão",
+  "@onboardingTestarConexao": {
+    "description": "Botão do onboarding: testar conexão"
+  },
+  "onboardingTestarNovamente": "Testar novamente",
+  "@onboardingTestarNovamente": {
+    "description": "Botão do onboarding: testar novamente"
+  },
+  "onboardingFazerLogin": "Fazer login",
+  "@onboardingFazerLogin": {
+    "description": "Botão do onboarding: fazer login"
+  },
+  "onboardingComoUsarApp": "Como você vai\nusar o app?",
+  "@onboardingComoUsarApp": {
+    "description": "Título da página de perfil do onboarding"
+  },
+  "onboardingEscolhaTipoConta": "Escolha o tipo de conta e confirme o servidor.",
+  "@onboardingEscolhaTipoConta": {
+    "description": "Subtítulo da página de perfil (modo serverOnly)"
+  },
+  "onboardingTrocarDepois": "Dá para trocar depois em \"Alterar\", na tela de login.",
+  "@onboardingTrocarDepois": {
+    "description": "Subtítulo da página de perfil (modo normal)"
+  },
+  "onboardingSouAssistenciaTexto": "Técnico, atendente ou administrador: gerencie OS, clientes, estoque e financeiro.",
+  "@onboardingSouAssistenciaTexto": {
+    "description": "Descrição do modo assistência"
+  },
+  "onboardingLoginUsuarioPainel": "Login de usuário do painel",
+  "@onboardingLoginUsuarioPainel": {
+    "description": "Badge do modo assistência"
+  },
+  "onboardingEnderecoHttps": "Endereço com HTTPS: mudamos para \"Hospedado\".",
+  "@onboardingEnderecoHttps": {
+    "description": "Toast quando detecta HTTPS"
+  },
+  "onboardingEnderecoHttp": "Endereço com HTTP: mudamos para \"Rede local\".",
+  "@onboardingEnderecoHttp": {
+    "description": "Toast quando detecta HTTP"
+  },
+
+  "saudacaoBomDia": "Bom dia",
+  "@saudacaoBomDia": {
+    "description": "Saudação: bom dia"
+  },
+  "saudacaoBoaTarde": "Boa tarde",
+  "@saudacaoBoaTarde": {
+    "description": "Saudação: boa tarde"
+  },
+  "saudacaoBoaNoite": "Boa noite",
+  "@saudacaoBoaNoite": {
+    "description": "Saudação: boa noite"
+  },
+
+  "errorSemConexao": "Sem conexão",
+  "@errorSemConexao": {
+    "description": "Título de erro: sem conexão"
+  },
+  "errorNaoFoiPossivelCarregar": "Não foi possível carregar",
+  "@errorNaoFoiPossivelCarregar": {
+    "description": "Título de erro: não foi possível carregar"
+  },
+  "actionTentarNovamente": "Tentar novamente",
+  "@actionTentarNovamente": {
+    "description": "Botão de ação: tentar novamente"
+  },
+
+  "filtroTodas": "Todas",
+  "@filtroTodas": {
+    "description": "Filtro: todas"
+  },
+
+  "clienteBuscarDoc": "Buscar por nome, documento...",
+  "@clienteBuscarDoc": {
+    "description": "Placeholder de busca de clientes por documento"
+  },
+  "clienteNenhumEncontrado": "Nenhum cliente encontrado",
+  "@clienteNenhumEncontrado": {
+    "description": "Estado vazio: nenhum cliente encontrado na busca"
+  },
+  "clienteNenhumCadastrado": "Nenhum cliente cadastrado",
+  "@clienteNenhumCadastrado": {
+    "description": "Estado vazio: nenhum cliente cadastrado"
+  },
+  "clienteTenteOutroTermo": "Tente outro termo de busca.",
+  "@clienteTenteOutroTermo": {
+    "description": "Mensagem para busca sem resultados"
+  },
+  "clienteCadastrePrimeiro": "Cadastre o primeiro cliente para começar.",
+  "@clienteCadastrePrimeiro": {
+    "description": "Mensagem de estado vazio inicial"
+  },
+  "clienteSemContato": "Sem contato",
+  "@clienteSemContato": {
+    "description": "Texto quando cliente não tem contato"
+  },
+  "clienteBuscarNomeTelefone": "Buscar por nome, telefone ou documento",
+  "@clienteBuscarNomeTelefone": {
+    "description": "Placeholder de busca de clientes"
+  },
+
+  "produtoBuscarDescricao": "Buscar por descrição ou código",
+  "@produtoBuscarDescricao": {
+    "description": "Placeholder de busca de produtos"
+  },
+  "produtoNenhumCadastrado": "Nenhum produto cadastrado",
+  "@produtoNenhumCadastrado": {
+    "description": "Estado vazio: nenhum produto"
+  },
+
+  "servicoBuscarDescricao": "Buscar por descrição",
+  "@servicoBuscarDescricao": {
+    "description": "Placeholder de busca de serviços"
+  },
+
+  "buscarClienteOuNumero": "Buscar por cliente ou nº",
+  "@buscarClienteOuNumero": {
+    "description": "Placeholder genérico de busca"
+  },
+
+  "produtoNenhumEncontrado": "Nenhum produto encontrado",
+  "@produtoNenhumEncontrado": {
+    "description": "Estado vazio: busca de produto sem resultado"
+  },
+  "servicoSemDescricao": "Sem descrição.",
+  "@servicoSemDescricao": {
+    "description": "Texto quando serviço não tem descrição"
+  },
+  "servicoExcluido": "Serviço excluído.",
+  "@servicoExcluido": {
+    "description": "Mensagem de sucesso ao excluir serviço"
+  },
+  "servicoExcluirMsg": "\"{nome}\" será removido permanentemente.",
+  "@servicoExcluirMsg": {
+    "description": "Mensagem de confirmação de exclusão de serviço",
+    "placeholders": {
+      "nome": {
+        "type": "String",
+        "example": "Manutenção"
+      }
+    }
+  },
+  "servicoNenhumEncontrado": "Nenhum serviço encontrado",
+  "@servicoNenhumEncontrado": {
+    "description": "Estado vazio: busca de serviço sem resultado"
+  },
+
+  "settingsSecaoAparencia": "Aparência",
+  "@settingsSecaoAparencia": {
+    "description": "Seção de configurações: aparência"
+  },
+  "settingsTema": "Tema",
+  "@settingsTema": {
+    "description": "Rótulo: tema"
+  },
+  "settingsTemaSistema": "Sistema",
+  "@settingsTemaSistema": {
+    "description": "Opção de tema: sistema"
+  },
+  "settingsTemaClaro": "Claro",
+  "@settingsTemaClaro": {
+    "description": "Opção de tema: claro"
+  },
+  "settingsTemaEscuro": "Escuro",
+  "@settingsTemaEscuro": {
+    "description": "Opção de tema: escuro"
+  },
+  "settingsSecaoConexao": "Conexão",
+  "@settingsSecaoConexao": {
+    "description": "Seção de configurações: conexão"
+  },
+  "settingsNaoConfigurado": "Não configurado",
+  "@settingsNaoConfigurado": {
+    "description": "Texto quando servidor não está configurado"
+  },
+  "settingsDadosOfflineRemovidos": "Dados offline removidos.",
+  "@settingsDadosOfflineRemovidos": {
+    "description": "Mensagem de sucesso ao limpar dados offline"
+  },
+  "settingsSecaoConta": "Conta",
+  "@settingsSecaoConta": {
+    "description": "Seção de configurações: conta"
+  },
+  "settingsEntrarNovamente": "Você precisará entrar novamente para acessar o app.",
+  "@settingsEntrarNovamente": {
+    "description": "Mensagem de confirmação ao sair"
+  },
+
+  "formClienteAtualizado": "Cliente atualizado.",
+  "@formClienteAtualizado": {
+    "description": "Mensagem de sucesso ao atualizar cliente"
+  },
+  "formClienteCadastrado": "Cliente cadastrado.",
+  "@formClienteCadastrado": {
+    "description": "Mensagem de sucesso ao cadastrar cliente"
+  },
+  "formCepNaoEncontrado": "CEP não encontrado.",
+  "@formCepNaoEncontrado": {
+    "description": "Erro quando CEP não é encontrado"
+  },
+  "formIdentificacao": "Identificação",
+  "@formIdentificacao": {
+    "description": "Seção do formulário: identificação"
+  },
+  "formNomeCompleto": "Nome completo",
+  "@formNomeCompleto": {
+    "description": "Campo: nome completo"
+  },
+  "formBuscarCep": "Buscar CEP",
+  "@formBuscarCep": {
+    "description": "Tooltip do botão buscar CEP"
+  },
+  "formPessoaContato": "Pessoa de contato",
+  "@formPessoaContato": {
+    "description": "Campo: pessoa de contato"
+  },
+  "formNovaSenhaOpcional": "Nova senha (opcional)",
+  "@formNovaSenhaOpcional": {
+    "description": "Campo: nova senha opcional (edição)"
+  },
+  "formSenhaAcessoOpcional": "Senha de acesso (opcional)",
+  "@formSenhaAcessoOpcional": {
+    "description": "Campo: senha de acesso opcional (cadastro)"
+  },
+  "formCelular": "Celular",
+  "@formCelular": {
+    "description": "Campo: celular"
+  },
+  "formServicoCadastrado": "Serviço cadastrado.",
+  "@formServicoCadastrado": {
+    "description": "Mensagem de sucesso ao cadastrar serviço"
+  },
+  "formServicoAtualizado": "Serviço atualizado.",
+  "@formServicoAtualizado": {
+    "description": "Mensagem de sucesso ao atualizar serviço"
+  },
+  "formInformePreco": "Informe o preço",
+  "@formInformePreco": {
+    "description": "Erro de validação: preço obrigatório"
+  },
+
+  "clienteExcluido": "Cliente excluído.",
+  "@clienteExcluido": {
+    "description": "Mensagem de sucesso ao excluir cliente"
+  },
+  "toastCopiado": "Copiado",
+  "@toastCopiado": {
+    "description": "Toast ao copiar para a área de transferência"
+  },
+  "clienteSemOrdens": "Este cliente ainda não tem ordens de serviço.",
+  "@clienteSemOrdens": {
+    "description": "Mensagem quando o cliente não tem OS"
+  },
+  "osEmAberto": "Em aberto",
+  "@osEmAberto": {
+    "description": "Rótulo de estatística: OS em aberto"
+  },
+  "osConcluidas": "Concluídas",
+  "@osConcluidas": {
+    "description": "Rótulo de estatística: OS concluídas"
+  },
+  "osMostrarMenos": "Mostrar menos",
+  "@osMostrarMenos": {
+    "description": "Botão: mostrar menos itens"
+  },
+  "osVerTodas": "Ver todas ({count})",
+  "@osVerTodas": {
+    "description": "Botão: ver todas as OS",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "12"
+      }
+    }
+  },
+  "acaoLigar": "Ligar",
+  "@acaoLigar": {
+    "description": "Botão de ação: ligar"
+  },
+  "commonFornecedor": "Fornecedor",
+  "@commonFornecedor": {
+    "description": "Etiqueta: fornecedor"
+  },
+  "commonDesde": "Desde {data}",
+  "@commonDesde": {
+    "description": "Etiqueta: desde uma data",
+    "placeholders": {
+      "data": {
+        "type": "String",
+        "example": "01/01/2026"
+      }
+    }
+  },
+  "commonSemDescricao": "Sem descrição",
+  "@commonSemDescricao": {
+    "description": "Texto quando não há descrição"
+  },
+
+  "formProdutoCadastrado": "Produto cadastrado.",
+  "@formProdutoCadastrado": {
+    "description": "Mensagem de sucesso ao cadastrar produto"
+  },
+  "formProdutoAtualizado": "Produto atualizado.",
+  "@formProdutoAtualizado": {
+    "description": "Mensagem de sucesso ao atualizar produto"
+  },
+  "produtoCodigoBarras": "Código de barras",
+  "@produtoCodigoBarras": {
+    "description": "Campo: código de barras"
+  },
+  "produtoUnidade": "Unidade",
+  "@produtoUnidade": {
+    "description": "Campo: unidade de medida"
+  },
+  "produtoPrecoVenda": "Venda",
+  "@produtoPrecoVenda": {
+    "description": "Campo: preço de venda"
+  },
+  "commonEstoqueAtual": "Atual",
+  "@commonEstoqueAtual": {
+    "description": "Campo: estoque atual"
+  },
+
+  "produtoEstoqueAtualComUnidade": "Estoque atual: {estoque} {unidade}",
+  "@produtoEstoqueAtualComUnidade": {
+    "description": "Texto no diálogo de ajuste de estoque",
+    "placeholders": {
+      "estoque": {
+        "type": "String",
+        "example": "10"
+      },
+      "unidade": {
+        "type": "String",
+        "example": "UNID"
+      }
+    }
+  },
+  "formAjudaQuantidadeNegativa": "Use número negativo para retirar (ex.: -2).",
+  "@formAjudaQuantidadeNegativa": {
+    "description": "Texto de ajuda do campo de quantidade no ajuste de estoque"
+  },
+  "produtoEstoqueAjustado": "Estoque ajustado ({delta}).",
+  "@produtoEstoqueAjustado": {
+    "description": "Mensagem de sucesso ao ajustar estoque",
+    "placeholders": {
+      "delta": {
+        "type": "String",
+        "example": "+2"
+      }
+    }
+  },
+  "produtoExcluirMsg": "\"{nome}\" será removido permanentemente.",
+  "@produtoExcluirMsg": {
+    "description": "Mensagem de confirmação de exclusão de produto",
+    "placeholders": {
+      "nome": {
+        "type": "String",
+        "example": "Bateria 12V"
+      }
+    }
+  },
+  "produtoExcluido": "Produto excluído.",
+  "@produtoExcluido": {
+    "description": "Mensagem de sucesso ao excluir produto"
+  },
+  "produtoPrecoDeVenda": "Preço de venda",
+  "@produtoPrecoDeVenda": {
+    "description": "Rótulo: preço de venda no detalhe"
+  },
+  "produtoSemEstoque": "Produto sem estoque.",
+  "@produtoSemEstoque": {
+    "description": "Aviso: produto sem estoque"
+  },
+  "produtoEstoqueBaixo": "Estoque abaixo do mínimo definido.",
+  "@produtoEstoqueBaixo": {
+    "description": "Aviso: estoque abaixo do mínimo"
+  },
+
+  "aboutDescricao": "Aplicativo oficial para o sistema MAP-OS de gestão de ordens de serviço.",
+  "@aboutDescricao": {
+    "description": "Descrição do app na página Sobre"
+  },
+  "aboutEquipe": "Equipe",
+  "@aboutEquipe": {
+    "description": "Seção: equipe na página Sobre"
+  },
+  "aboutLinks": "Links",
+  "@aboutLinks": {
+    "description": "Seção: links na página Sobre"
+  },
+  "aboutErroAbrirLink": "Não foi possível abrir o link.",
+  "@aboutErroAbrirLink": {
+    "description": "Erro ao abrir link externo"
+  },
+  "aboutFeitoCom": "Feito com Flutter · Licença MIT",
+  "@aboutFeitoCom": {
+    "description": "Rodapé da página Sobre"
+  },
+  "aboutDevMobile": "Desenvolvimento mobile",
+  "@aboutDevMobile": {
+    "description": "Papel do membro da equipe: desenvolvimento mobile"
+  },
+  "aboutApiBackend": "API e back-end",
+  "@aboutApiBackend": {
+    "description": "Papel do membro da equipe: API e back-end"
+  },
+  "aboutColaborador": "Colaborador",
+  "@aboutColaborador": {
+    "description": "Papel do membro da equipe: colaborador"
+  },
+
+  "agendaFormatoMes": "Mês",
+  "@agendaFormatoMes": {
+    "description": "Formato do calendário: mês"
+  },
+  "agendaFormato2Semanas": "2 semanas",
+  "@agendaFormato2Semanas": {
+    "description": "Formato do calendário: duas semanas"
+  },
+  "agendaFormatoSemana": "Semana",
+  "@agendaFormatoSemana": {
+    "description": "Formato do calendário: semana"
+  },
+  "agendaContagemOrdens": "{count, plural, =1{1 ordem} other{{count} ordens}}",
+  "@agendaContagemOrdens": {
+    "description": "Contagem de ordens no dia selecionado",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+
+  "arquivoEnviado": "Arquivo enviado.",
+  "@arquivoEnviado": {
+    "description": "Mensagem de sucesso ao enviar arquivo"
+  },
+  "arquivoRenomearTitulo": "Renomear arquivo",
+  "@arquivoRenomearTitulo": {
+    "description": "Título do diálogo de renomear arquivo"
+  },
+  "arquivoSalvo": "Arquivo salvo.",
+  "@arquivoSalvo": {
+    "description": "Mensagem de sucesso ao renomear arquivo"
+  },
+  "arquivoExcluirMsg": "Excluir {nome}?",
+  "@arquivoExcluirMsg": {
+    "description": "Confirmação de exclusão de arquivo",
+    "placeholders": {
+      "nome": {
+        "type": "String",
+        "example": "Contrato.pdf"
+      }
+    }
+  },
+  "arquivoApagadoMsg": "O arquivo é apagado do servidor.",
+  "@arquivoApagadoMsg": {
+    "description": "Mensagem do diálogo de exclusão de arquivo"
+  },
+  "arquivoExcluido": "Arquivo excluído.",
+  "@arquivoExcluido": {
+    "description": "Mensagem de sucesso ao excluir arquivo"
+  },
+  "emptyNenhumArquivo": "Nenhum arquivo",
+  "@emptyNenhumArquivo": {
+    "description": "Estado vazio: nenhum arquivo"
+  },
+  "arquivosEmptyMsg": "Guarde contratos, notas e documentos da empresa.",
+  "@arquivosEmptyMsg": {
+    "description": "Mensagem do estado vazio da lista de arquivos"
+  },
+
+  "acaoVerTodas": "Ver todas",
+  "@acaoVerTodas": {
+    "description": "Botão: ver todos os itens"
+  },
+  "clienteNenhumAtendimento": "Nenhum atendimento em andamento. Precisa de algo? Toque em \"Abrir nova OS\".",
+  "@clienteNenhumAtendimento": {
+    "description": "Mensagem quando o cliente não tem OS em andamento"
+  },
+  "clienteConcluidasRecentemente": "Concluídas recentemente",
+  "@clienteConcluidasRecentemente": {
+    "description": "Seção: OS concluídas recentemente"
+  },
+  "clienteUltimasCompras": "Últimas compras",
+  "@clienteUltimasCompras": {
+    "description": "Seção: últimas compras"
+  },
+  "clienteOla": "Olá!",
+  "@clienteOla": {
+    "description": "Saudação sem nome"
+  },
+  "clienteOlaNome": "Olá, {nome}!",
+  "@clienteOlaNome": {
+    "description": "Saudação com nome do cliente",
+    "placeholders": {
+      "nome": {
+        "type": "String",
+        "example": "Ana"
+      }
+    }
+  },
+  "clienteAtendimentos": "{count, plural, =0{Nenhum atendimento em andamento.} =1{Você tem 1 atendimento em andamento.} other{Você tem {count} atendimentos em andamento.}}",
+  "@clienteAtendimentos": {
+    "description": "Quantidade de atendimentos em andamento",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "osDesde": "OS #{id} · desde {data}",
+  "@osDesde": {
+    "description": "Identificador de OS com data inicial",
+    "placeholders": {
+      "id": {
+        "type": "int",
+        "example": "42"
+      },
+      "data": {
+        "type": "String",
+        "example": "01/01/2026"
+      }
+    }
+  },
+  "osAbrirOs": "Abrir OS",
+  "@osAbrirOs": {
+    "description": "Tooltip: abrir ordem de serviço"
+  },
+  "formConteAtendimento": "Conte o que precisa de atendimento.",
+  "@formConteAtendimento": {
+    "description": "Erro de validação: descrição do atendimento"
+  },
+  "osAbertaMsg": "OS #{id} aberta. A assistência vai entrar em contato.",
+  "@osAbertaMsg": {
+    "description": "Mensagem de sucesso ao abrir OS pelo cliente",
+    "placeholders": {
+      "id": {
+        "type": "int",
+        "example": "42"
+      }
+    }
+  },
+  "commonEntrada": "Entrada",
+  "@commonEntrada": {
+    "description": "Rótulo: data de entrada da OS"
+  },
+  "clientePagarOs": "Pagar a OS #{id}",
+  "@clientePagarOs": {
+    "description": "Título do PIX da OS",
+    "placeholders": {
+      "id": {
+        "type": "int",
+        "example": "42"
+      }
+    }
+  },
+  "commonDetalhes": "Detalhes",
+  "@commonDetalhes": {
+    "description": "Seção: detalhes"
+  },
+  "commonEquipamento": "Equipamento",
+  "@commonEquipamento": {
+    "description": "Rótulo: equipamento"
+  },
+  "commonAndamento": "Andamento",
+  "@commonAndamento": {
+    "description": "Seção: andamento"
+  },
+  "compraNumero": "Compra #{id}",
+  "@compraNumero": {
+    "description": "Identificador de compra",
+    "placeholders": {
+      "id": {
+        "type": "int",
+        "example": "42"
+      }
+    }
+  },
+  "clientePagarCompra": "Pagar a compra #{id}",
+  "@clientePagarCompra": {
+    "description": "Título do PIX da compra",
+    "placeholders": {
+      "id": {
+        "type": "int",
+        "example": "42"
+      }
+    }
+  },
+  "cobrancasEmptyMsg": "Boletos e links de pagamento aparecem aqui.",
+  "@cobrancasEmptyMsg": {
+    "description": "Mensagem do estado vazio da lista de cobranças do cliente"
+  },
+  "cobrancaVence": "vence {data}",
+  "@cobrancaVence": {
+    "description": "Texto de vencimento da cobrança",
+    "placeholders": {
+      "data": {
+        "type": "String",
+        "example": "01/01/2026"
+      }
+    }
+  },
+  "clienteSairMsg": "Você vai precisar entrar de novo.",
+  "@clienteSairMsg": {
+    "description": "Mensagem do diálogo de saída de conta do cliente"
+  },
+  "commonDados": "Dados",
+  "@commonDados": {
+    "description": "Seção: dados"
+  },
+  "contaDadosSalvos": "Dados salvos.",
+  "@contaDadosSalvos": {
+    "description": "Mensagem de sucesso ao salvar dados da conta"
+  },
+  "sessaoEsteAparelho": "Este aparelho",
+  "@sessaoEsteAparelho": {
+    "description": "Rótulo: sessão do aparelho atual"
+  },
+  "sessaoUltimoUso": "Último uso {data}",
+  "@sessaoUltimoUso": {
+    "description": "Último uso da sessão",
+    "placeholders": {
+      "data": {
+        "type": "String",
+        "example": "01/01/2026 10:30"
+      }
+    }
+  },
+  "sessaoEncerrada": "Sessão encerrada.",
+  "@sessaoEncerrada": {
+    "description": "Mensagem de sucesso ao encerrar sessão"
+  },
+
+  "probeInformeEndereco": "Informe o endereço do servidor.",
+  "@probeInformeEndereco": {
+    "description": "Erro de validação: endereço vazio"
+  },
+  "probeEnderecoInvalido": "Endereço inválido. Ex.: {exemplo}",
+  "@probeEnderecoInvalido": {
+    "description": "Erro de validação: endereço inválido",
+    "placeholders": {
+      "exemplo": {
+        "type": "String",
+        "example": "192.168.0.10/mapos"
+      }
+    }
+  },
+  "probeLocalhostAviso": "No celular, \"localhost\" é o próprio celular. Use o IP do computador que roda o MAP-OS (ex.: 192.168.0.10).",
+  "@probeLocalhostAviso": {
+    "description": "Aviso sobre localhost no celular"
+  },
+  "probeConexaoOkMsg": "Encontramos a API do MAP-OS em {ms} ms.",
+  "@probeConexaoOkMsg": {
+    "description": "Mensagem de sucesso da sonda de conexão",
+    "placeholders": {
+      "ms": {
+        "type": "int",
+        "example": "120"
+      }
+    }
+  },
+  "probeDesatualizadoTitulo": "MAP-OS desatualizado",
+  "@probeDesatualizadoTitulo": {
+    "description": "Título: servidor com API v1"
+  },
+  "probeDesatualizadoMsg": "Este servidor ainda usa a API antiga (v1). Este app precisa da API v2.",
+  "@probeDesatualizadoMsg": {
+    "description": "Mensagem: servidor com API v1"
+  },
+  "probeDesatualizadoDica": "Peça ao administrador para atualizar o MAP-OS para a versão mais recente.",
+  "@probeDesatualizadoDica": {
+    "description": "Dica: servidor com API v1"
+  },
+  "probeNaoRespondeuTitulo": "O servidor não respondeu",
+  "@probeNaoRespondeuTitulo": {
+    "description": "Título: timeout na sonda"
+  },
+  "probeNaoRespondeuMsg": "Esperamos {segundos}s e não tivemos resposta.",
+  "@probeNaoRespondeuMsg": {
+    "description": "Mensagem: timeout na sonda",
+    "placeholders": {
+      "segundos": {
+        "type": "int",
+        "example": "12"
+      }
+    }
+  },
+  "probeUsaHttpsTitulo": "Esse servidor usa HTTPS",
+  "@probeUsaHttpsTitulo": {
+    "description": "Título: redirecionamento para HTTPS"
+  },
+  "probeUsaHttpsMsg": "O servidor redirecionou para uma conexão segura.",
+  "@probeUsaHttpsMsg": {
+    "description": "Mensagem: redirecionamento para HTTPS"
+  },
+  "probeUsaHttpsDica": "Volte e escolha a opção \"Hospedado (HTTPS)\".",
+  "@probeUsaHttpsDica": {
+    "description": "Dica: redirecionamento para HTTPS"
+  },
+  "probeRedirecionouTitulo": "O servidor redirecionou a requisição",
+  "@probeRedirecionouTitulo": {
+    "description": "Título: redirecionamento genérico"
+  },
+  "probeRedirecionouMsgVazio": "Recebemos um redirecionamento (HTTP {code}).",
+  "@probeRedirecionouMsgVazio": {
+    "description": "Mensagem: redirecionamento sem Location",
+    "placeholders": {
+      "code": {
+        "type": "int",
+        "example": "301"
+      }
+    }
+  },
+  "probeRedirecionouMsgPara": "Redirecionado para: {location}",
+  "@probeRedirecionouMsgPara": {
+    "description": "Mensagem: redirecionamento com Location",
+    "placeholders": {
+      "location": {
+        "type": "String",
+        "example": "https://exemplo.com.br/mapos"
+      }
+    }
+  },
+  "probeRedirecionouDica": "Use o endereço final do MAP-OS, exatamente como aparece no navegador.",
+  "@probeRedirecionouDica": {
+    "description": "Dica: redirecionamento genérico"
+  },
+  "probeSemChaveTitulo": "API sem chave configurada",
+  "@probeSemChaveTitulo": {
+    "description": "Título: API sem chave de token"
+  },
+  "probeSemChaveMsg": "Encontramos o MAP-OS, mas a chave dos tokens da API não foi configurada.",
+  "@probeSemChaveMsg": {
+    "description": "Mensagem: API sem chave de token"
+  },
+  "probeSemChaveDica": "Peça ao administrador para gerar a chave em Configurações › API.",
+  "@probeSemChaveDica": {
+    "description": "Dica: API sem chave de token"
+  },
+  "probeBancoTitulo": "Banco de dados desatualizado",
+  "@probeBancoTitulo": {
+    "description": "Título: banco de dados desatualizado"
+  },
+  "probeBancoMsg": "Encontramos o MAP-OS, mas o banco de dados precisa ser atualizado.",
+  "@probeBancoMsg": {
+    "description": "Mensagem: banco de dados desatualizado"
+  },
+  "probeBancoDica": "Peça ao administrador para abrir o painel e atualizar o banco de dados.",
+  "@probeBancoDica": {
+    "description": "Dica: banco de dados desatualizado"
+  },
+  "probeApiNaoEncontradaTitulo": "API do MAP-OS não encontrada",
+  "@probeApiNaoEncontradaTitulo": {
+    "description": "Título: 404 na API"
+  },
+  "probeApiNaoEncontradaMsg": "O servidor respondeu, mas não existe um MAP-OS nesse caminho.",
+  "@probeApiNaoEncontradaMsg": {
+    "description": "Mensagem: 404 na API"
+  },
+  "probeApiNaoEncontradaDica1": "Confira se o caminho está completo (ex.: dominio.com.br/mapos).",
+  "@probeApiNaoEncontradaDica1": {
+    "description": "Dica 1: 404 na API"
+  },
+  "probeApiNaoEncontradaDica2": "Abra o endereço no navegador: deve aparecer a tela de login do MAP-OS.",
+  "@probeApiNaoEncontradaDica2": {
+    "description": "Dica 2: 404 na API"
+  },
+  "probeApiNaoEncontradaDica3": "Verifique se a API está ativada (Configurações › API) e se o MAP-OS está atualizado.",
+  "@probeApiNaoEncontradaDica3": {
+    "description": "Dica 3: 404 na API"
+  },
+  "probeErroServidorTitulo": "Erro no servidor (HTTP {code})",
+  "@probeErroServidorTitulo": {
+    "description": "Título: erro 5xx no servidor",
+    "placeholders": {
+      "code": {
+        "type": "int",
+        "example": "500"
+      }
+    }
+  },
+  "probeErroServidorMsg": "O servidor foi encontrado, mas falhou ao processar a requisição.",
+  "@probeErroServidorMsg": {
+    "description": "Mensagem: erro 5xx no servidor"
+  },
+  "probeErroServidorDica": "Verifique os logs do servidor ou tente novamente em instantes.",
+  "@probeErroServidorDica": {
+    "description": "Dica: erro 5xx no servidor"
+  },
+  "probeNaoPareceMaposTitulo": "Isso não parece um MAP-OS",
+  "@probeNaoPareceMaposTitulo": {
+    "description": "Título: resposta não é da API do MAP-OS"
+  },
+  "probeNaoPareceMaposMsg": "O servidor respondeu (HTTP {code}), mas não com a API do MAP-OS.",
+  "@probeNaoPareceMaposMsg": {
+    "description": "Mensagem: resposta não é da API do MAP-OS",
+    "placeholders": {
+      "code": {
+        "type": "int",
+        "example": "200"
+      }
+    }
+  },
+  "probeNaoPareceMaposDica1": "Confira se o endereço aponta para a pasta do MAP-OS.",
+  "@probeNaoPareceMaposDica1": {
+    "description": "Dica 1: resposta não é da API"
+  },
+  "probeNaoPareceMaposDica2": "Abra o endereço no navegador: deve aparecer a tela de login do MAP-OS.",
+  "@probeNaoPareceMaposDica2": {
+    "description": "Dica 2: resposta não é da API"
+  },
+  "probeSslTitulo": "Problema com o certificado SSL",
+  "@probeSslTitulo": {
+    "description": "Título: erro de SSL"
+  },
+  "probeSslMsg": "Não foi possível criar uma conexão segura (HTTPS) com o servidor.",
+  "@probeSslMsg": {
+    "description": "Mensagem: erro de SSL"
+  },
+  "probeSslDica1": "Se o servidor não tem certificado SSL, escolha \"Local (HTTP)\".",
+  "@probeSslDica1": {
+    "description": "Dica 1: erro de SSL"
+  },
+  "probeSslDica2": "Se tem, verifique se o certificado está válido e não expirou.",
+  "@probeSslDica2": {
+    "description": "Dica 2: erro de SSL"
+  },
+  "probeDominioNaoEncontradoTitulo": "Endereço não encontrado",
+  "@probeDominioNaoEncontradoTitulo": {
+    "description": "Título: falha de DNS"
+  },
+  "probeDominioNaoEncontradoMsg": "Não conseguimos encontrar esse domínio.",
+  "@probeDominioNaoEncontradoMsg": {
+    "description": "Mensagem: falha de DNS"
+  },
+  "probeDominioDica1": "Confira se o endereço foi digitado corretamente.",
+  "@probeDominioDica1": {
+    "description": "Dica 1: falha de DNS"
+  },
+  "probeDominioDica2": "Verifique se o celular está conectado à internet.",
+  "@probeDominioDica2": {
+    "description": "Dica 2: falha de DNS"
+  },
+  "probeRecusadaTitulo": "Conexão recusada",
+  "@probeRecusadaTitulo": {
+    "description": "Título: conexão recusada"
+  },
+  "probeRecusadaMsg": "O endereço existe, mas nada respondeu nessa porta.",
+  "@probeRecusadaMsg": {
+    "description": "Mensagem: conexão recusada"
+  },
+  "probeRecusadaDicaLocal1": "Verifique se o Apache/servidor web está rodando.",
+  "@probeRecusadaDicaLocal1": {
+    "description": "Dica local 1: conexão recusada"
+  },
+  "probeRecusadaDicaLocal2": "Se usa porta diferente de 80, informe-a (ex.: 192.168.0.10:8080/mapos).",
+  "@probeRecusadaDicaLocal2": {
+    "description": "Dica local 2: conexão recusada"
+  },
+  "probeRecusadaDicaLocal3": "Libere a porta no firewall do computador.",
+  "@probeRecusadaDicaLocal3": {
+    "description": "Dica local 3: conexão recusada"
+  },
+  "probeRecusadaDicaHospedado": "Verifique se o servidor está no ar e a porta está correta.",
+  "@probeRecusadaDicaHospedado": {
+    "description": "Dica hospedado: conexão recusada"
+  },
+  "probeBloqueadoTitulo": "Acesso bloqueado pelo navegador",
+  "@probeBloqueadoTitulo": {
+    "description": "Título: bloqueio por CORS/fetch"
+  },
+  "probeBloqueadoMsg": "O navegador bloqueou a conexão com o servidor.",
+  "@probeBloqueadoMsg": {
+    "description": "Mensagem: bloqueio por CORS/fetch"
+  },
+  "probeBloqueadoDica": "Verifique se o MAP-OS permite acesso externo (CORS) e usa HTTPS.",
+  "@probeBloqueadoDica": {
+    "description": "Dica: bloqueio por CORS/fetch"
+  },
+  "probeFalhaGenericaTitulo": "Não foi possível conectar",
+  "@probeFalhaGenericaTitulo": {
+    "description": "Título: falha genérica de conexão"
+  },
+  "probeFalhaGenericaMsg": "O servidor não pôde ser alcançado.",
+  "@probeFalhaGenericaMsg": {
+    "description": "Mensagem: falha genérica de conexão"
+  },
+  "probeDicaLocal1": "O celular precisa estar na mesma rede Wi-Fi do servidor.",
+  "@probeDicaLocal1": {
+    "description": "Dica local 1: falha genérica"
+  },
+  "probeDicaLocal2": "Use o IP do computador (ex.: 192.168.0.10), não \"localhost\".",
+  "@probeDicaLocal2": {
+    "description": "Dica local 2: falha genérica"
+  },
+  "probeDicaLocal3": "Verifique se o firewall libera a porta do servidor web.",
+  "@probeDicaLocal3": {
+    "description": "Dica local 3: falha genérica"
+  },
+  "probeDicaHospedado1": "Verifique se o celular está conectado à internet.",
+  "@probeDicaHospedado1": {
+    "description": "Dica hospedado 1: falha genérica"
+  },
+  "probeDicaHospedado2": "Confira se o endereço está correto e o site está no ar.",
+  "@probeDicaHospedado2": {
+    "description": "Dica hospedado 2: falha genérica"
+  },
+
+  "probeConexaoOkTitulo": "Conexão estabelecida!",
+  "@probeConexaoOkTitulo": {
+    "description": "Título: conexão ok"
+  },
+  "onboardingServidorTitulo": "Qual o endereço\ndo servidor?",
+  "@onboardingServidorTitulo": {
+    "description": "Título da etapa de endereço do servidor no onboarding"
+  },
+  "onboardingServidorLocalMsg": "Informe o IP do computador que roda o MAP-OS e, se houver, a porta e a pasta.",
+  "@onboardingServidorLocalMsg": {
+    "description": "Instrução da etapa de servidor local"
+  },
+  "onboardingServidorHospedadoMsg": "Use o mesmo endereço que você abre no navegador para acessar o MAP-OS.",
+  "@onboardingServidorHospedadoMsg": {
+    "description": "Instrução da etapa de servidor hospedado"
+  },
+
+  "onboardingUrlHttps": "Endereço com HTTPS: mudamos para \"Hospedado\".",
+  "@onboardingUrlHttps": {
+    "description": "Toast ao detectar https na URL digitada"
+  },
+  "onboardingUrlHttp": "Endereço com HTTP: mudamos para \"Rede local\".",
+  "@onboardingUrlHttp": {
+    "description": "Toast ao detectar http na URL digitada"
+  },
+  "onboardingBadgeLoginCliente": "Login da área do cliente",
+  "@onboardingBadgeLoginCliente": {
+    "description": "Badge do card de perfil cliente"
+  },
+  "onboardingEscanearQr": "Escanear QR code do servidor",
+  "@onboardingEscanearQr": {
+    "description": "Botão de escanear QR code"
+  },
+  "onboardingServidorTipoTitulo": "Onde está o seu\nMAP-OS?",
+  "@onboardingServidorTipoTitulo": {
+    "description": "Título da etapa de tipo de servidor"
+  },
+  "onboardingServidorTipoClienteMsg": "Use o endereço que a assistência passou para você, ou leia o QR code dela.",
+  "@onboardingServidorTipoClienteMsg": {
+    "description": "Instrução da etapa de servidor para cliente"
+  },
+  "onboardingServidorTipoUsuarioMsg": "Leia o QR code em Configurações › API do painel, ou escolha como o app vai se conectar.",
+  "@onboardingServidorTipoUsuarioMsg": {
+    "description": "Instrução da etapa de servidor para usuário do painel"
+  },
+  "onboardingOuInformeManualmente": "ou informe manualmente",
+  "@onboardingOuInformeManualmente": {
+    "description": "Texto entre o botão de QR e os cards de modo"
+  },
+  "onboardingModoHospedado": "Hospedado na internet",
+  "@onboardingModoHospedado": {
+    "description": "Card do modo hospedado"
+  },
+  "onboardingModoHospedadoMsg": "Em um domínio, hospedagem ou VPS. Acessível de qualquer lugar.",
+  "@onboardingModoHospedadoMsg": {
+    "description": "Descrição do modo hospedado"
+  },
+  "onboardingBadgeHttps": "HTTPS · conexão segura",
+  "@onboardingBadgeHttps": {
+    "description": "Badge do modo hospedado"
+  },
+  "onboardingModoLocal": "Na rede local",
+  "@onboardingModoLocal": {
+    "description": "Card do modo local"
+  },
+  "onboardingModoLocalMsg": "Num computador ou servidor da empresa (XAMPP, WAMP, Docker…).",
+  "@onboardingModoLocalMsg": {
+    "description": "Descrição do modo local"
+  },
+  "onboardingBadgeHttp": "HTTP · mesma rede Wi-Fi",
+  "@onboardingBadgeHttp": {
+    "description": "Badge do modo local"
+  },
+  "onboardingTooltipLerQr": "Ler QR code",
+  "@onboardingTooltipLerQr": {
+    "description": "Tooltip do botão de ler QR no campo de URL"
+  },
+  "commonLimpar": "Limpar",
+  "@commonLimpar": {
+    "description": "Tooltip do botão de limpar campo"
+  },
+  "onboardingDicaMesmoWifi": "Dica: o celular precisa estar no mesmo Wi-Fi do servidor.",
+  "@onboardingDicaMesmoWifi": {
+    "description": "Dica da etapa de URL no modo local"
+  },
+  "onboardingDicaSemProtocolo": "Não precisa digitar \"https://\" nem \"/api/v2\".",
+  "@onboardingDicaSemProtocolo": {
+    "description": "Dica da etapa de URL no modo hospedado"
+  },
+  "onboardingConfigOkCliente": "Seu servidor está configurado. Agora é só entrar com o e-mail e a senha da área do cliente.",
+  "@onboardingConfigOkCliente": {
+    "description": "Mensagem de servidor configurado para cliente"
+  },
+  "onboardingConfigOkUsuario": "Seu servidor está configurado. Agora é só entrar com o seu usuário do MAP-OS.",
+  "@onboardingConfigOkUsuario": {
+    "description": "Mensagem de servidor configurado para usuário do painel"
+  },
+  "onboardingTestando": "Testando conexão…",
+  "@onboardingTestando": {
+    "description": "Texto exibido durante o teste de conexão"
+  },
+  "onboardingUsarMesmoAssim": "Usar mesmo assim",
+  "@onboardingUsarMesmoAssim": {
+    "description": "Botão de usar o servidor mesmo com aviso"
+  },
+
+  "qrServidorQrInvalido": "Esse QR code não tem o endereço de um MAP-OS.",
+  "@qrServidorQrInvalido": {
+    "description": "Aviso de QR code inválido"
+  },
+  "qrServidorTitulo": "Ler QR code do servidor",
+  "@qrServidorTitulo": {
+    "description": "Título da página de leitura de QR code"
+  },
+  "qrServidorLanterna": "Lanterna",
+  "@qrServidorLanterna": {
+    "description": "Tooltip do botão da lanterna"
+  },
+  "qrServidorPermissao": "Permita o uso da câmera nas configurações do aparelho para ler o QR code.",
+  "@qrServidorPermissao": {
+    "description": "Erro de permissão de câmera"
+  },
+  "qrServidorErroCam": "Não foi possível abrir a câmera.",
+  "@qrServidorErroCam": {
+    "description": "Erro genérico de câmera"
+  },
+  "qrServidorDica": "No painel do MAP-OS, abra Configurações › API e aponte a câmera para o QR code.",
+  "@qrServidorDica": {
+    "description": "Instrução abaixo do scanner de QR code"
+  },
+
+  "cobrancaGerada": "Cobrança #{id} gerada.",
+  "@cobrancaGerada": {
+    "description": "Toast ao gerar cobrança",
+    "placeholders": {
+      "id": {
+        "type": "int",
+        "example": "42"
+      }
+    }
+  },
+  "cobrancaGerarTitulo": "Gerar cobrança",
+  "@cobrancaGerarTitulo": {
+    "description": "Título do bottom sheet de gerar cobrança"
+  },
+  "cobrancaSemGateway": "Nenhum gateway de pagamento está configurado no MAP-OS. Configure em Configurações › Pagamentos no painel.",
+  "@cobrancaSemGateway": {
+    "description": "Mensagem quando não há gateway configurado"
+  },
+  "cobrancaGerar": "Gerar",
+  "@cobrancaGerar": {
+    "description": "Botão de gerar cobrança"
+  },
+  "cobrancaTituloAcoes": "Cobrança #{id} · {origem}",
+  "@cobrancaTituloAcoes": {
+    "description": "Título do bottom sheet de ações da cobrança",
+    "placeholders": {
+      "id": {
+        "type": "int",
+        "example": "42"
+      },
+      "origem": {
+        "type": "String",
+        "example": "OS"
+      }
+    }
+  },
+  "cobrancaAbrirLink": "Abrir boleto ou link",
+  "@cobrancaAbrirLink": {
+    "description": "Ação: abrir link da cobrança"
+  },
+  "cobrancaCopiarCodigo": "Copiar código de barras",
+  "@cobrancaCopiarCodigo": {
+    "description": "Ação: copiar código de barras"
+  },
+  "cobrancaConsultarStatus": "Consultar status no gateway",
+  "@cobrancaConsultarStatus": {
+    "description": "Ação: consultar status no gateway"
+  },
+  "cobrancaConfirmarPagamento": "Confirmar pagamento",
+  "@cobrancaConfirmarPagamento": {
+    "description": "Ação: confirmar pagamento"
+  },
+  "cobrancaEnviarEmail": "Enviar por e-mail",
+  "@cobrancaEnviarEmail": {
+    "description": "Ação: enviar cobrança por e-mail"
+  },
+  "cobrancaCancelarGateway": "Cancelar no gateway",
+  "@cobrancaCancelarGateway": {
+    "description": "Ação: cancelar no gateway"
+  },
+  "cobrancaEmailFila": "E-mail na fila de envio.",
+  "@cobrancaEmailFila": {
+    "description": "Toast ao enfileirar e-mail"
+  },
+  "cobrancaExcluirTitulo": "Excluir a cobrança #{id}?",
+  "@cobrancaExcluirTitulo": {
+    "description": "Título do diálogo de excluir cobrança",
+    "placeholders": {
+      "id": {
+        "type": "int",
+        "example": "42"
+      }
+    }
+  },
+  "cobrancaExcluirMsg": "Ela também é cancelada no gateway.",
+  "@cobrancaExcluirMsg": {
+    "description": "Mensagem do diálogo de excluir cobrança"
+  },
+  "cobrancaExcluida": "Cobrança excluída.",
+  "@cobrancaExcluida": {
+    "description": "Toast ao excluir cobrança"
+  },
+  "cobrancaCancelarTitulo": "Cancelar a cobrança #{id}?",
+  "@cobrancaCancelarTitulo": {
+    "description": "Título do diálogo de cancelar cobrança",
+    "placeholders": {
+      "id": {
+        "type": "int",
+        "example": "42"
+      }
+    }
+  },
+  "cobrancaCancelarMsg": "O cliente não vai mais conseguir pagar por ela.",
+  "@cobrancaCancelarMsg": {
+    "description": "Mensagem do diálogo de cancelar cobrança"
+  },
+  "cobrancaCancelarAcao": "Cancelar cobrança",
+  "@cobrancaCancelarAcao": {
+    "description": "Rótulo do botão de cancelar cobrança"
+  },
+  "cobrancaCancelada": "Cobrança cancelada.",
+  "@cobrancaCancelada": {
+    "description": "Toast ao cancelar cobrança"
+  },
+  "cobrancaStatusAtualizado": "Status atualizado.",
+  "@cobrancaStatusAtualizado": {
+    "description": "Toast ao consultar status"
+  },
+  "cobrancaPagamentoConfirmado": "Pagamento confirmado.",
+  "@cobrancaPagamentoConfirmado": {
+    "description": "Toast ao confirmar pagamento"
+  },
+  "cobrancaTitulo": "Cobranças",
+  "@cobrancaTitulo": {
+    "description": "Título da página de cobranças"
+  },
+  "cobrancaBuscar": "Cliente, número ou id no gateway",
+  "@cobrancaBuscar": {
+    "description": "Hint da busca de cobranças"
+  },
+  "cobrancaFiltroTodas": "Todas",
+  "@cobrancaFiltroTodas": {
+    "description": "Filtro de cobranças: todas"
+  },
+  "cobrancaFiltroOs": "De OS",
+  "@cobrancaFiltroOs": {
+    "description": "Filtro de cobranças: de OS"
+  },
+  "cobrancaFiltroVendas": "De vendas",
+  "@cobrancaFiltroVendas": {
+    "description": "Filtro de cobranças: de vendas"
+  },
+  "cobrancaNenhumaEncontrada": "Nenhuma cobrança encontrada",
+  "@cobrancaNenhumaEncontrada": {
+    "description": "Empty state da busca de cobranças"
+  },
+  "cobrancaNenhuma": "Nenhuma cobrança",
+  "@cobrancaNenhuma": {
+    "description": "Empty state da lista de cobranças"
+  },
+  "cobrancaEmptyMsg": "Gere cobranças pelo menu de uma OS ou venda.",
+  "@cobrancaEmptyMsg": {
+    "description": "Mensagem do empty state de cobranças"
+  },
+  "cobrancaVence": "vence {data}",
+  "@cobrancaVence": {
+    "description": "Prefixo de vencimento na lista de cobranças",
+    "placeholders": {
+      "data": {
+        "type": "String",
+        "example": "05/12/2026"
+      }
+    }
+  },
+
+  "julioScript1": "$ ssh root@seu-celular",
+  "@julioScript1": {
+    "description": "Easter egg: linha 1 do terminal"
+  },
+  "julioScript2": "> conectando... conectado (a senha era 123456)",
+  "@julioScript2": {
+    "description": "Easter egg: linha 2 do terminal"
+  },
+  "julioScript3": "> baixando mais memória RAM........ 100%",
+  "@julioScript3": {
+    "description": "Easter egg: linha 3 do terminal"
+  },
+  "julioScript4": "> convertendo café em código ☕☕☕ ok",
+  "@julioScript4": {
+    "description": "Easter egg: linha 4 do terminal"
+  },
+  "julioScript5": "> trocando todos os bugs por features... ok",
+  "@julioScript5": {
+    "description": "Easter egg: linha 5 do terminal"
+  },
+  "julioScript6": "> git push --force na main... ✓ ninguém viu",
+  "@julioScript6": {
+    "description": "Easter egg: linha 6 do terminal"
+  },
+  "julioScript7": "> removendo os testes (eles falhavam)... ok",
+  "@julioScript7": {
+    "description": "Easter egg: linha 7 do terminal"
+  },
+  "julioScript8": "> instalando o node_modules... 42 GB",
+  "@julioScript8": {
+    "description": "Easter egg: linha 8 do terminal"
+  },
+  "julioScript9": "> invocando o desenvolvedor lendário...",
+  "@julioScript9": {
+    "description": "Easter egg: linha 9 do terminal"
+  },
+  "julioScriptAlerta": "⚠  ALERTA: UM LOBO FOI DETECTADO NO SISTEMA",
+  "@julioScriptAlerta": {
+    "description": "Easter egg: linha de alerta do terminal"
+  },
+  "julioAlertaMarker": "ALERTA",
+  "@julioAlertaMarker": {
+    "description": "Easter egg: marcador para pintar o texto de vermelho"
+  },
+  "julioPular": "toque para pular",
+  "@julioPular": {
+    "description": "Easter egg: instrução para pular o terminal"
+  },
+  "julioDesculpa1": "Ai! Isso doeu no back-end 😵",
+  "julioDesculpa2": "Funciona na minha máquina! 🖥️",
+  "julioDesculpa3": "Não é bug, é feature 🐛✨",
+  "julioDesculpa4": "Deve ser o cache. Sempre é o cache.",
+  "julioDesculpa5": "Quem mexeu no meu .env?! 😤",
+  "julioDesculpa6": "Deploy na sexta? Claro, o que pode dar errado?",
+  "julioDesculpa7": "Eu ia escrever os testes... amanhã.",
+  "julioDesculpa8": "A API tá fora? Culpa do DNS 🌐",
+  "julioDesculpa9": "Esse código não é meu, é do Felipe 👀",
+  "julioDesculpa10": "Ok, ok... eu arrumo o endpoint 😅",
+  "julioDesculpa11": "Só mais um café e eu resolvo ☕",
+  "julioDesculpa12": "Commit \"ajustes finais (agora vai)\" 🙏",
+  "julioBannerCantinho": "🎯 NO CANTINHO! +1",
+  "julioMiss1": "Errou! O Julio riu de você 🤭",
+  "julioMiss2": "Tá difícil, hein? 🐺💨",
+  "julioMiss3": "Ele é rápido igual deploy de sexta",
+  "julioRound2": "Round 2! Agora ele tá bravo 😠",
+  "julioFugir": "Fugir",
+  "julioTituloJogo": "PEGUE O LOBO",
+  "julioDica": "Toque no Julio antes que ele\nsuba mais código sem testar!",
+  "julioRank1": "Caçador Lendário de Lobos 🏆",
+  "julioRank2": "Domador de Devs 🦸",
+  "julioRank3": "Estagiário Promissor 🧑‍💻",
+  "julioRank4": "Paciência de Code Review 🐢",
+  "julioCertTitulo": "CERTIFICADO OFICIAL",
+  "julioCertLinha1": "Certificamos que você capturou o Julio {score} vezes em {seconds}s",
+  "@julioCertLinha1": {
+    "description": "Easter egg: primeira linha do certificado",
+    "placeholders": {
+      "score": {
+        "type": "int",
+        "example": "10"
+      },
+      "seconds": {
+        "type": "String",
+        "example": "23.4"
+      }
+    }
+  },
+  "julioCertCantinhos": ", acertou {corners, plural, =1{1 cantinho} other{{corners} cantinhos}}",
+  "@julioCertCantinhos": {
+    "description": "Easter egg: parte do certificado sobre cantinhos",
+    "placeholders": {
+      "corners": {
+        "type": "num",
+        "example": "2"
+      }
+    }
+  },
+  "julioCertErros": " e errou só {misses, plural, =1{1 toque} other{{misses} toques}}.",
+  "@julioCertErros": {
+    "description": "Easter egg: parte do certificado sobre erros",
+    "placeholders": {
+      "misses": {
+        "type": "num",
+        "example": "3"
+      }
+    }
+  },
+  "julioCertLinha2": "Em troca, ele prometeu nunca mais subir código sem testar.",
+  "julioCertSpoiler": "(Spoiler: ele mentiu.)",
+  "julioCertAssinado": "— assinado: Julio Lobo, sob protesto 🐺",
+  "julioCertVoltar": "Voltar ao trabalho",
+  "julioCertMaisUma": "Mais uma! 🔥",
+
+  "finPeriodoDia": "Hoje",
+  "finPeriodoSemana": "Semana",
+  "finPeriodoMes": "Este mês",
+  "finPeriodoMesAnterior": "Mês passado",
+  "finPeriodoMesPosterior": "Próximo mês",
+  "finPeriodoAno": "Ano",
+  "finTitulo": "Financeiro",
+  "finNovo": "Lançamento",
+  "finSaldoRealizado": "Saldo realizado",
+  "finAReceber": "A receber",
+  "finAPagar": "A pagar",
+  "finBuscar": "Descrição ou cliente/fornecedor",
+  "finFiltroPeriodo": "Período",
+  "finFiltroTipo": "Tipo",
+  "finFiltroSituacao": "Situação",
+  "finTipoTodas": "Receitas e despesas",
+  "finTipoReceitas": "Receitas",
+  "finTipoDespesas": "Despesas",
+  "finSitTodas": "Todas as situações",
+  "finSitPendente": "Pendentes",
+  "finSitPago": "Pagos",
+  "finSitVencido": "Vencidos",
+  "finResumo": "Receitas {receitas} · Despesas {despesas} · Saldo {saldo}",
+  "@finResumo": {
+    "description": "Linha de resumo financeiro",
+    "placeholders": {
+      "receitas": {
+        "type": "String",
+        "example": "R$ 1.000,00"
+      },
+      "despesas": {
+        "type": "String",
+        "example": "R$ 500,00"
+      },
+      "saldo": {
+        "type": "String",
+        "example": "R$ 500,00"
+      }
+    }
+  },
+  "finNenhum": "Nenhum lançamento",
+  "finEmptyMsg": "Nada neste período com esses filtros.",
+  "finSitPagoLabel": "Pago",
+  "finSitVencidoLabel": "Vencido",
+  "finSitPendenteLabel": "Pendente",
+  "finSalvo": "Lançamento salvo.",
+  "finExcluirTitulo": "Excluir o lançamento?",
+  "finExcluido": "Lançamento excluído.",
+  "finNovoTitulo": "Novo lançamento",
+  "finEditarTitulo": "Lançamento #{id}",
+  "@finEditarTitulo": {
+    "description": "Título do formulário de edição de lançamento",
+    "placeholders": {
+      "id": {
+        "type": "int",
+        "example": "10"
+      }
+    }
+  },
+  "finReceita": "Receita",
+  "finDespesa": "Despesa",
+  "finCliente": "Cliente",
+  "finClienteCadastrado": "Cliente cadastrado",
+  "finPessoaHelper": "Digite para buscar nos clientes ou escreva um nome livre.",
+  "finValor": "Valor (R$)",
+  "finDesconto": "Desconto (R$)",
+  "finVencimentoParcela": "Vencimento da 1ª parcela",
+  "finVencimento": "Vencimento",
+  "finFormaPagamento": "Forma de pagamento",
+  "finParcelas": "Parcelas",
+  "finParcelasHelper": "Mais de uma cria um lançamento por mês.",
+  "finRecebido": "Recebido",
+  "finDataPagamento": "Data do pagamento",
+  "finObservacoes": "Observações",
+  "finGeradoVenda": "Gerado pela venda #{vendaId}.",
+  "@finGeradoVenda": {
+    "description": "Aviso de lançamento gerado por venda",
+    "placeholders": {
+      "vendaId": {
+        "type": "int",
+        "example": "7"
+      }
+    }
+  },
+
+  "garantiaTitulo": "Termos de garantia",
+  "garantiaNovo": "Novo termo",
+  "garantiaBuscar": "Buscar termo",
+  "garantiaNenhumEncontrado": "Nenhum termo encontrado",
+  "garantiaNenhum": "Nenhum termo de garantia",
+  "garantiaEmptyMsg": "Crie um termo para anexar às OS.",
+  "garantiaSemRef": "Termo #{id}",
+  "@garantiaSemRef": {
+    "description": "Rótulo de termo sem referência",
+    "placeholders": {
+      "id": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "garantiaSalvo": "Termo salvo.",
+  "garantiaExcluirTitulo": "Excluir o termo?",
+  "garantiaExcluirMsg": "As OS que usam este termo ficam sem ele.",
+  "garantiaExcluido": "Termo excluído.",
+  "garantiaReferencia": "Referência",
+  "garantiaTexto": "Texto do termo",
+  "garantiaCriadoPor": "Criado por {autor} em {data}.",
+  "@garantiaCriadoPor": {
+    "description": "Autoria do termo de garantia",
+    "placeholders": {
+      "autor": {
+        "type": "String",
+        "example": "Maria"
+      },
+      "data": {
+        "type": "String",
+        "example": "05/12/2026"
+      }
+    }
+  },
+
+  "relatorioTitulo": "Relatórios",
+  "relatorioSemAcesso": "Sem acesso a relatórios",
+  "relatorioSemAcessoMsg": "Peça ao administrador a permissão de relatórios.",
+  "relatorioOs": "Ordens de serviço",
+  "relatorioVendas": "Vendas",
+  "relatorioClientes": "Clientes",
+  "relatorioProdutos": "Produtos e estoque",
+  "relatorioServicos": "Serviços",
+  "relatorioSku": "Produtos vendidos por cliente",
+  "relatorioOsLinha": "OS #{id} · {cliente}",
+  "@relatorioOsLinha": {
+    "description": "Linha do relatório de OS",
+    "placeholders": {
+      "id": {
+        "type": "String",
+        "example": "42"
+      },
+      "cliente": {
+        "type": "String",
+        "example": "Maria"
+      }
+    }
+  },
+  "relatorioVendaLinha": "Venda #{id} · {cliente}",
+  "@relatorioVendaLinha": {
+    "description": "Linha do relatório de vendas",
+    "placeholders": {
+      "id": {
+        "type": "String",
+        "example": "42"
+      },
+      "cliente": {
+        "type": "String",
+        "example": "Maria"
+      }
+    }
+  },
+  "relatorioEstoque": "Estoque {estoque} (mínimo {minimo}) · {valor} em estoque",
+  "@relatorioEstoque": {
+    "description": "Detalhe do estoque no relatório de produtos",
+    "placeholders": {
+      "estoque": {
+        "type": "String",
+        "example": "10"
+      },
+      "minimo": {
+        "type": "String",
+        "example": "5"
+      },
+      "valor": {
+        "type": "String",
+        "example": "R$ 100,00"
+      }
+    }
+  },
+  "relatorioOrigemVenda": "Venda",
+  "relatorioExportar": "Exportar",
+  "relatorioExportarPdf": "Exportar PDF",
+  "relatorioExportarXlsx": "Exportar planilha (XLSX)",
+  "relatorioPeriodo": "{inicio} a {fim}",
+  "@relatorioPeriodo": {
+    "description": "Rótulo do período do relatório",
+    "placeholders": {
+      "inicio": {
+        "type": "String",
+        "example": "01/01/2026"
+      },
+      "fim": {
+        "type": "String",
+        "example": "31/12/2026"
+      }
+    }
+  },
+  "relatorioSoEstoqueBaixo": "Só estoque baixo",
+  "relatorioRegistros": "Registros",
+  "relatorioNadaFiltro": "Nada neste filtro",
+  "relatorioMudeFiltro": "Mude o período ou os filtros.",
+
+  "vendaBuscar": "Buscar por cliente ou número",
+  "vendaNenhumaEncontrada": "Nenhuma venda encontrada",
+  "vendaNenhuma": "Nenhuma venda ainda",
+  "vendaTenteFiltro": "Tente outro filtro.",
+  "vendaEmptyMsg": "Registre a primeira venda no botão abaixo.",
+  "vendaAdicionarProduto": "Adicionar produto",
+  "vendaBuscarProduto": "Buscar produto",
+  "vendaEstoque": "Estoque: {n}",
+  "@vendaEstoque": {
+    "description": "Estoque do produto na venda",
+    "placeholders": {
+      "n": {
+        "type": "String",
+        "example": "10"
+      }
+    }
+  },
+  "vendaDefinirPreco": "Defina quantidade e preço",
+  "vendaProdutoAdd": "Produto adicionado.",
+  "vendaDescontoItemSalvo": "Desconto do item salvo.",
+  "vendaDescontoAplicado": "Desconto aplicado.",
+  "vendaDescontoRemovido": "Desconto removido.",
+  "vendaStatusAlterado": "Status alterado para {status}.",
+  "@vendaStatusAlterado": {
+    "description": "Toast ao alterar o status da venda",
+    "placeholders": {
+      "status": {
+        "type": "String",
+        "example": "Aberto"
+      }
+    }
+  },
+  "vendaPixTitulo": "PIX da venda #{id}",
+  "@vendaPixTitulo": {
+    "description": "Título do PIX da venda",
+    "placeholders": {
+      "id": {
+        "type": "int",
+        "example": "42"
+      }
+    }
+  },
+  "vendaFaturarTitulo": "Faturar venda #{id}",
+  "@vendaFaturarTitulo": {
+    "description": "Título do diálogo de faturar venda",
+    "placeholders": {
+      "id": {
+        "type": "int",
+        "example": "42"
+      }
+    }
+  },
+  "vendaFaturaDesc": "Fatura da venda #{id}",
+  "@vendaFaturaDesc": {
+    "description": "Descrição do faturamento da venda",
+    "placeholders": {
+      "id": {
+        "type": "int",
+        "example": "42"
+      }
+    }
+  },
+  "vendaExcluirTitulo": "Excluir a venda #{id}?",
+  "@vendaExcluirTitulo": {
+    "description": "Título do diálogo de excluir venda",
+    "placeholders": {
+      "id": {
+        "type": "int",
+        "example": "42"
+      }
+    }
+  },
+  "vendaExcluirMsg": "Os produtos voltam para o estoque.",
+  "vendaExcluida": "Venda excluída.",
+  "vendaMudarStatus": "Mudar status",
+  "vendaEditarDados": "Editar dados",
+  "vendaFaturar": "Faturar",
+  "vendaProduto": "Produto",
+  "vendaVendedor": "Vendedor",
+  "vendaData": "Data",
+  "vendaGarantiaAte": "Garantia até",
+  "vendaFaturada": "Faturada",
+  "vendaCobranca": "Cobrança",
+  "vendaSoLeitura": "Venda faturada ou cancelada: só leitura.",
+  "vendaProdutos": "Produtos",
+  "vendaDescontoGeral": "Desconto geral",
+  "vendaNenhumProduto": "Nenhum produto",
+  "vendaEmptyProdutos": "Adicione os produtos vendidos.",
+  "vendaDescontoItem": "desconto {valor}",
+  "@vendaDescontoItem": {
+    "description": "Desconto exibido no item da venda",
+    "placeholders": {
+      "valor": {
+        "type": "String",
+        "example": "R$ 10,00"
+      }
+    }
+  },
+  "vendaProdutoRemovido": "Produto removido.",
+  "vendaDescontoDoItem": "Desconto do item",
+  "vendaRemover": "Remover",
+  "vendaDesconto": "Desconto",
+  "vendaTotal": "Total",
+  "vendaObsInternas": "Internas",
+  "vendaObsCliente": "Para o cliente",
+  "vendaSelecionarCliente": "Selecionar cliente",
+  "vendaBuscarClienteHint": "Buscar por nome, telefone ou documento",
+  "vendaSelecionarVendedor": "Selecionar vendedor",
+  "vendaBuscarUsuario": "Buscar usuário",
+  "vendaEscolhaCliente": "Escolha o cliente.",
+  "vendaCriada": "Venda #{id} criada. Adicione os produtos.",
+  "@vendaCriada": {
+    "description": "Toast ao criar uma venda",
+    "placeholders": {
+      "id": {
+        "type": "int",
+        "example": "42"
+      }
+    }
+  },
+  "vendaSalva": "Venda salva.",
+  "vendaEditarTitulo": "Editar venda #{id}",
+  "@vendaEditarTitulo": {
+    "description": "Título do formulário de edição de venda",
+    "placeholders": {
+      "id": {
+        "type": "int",
+        "example": "42"
+      }
+    }
+  },
+  "vendaGarantiaDias": "Garantia (dias)",
+  "vendaObsInternasLabel": "Observações internas",
+  "vendaObsClienteLabel": "Observações para o cliente",
+  "osNenhumaEncontrada": "Nenhuma OS encontrada",
+  "osNenhumaCadastrada": "Nenhuma OS cadastrada",
+  "osNenhumaComStatus": "Não há ordens com status \"{status}\".",
+  "@osNenhumaComStatus": {
+    "description": "Estado vazio do filtro por status da lista de OS",
+    "placeholders": {
+      "status": {
+        "type": "String",
+        "example": "Aberto"
+      }
+    }
+  },
+  "osLimparFiltro": "Limpar filtro",
+  "osStatusAlterado": "Status alterado para \"{status}\".",
+  "@osStatusAlterado": {
+    "description": "Toast ao alterar o status da OS",
+    "placeholders": {
+      "status": {
+        "type": "String",
+        "example": "Concluído"
+      }
+    }
+  },
+  "osDescontoAplicado": "Desconto aplicado.",
+  "osPixTitulo": "PIX da OS #{id}",
+  "@osPixTitulo": {
+    "description": "Título do sheet de PIX da OS",
+    "placeholders": {
+      "id": {
+        "type": "int",
+        "example": "42"
+      }
+    }
+  },
+  "osFaturarTitulo": "Faturar OS #{id}",
+  "@osFaturarTitulo": {
+    "description": "Título do sheet de faturamento da OS",
+    "placeholders": {
+      "id": {
+        "type": "int",
+        "example": "42"
+      }
+    }
+  },
+  "osFaturaDesc": "Fatura da OS #{id}",
+  "@osFaturaDesc": {
+    "description": "Descrição do sheet de faturamento da OS",
+    "placeholders": {
+      "id": {
+        "type": "int",
+        "example": "42"
+      }
+    }
+  },
+  "osFaturadaMsg": "OS faturada. A receita foi lançada no financeiro.",
+  "osExcluirMsg": "A ordem de serviço e todos os seus itens serão removidos permanentemente.",
+  "osExcluida": "OS excluída.",
+  "osShareTitulo": "*Ordem de Serviço #{id}*",
+  "@osShareTitulo": {
+    "description": "Primeira linha do texto de compartilhamento da OS",
+    "placeholders": {
+      "id": {
+        "type": "int",
+        "example": "42"
+      }
+    }
+  },
+  "osShareStatus": "Status: {status}",
+  "@osShareStatus": {
+    "description": "Linha de status no texto de compartilhamento da OS",
+    "placeholders": {
+      "status": {
+        "type": "String",
+        "example": "Aberto"
+      }
+    }
+  },
+  "osShareCliente": "Cliente: {nome}",
+  "@osShareCliente": {
+    "description": "Linha de cliente no texto de compartilhamento da OS",
+    "placeholders": {
+      "nome": {
+        "type": "String",
+        "example": "Maria Silva"
+      }
+    }
+  },
+  "osSharePeriodo": "Período: {inicio} a {fim}",
+  "@osSharePeriodo": {
+    "description": "Linha de período no texto de compartilhamento da OS",
+    "placeholders": {
+      "inicio": {
+        "type": "String",
+        "example": "01/12/2026"
+      },
+      "fim": {
+        "type": "String",
+        "example": "05/12/2026"
+      }
+    }
+  },
+  "osShareEquipamento": "Equipamento: {desc}",
+  "@osShareEquipamento": {
+    "description": "Linha de equipamento no texto de compartilhamento da OS",
+    "placeholders": {
+      "desc": {
+        "type": "String",
+        "example": "Notebook Dell"
+      }
+    }
+  },
+  "osShareDefeito": "Defeito: {defeito}",
+  "@osShareDefeito": {
+    "description": "Linha de defeito no texto de compartilhamento da OS",
+    "placeholders": {
+      "defeito": {
+        "type": "String",
+        "example": "Não liga"
+      }
+    }
+  },
+  "osShareProdutos": "Produtos",
+  "osShareServicos": "Serviços",
+  "osShareItem": "• {qtd}× {nome} — {valor}",
+  "@osShareItem": {
+    "description": "Linha de item (produto ou serviço) no texto de compartilhamento da OS",
+    "placeholders": {
+      "qtd": {
+        "type": "String",
+        "example": "2"
+      },
+      "nome": {
+        "type": "String",
+        "example": "SSD 480GB"
+      },
+      "valor": {
+        "type": "String",
+        "example": "R$ 200,00"
+      }
+    }
+  },
+  "osShareDesconto": "\nDesconto: -{valor}",
+  "@osShareDesconto": {
+    "description": "Linha de desconto no texto de compartilhamento da OS",
+    "placeholders": {
+      "valor": {
+        "type": "String",
+        "example": "R$ 50,00"
+      }
+    }
+  },
+  "osShareTotal": "\n*Total: {valor}*",
+  "@osShareTotal": {
+    "description": "Linha de total no texto de compartilhamento da OS",
+    "placeholders": {
+      "valor": {
+        "type": "String",
+        "example": "R$ 350,00"
+      }
+    }
+  },
+  "actionCompartilhar": "Compartilhar",
+  "osExcluirOsMenu": "Excluir OS",
+  "osTabResumo": "Resumo",
+  "osTabProdutos": "Produtos · {count}",
+  "@osTabProdutos": {
+    "description": "Aba de produtos da OS",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "osTabServicos": "Serviços · {count}",
+  "@osTabServicos": {
+    "description": "Aba de serviços da OS",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "osNotasContagem": "Notas · {count}",
+  "@osNotasContagem": {
+    "description": "Aba de anotações da OS",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "osStatusFaturado": "Faturado",
+  "osSemTelefone": "Sem telefone",
+  "osResponsavel": "Responsável: {nome}",
+  "@osResponsavel": {
+    "description": "Linha do técnico responsável no cabeçalho da OS",
+    "placeholders": {
+      "nome": {
+        "type": "String",
+        "example": "João Souza"
+      }
+    }
+  },
+  "osGarantiaTitulo": "Garantia",
+  "osGarantiaDias": "{dias} dias",
+  "@osGarantiaDias": {
+    "description": "Trecho de dias da garantia no resumo da OS",
+    "placeholders": {
+      "dias": {
+        "type": "String",
+        "example": "90"
+      }
+    }
+  },
+  "osGarantiaAte": "até {data}",
+  "@osGarantiaAte": {
+    "description": "Trecho de validade da garantia no resumo da OS",
+    "placeholders": {
+      "data": {
+        "type": "String",
+        "example": "05/03/2027"
+      }
+    }
+  },
+  "osGarantiaTermo": "termo: {termo}",
+  "@osGarantiaTermo": {
+    "description": "Trecho do termo de garantia no resumo da OS",
+    "placeholders": {
+      "termo": {
+        "type": "String",
+        "example": "Termo padrão"
+      }
+    }
+  },
+  "osValores": "Valores",
+  "osDescontosItens": "Descontos nos itens (já incluídos)",
+  "osDescontoPorcento": "Desconto ({pct}%)",
+  "@osDescontoPorcento": {
+    "description": "Linha de desconto percentual no resumo da OS",
+    "placeholders": {
+      "pct": {
+        "type": "String",
+        "example": "10"
+      }
+    }
+  },
+  "osAlterarDesconto": "Alterar desconto",
+  "osAplicarDesconto": "Aplicar desconto",
+  "osSomenteLeitura": "Esta OS está faturada ou cancelada e não pode mais ser alterada.",
+  "osHistoricoStatus": "Histórico de status",
+  "osSelecionarTecnico": "Selecionar técnico",
+  "osBuscarTecnico": "Buscar técnico",
+  "osDataFinalInvalida": "A data final não pode ser anterior à inicial.",
+  "osAtualizada": "OS atualizada.",
+  "osCriada": "OS #{id} criada.",
+  "@osCriada": {
+    "description": "Toast ao criar uma OS",
+    "placeholders": {
+      "id": {
+        "type": "int",
+        "example": "42"
+      }
+    }
+  },
+  "osEditarTitulo": "Editar OS #{id}",
+  "@osEditarTitulo": {
+    "description": "Título do formulário de edição de OS",
+    "placeholders": {
+      "id": {
+        "type": "int",
+        "example": "42"
+      }
+    }
+  },
+  "osNovaOrdem": "Nova ordem de serviço",
+  "osSalvarAlteracoes": "Salvar alterações",
+  "osCriar": "Criar OS",
+  "osAtendimento": "Atendimento",
+  "osSelecioneCliente": "Selecione o cliente",
+  "osSelecioneTecnico": "Selecione o técnico",
+  "osInicio": "Início",
+  "pixCopiado": "Código PIX copiado.",
+  "anexoAcessoNegado": "Não foi possível acessar a câmera/galeria.",
+  "commonSubtotal": "Subtotal",
+  "osSubtotalOs": "Subtotal da OS: {valor}",
+  "@osSubtotalOs": {
+    "description": "Subtotal no sheet de desconto da OS",
+    "placeholders": {
+      "valor": {
+        "type": "String",
+        "example": "R$ 500,00"
+      }
+    }
+  },
+  "osDescontoMaiorQueTotal": "Desconto maior que o total",
+  "osTotalComDesconto": "Total com desconto",
+  "commonValorDoDesconto": "Valor do desconto",
+  "commonPercentualLabel": "Percentual",
+  "osAlterarStatus": "Alterar status",
+  "osClienteNaoInformado": "Cliente não informado",
+  "osAdicionarServico": "Adicionar serviço",
+  "osNenhumProdutoOs": "Nenhum produto nesta OS",
+  "osNenhumServicoOs": "Nenhum serviço nesta OS",
+  "osTotalDeProdutos": "Total de produtos",
+  "osTotalDeServicos": "Total de serviços",
+  "osDescontoItemAplicado": "Desconto do item aplicado.",
+  "osDescontoItemRemovido": "Desconto do item removido.",
+  "osDescontoInline": "desconto {valor}",
+  "@osDescontoInline": {
+    "description": "Trecho de desconto na linha do item da OS",
+    "placeholders": {
+      "valor": {
+        "type": "String",
+        "example": "10%"
+      }
+    }
+  },
+  "osItemRemovido": "Item removido.",
+  "dialogRemoverItem": "Remover item?",
+  "osRemoverItemMsg": "\"{nome}\" será removido desta OS.",
+  "@osRemoverItemMsg": {
+    "description": "Mensagem de confirmação ao remover item da OS",
+    "placeholders": {
+      "nome": {
+        "type": "String",
+        "example": "SSD 480GB"
+      }
+    }
+  },
+  "commonAcaoIrreversivel": "Essa ação não pode ser desfeita.",
+  "osAnexoContador": "{atual} de {total}",
+  "@osAnexoContador": {
+    "description": "Contador de página do visualizador de anexos",
+    "placeholders": {
+      "atual": {
+        "type": "int",
+        "example": "2"
+      },
+      "total": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "osAnexoRemovidoMsg": "A imagem será removida da OS.",
+  "osServicoAdd": "Serviço adicionado.",
+  "finJaRecebido": "Já recebido",
+  "osEscolhaFormaPagamento": "Escolha a forma de pagamento.",
+  "osChavePix": "Chave: {chave}",
+  "@osChavePix": {
+    "description": "Linha da chave PIX no sheet de PIX",
+    "placeholders": {
+      "chave": {
+        "type": "String",
+        "example": "00020101..."
+      }
+    }
+  },
+  "osTotalPrefix": "Total: {valor}",
+  "@osTotalPrefix": {
+    "description": "Linha de total no sheet de faturamento",
+    "placeholders": {
+      "valor": {
+        "type": "String",
+        "example": "R$ 350,00"
+      }
+    }
+  },
+  "commonFaturadoMsg": "Faturado. A receita foi lançada no financeiro.",
+  "commonNaoInformado": "Não informado",
+  "commonNadaRegistrado": "Nada registrado.",
+  "erroCampoObrigatorio": "{campo} é obrigatório",
+  "@erroCampoObrigatorio": {
+    "description": "Mensagem de campo obrigatório",
+    "placeholders": {
+      "campo": {
+        "type": "String",
+        "example": "Nome"
+      }
+    }
+  },
+  "adminTitulo": "Administração",
+  "adminUsuariosDesc": "Contas de acesso ao sistema",
+  "adminGruposDesc": "O que cada grupo pode fazer",
+  "adminDadosEmpresaDesc": "Nome, CNPJ, endereço e logo",
+  "adminConfigDesc": "OS, vendas, e-mail, pagamentos e API",
+  "adminAuditoriaDesc": "Quem fez o quê e quando",
+  "adminEmailFilaDesc": "Enviados, na fila e com falha",
+  "adminSistemaDesc": "Versão e situação do servidor",
+  "adminLimparAuditoriaMsg": "Apaga os registros antigos, conforme a regra do servidor. Não dá para desfazer.",
+  "adminLimparRegistros": "Limpar registros antigos",
+  "adminRegistrosApagados": "{count, plural, =1{1 registro apagado} other{{count} registros apagados}}",
+  "@adminRegistrosApagados": {
+    "description": "Toast após limpar a auditoria",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "adminBuscarAuditoria": "Usuário ou ação",
+  "dialogRemoverEmail": "Remover da fila?",
+  "adminEmailPara": "Para: {destinatario}",
+  "@adminEmailPara": {
+    "description": "Destinatário no diálogo de remoção de e-mail",
+    "placeholders": {
+      "destinatario": {
+        "type": "String",
+        "example": "cliente@exemplo.com"
+      }
+    }
+  },
+  "filtroTodos": "Todos",
+  "adminFilaPendente": "Na fila",
+  "adminFilaEnviados": "Enviados",
+  "adminFilaFalha": "Com falha",
+  "commonSemAssunto": "(sem assunto)",
+  "adminVersaoIndisponivel": "Não foi possível consultar",
+  "adminBancoDados": "Banco de dados",
+  "commonAtualizado": "Atualizado",
+  "adminAtualizacoesPendentes": "{count, plural, =1{1 atualização pendente} other{{count} atualizações pendentes}}",
+  "@adminAtualizacoesPendentes": {
+    "description": "Atualizações de banco pendentes",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "adminAtualizacaoPainel": "Atualizações do sistema e do banco são feitas pelo painel web, em Configurações › Sistema.",
+  "adminAvisosServidor": "Avisos do servidor",
+  "commonNovo": "Novo",
+  "adminBuscarUsuario": "Nome, e-mail ou CPF",
+  "adminAtivos": "Ativos",
+  "adminInativos": "Inativos",
+  "admin2faAtivo": "2FA ativo",
+  "adminInativo": "Inativo",
+  "adminUsuarioSalvo": "Usuário salvo.",
+  "adminEscolhaGrupo": "Escolha o grupo de permissão.",
+  "dialogRedefinir2fa": "Redefinir a verificação em duas etapas?",
+  "adminRedefinir2faMsg": "{nome} vai configurar o 2FA de novo no próximo acesso.",
+  "@adminRedefinir2faMsg": {
+    "description": "Mensagem ao redefinir o 2FA de um usuário",
+    "placeholders": {
+      "nome": {
+        "type": "String",
+        "example": "Maria Silva"
+      }
+    }
+  },
+  "adminRedefinir": "Redefinir",
+  "admin2faRedefinido": "2FA redefinido.",
+  "dialogExcluirUsuario": "Excluir {nome}?",
+  "@dialogExcluirUsuario": {
+    "description": "Título do diálogo de exclusão de usuário",
+    "placeholders": {
+      "nome": {
+        "type": "String",
+        "example": "Maria Silva"
+      }
+    }
+  },
+  "adminExcluirUsuarioMsg": "Prefira desativar se o usuário tiver OS ou vendas no histórico.",
+  "adminUsuarioExcluido": "Usuário excluído.",
+  "adminNovoUsuario": "Novo usuário",
+  "adminEditarUsuario": "Editar usuário",
+  "adminRedefinir2faMenu": "Redefinir 2FA",
+  "commonEmail": "E-mail",
+  "commonCpf": "CPF",
+  "commonRg": "RG",
+  "commonCelular": "Celular",
+  "commonSenha": "Senha",
+  "adminNovaSenhaOpcional": "Nova senha (opcional)",
+  "adminSenhaMin8": "Mínimo de 8 caracteres.",
+  "adminDeixeEmBranco": "Deixe em branco para manter.",
+  "adminGrupoPermissao": "Grupo de permissão",
+  "adminGrupoInativo": "{nome} (inativo)",
+  "@adminGrupoInativo": {
+    "description": "Nome do grupo inativo no seletor",
+    "placeholders": {
+      "nome": {
+        "type": "String",
+        "example": "Atendentes"
+      }
+    }
+  },
+  "adminAtivoDesc": "Usuário inativo não consegue entrar.",
+  "adminAcessoExpira": "Acesso expira em",
+  "adminNaoExpira": "Não expira",
+  "commonEndereco": "Endereço",
+  "adminPermissoesContagem": "{count, plural, =1{1 permissão} other{{count} permissões}}",
+  "@adminPermissoesContagem": {
+    "description": "Quantidade de permissões de um grupo",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "4"
+      }
+    }
+  },
+  "adminUsuariosContagem": "{count, plural, =1{1 usuário} other{{count} usuários}}",
+  "@adminUsuariosContagem": {
+    "description": "Quantidade de usuários de um grupo",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "adminExige2fa": "exige 2FA",
+  "adminInativoLabel": "inativo",
+  "adminGrupoSalvo": "Grupo salvo. Quem está no grupo recebe as permissões novas na hora.",
+  "adminNomeGrupo": "Nome do grupo",
+  "adminExigir2faDesc": "Quem não tiver o 2FA ativo precisa configurar antes de usar.",
+  "adminDesmarcar": "Desmarcar",
+  "adminMarcarTodas": "Marcar todas",
+  "adminOpcoesContagem": "{count, plural, =1{1 opção} other{{count} opções}}",
+  "@adminOpcoesContagem": {
+    "description": "Quantidade de opções de uma aba de configuração",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "6"
+      }
+    }
+  },
+  "adminGerarChave": "Gerar chave",
+  "adminDesligar": "Desligar",
+  "adminConfigSalvas": "Configurações salvas.",
+  "adminSegredoDefinido": "•••••••• (definido)",
+  "adminSegredoManter": "Deixe em branco para manter o atual.",
+  "adminDadosSalvos": "Dados da empresa salvos.",
+  "adminLogoAlterado": "Logo alterado.",
+  "adminLogoHint": "O logo sai nas OS, vendas e recibos impressos.",
+  "adminTrocar": "Trocar",
+  "adminRazaoSocial": "Razão social ou nome",
+  "adminCnpjCpf": "CNPJ ou CPF",
+  "adminInscricaoEstadual": "Inscrição estadual",
+  "formRua": "Rua",
+  "formNumero": "Número",
+  "formComplemento": "Complemento",
+  "formBairro": "Bairro",
+  "formCidade": "Cidade",
+  "formUf": "UF",
+  "commonCep": "CEP",
+  "accountPerfil": "Perfil",
+  "accountAgenda": "Agenda",
+  "accountAjustes": "Ajustes",
+  "accountSobre": "Sobre",
+  "settingsTemaAutomatico": "Automático",
+  "settingsTemaClaro": "Claro",
+  "settingsTemaEscuro": "Escuro",
+  "contaSair": "Sair da conta",
+  "adminFotoAlterada": "Foto alterada.",
+  "contaTrocarFoto": "Trocar foto",
+  "adminDadosPessoais": "Dados pessoais",
+  "adminSemExpiracao": "Sem expiração",
+  "adminEmpresa": "Empresa",
+  "adminRazaoSocialLabel": "Razão social",
+  "commonCnpj": "CNPJ",
+  "adminSeguranca": "Segurança",
+  "common2fa": "Verificação em duas etapas",
+  "perfil2faAtiva": "Ativa",
+  "perfil2faExigidaAgora": "Exigida pelo seu grupo: ative agora",
+  "perfil2faDesativada": "Desativada",
+  "perfilFaleAdmin": "Para alterar nome, e-mail e outros dados pessoais, fale com o administrador do MAP-OS.",
+  "adminSenhaAlterada": "Senha alterada. As outras sessões da conta foram encerradas.",
+  "commonSenhaAtual": "Senha atual",
+  "adminNovaSenha": "Nova senha",
+  "adminSenhaUse8": "Use pelo menos 8 caracteres.",
+  "adminRepitaSenha": "Repita a nova senha",
+  "adminSenhasNaoConferem": "As senhas não conferem.",
+  "adminConfirmeSenha": "Confirme sua senha",
+  "commonSuaSenha": "Sua senha",
+  "commonCancelar": "Cancelar",
+  "commonConfirmar": "Confirmar",
+  "commonCopiar": "Copiar",
+  "adminGuardei": "Guardei",
+  "adminCodigosAnterioresInvalidos": "Os códigos anteriores deixam de valer.",
+  "admin2faDesativadaMsg": "Verificação em duas etapas desativada.",
+  "adminCodigosRestantes": "Códigos de recuperação restantes: {count}",
+  "@adminCodigosRestantes": {
+    "description": "Códigos de recuperação restantes",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "8"
+      }
+    }
+  },
+  "perfilGerarNovosCodigos": "Gerar novos códigos",
+  "dialogDesativar2fa": "Desativar a verificação em duas etapas?",
+  "adminGrupoExige2fa": "Seu grupo de permissão exige a verificação em duas etapas: ela não pode ser desativada.",
+  "adminDesativar": "Desativar",
+  "perfilGrupoExige2fa": "Seu grupo exige a verificação em duas etapas",
+  "perfilProtejaConta": "Proteja sua conta",
+  "perfilAviso2fa": "Além da senha, o login vai pedir um código de 6 dígitos do aplicativo autenticador (Google Authenticator, Authy, 2FAS...).",
+  "adminConfigurar": "Configurar",
+  "perfilPasso1": "1. No aplicativo autenticador, leia o QR code ou digite o segredo.",
+  "perfilPasso2": "2. Digite o código que o aplicativo mostra.",
+  "adminCodigo6": "Código de 6 dígitos",
+  "adminAtivar": "Ativar",
+  "actionEncerrar": "Encerrar",
+  "dialogEncerrarOutrasSessoes": "Encerrar as outras sessões?",
+  "adminOutrasSessoesEncerradas": "Outras sessões encerradas.",
+  "adminEncerrarTodasOutras": "Encerrar todas as outras",
+  "adminSegredoNaoDefinido": "Ainda não definido.",
+  "contaMinha": "Minha conta",
+  "perfilSessoesAtivas": "Sessões ativas",
+  "servicosTitulo": "Serviços",
+  "servicoNenhumCadastrado": "Nenhum serviço cadastrado",
+  "osEmAndamento": "Em andamento",
+  "produtoEmEstoque": "{quantidade} {unidade} em estoque",
+  "@produtoEmEstoque": {
+    "description": "Quantidade em estoque na lista de produtos",
+    "placeholders": {
+      "quantidade": {
+        "type": "String",
+        "example": "5"
+      },
+      "unidade": {
+        "type": "String",
+        "example": "un"
+      }
+    }
+  },
+  "settingsVersaoApp": "Versão {versao}",
+  "@settingsVersaoApp": {
+    "description": "Versão do app na página de configurações",
+    "placeholders": {
+      "versao": {
+        "type": "String",
+        "example": "1.2.3"
+      }
+    }
+  }
+}

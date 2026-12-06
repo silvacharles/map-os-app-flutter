@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 
 import '../../app/app_state.dart';
 import '../../core/widgets/ui.dart';
+import '../../l10n/app_localizations.dart';
 import '../admin/admin_pages.dart';
 import '../agenda/agenda_page.dart';
 import '../arquivos/arquivos_page.dart';
@@ -18,24 +19,25 @@ class MaisPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final p = context.watch<AuthState>().permissions;
-    final relatorios = tiposDeRelatorio.any((t) => p.can(t.permissao));
+    final relatorios = tiposDeRelatorio(l10n).any((t) => p.can(t.permissao));
     final modulos = [
-      if (p.canView('Venda')) (Icons.point_of_sale_rounded, 'Vendas', AppColors.vendas, () => const VendasPage()),
-      if (p.canView('Lancamento')) (Icons.account_balance_wallet_rounded, 'Financeiro', AppColors.success, () => const FinanceiroPage()),
-      if (p.canView('Cobranca')) (Icons.request_quote_rounded, 'Cobranças', AppColors.info, () => const CobrancasPage()),
-      if (p.canView('Servico')) (Icons.handyman_rounded, 'Serviços', AppColors.servicos, () => const ServicosPage()),
-      if (p.canView('Garantia')) (Icons.verified_user_rounded, 'Garantias', AppColors.garantias, () => const GarantiasPage()),
-      if (p.canView('Arquivo')) (Icons.folder_rounded, 'Arquivos', AppColors.produtos, () => const ArquivosPage()),
-      if (relatorios) (Icons.insights_rounded, 'Relatórios', AppColors.accent, () => const RelatoriosPage()),
-      if (p.canView('Os')) (Icons.calendar_month_rounded, 'Agenda', AppColors.os, () => const AgendaPage()),
-      if (podeAdministrar(p)) (Icons.admin_panel_settings_rounded, 'Administração', AppColors.clientes, () => const AdminPage()),
+      if (p.canView('Venda')) (Icons.point_of_sale_rounded, l10n.navVendas, AppColors.vendas, () => const VendasPage()),
+      if (p.canView('Lancamento')) (Icons.account_balance_wallet_rounded, l10n.navFinanceiro, AppColors.success, () => const FinanceiroPage()),
+      if (p.canView('Cobranca')) (Icons.request_quote_rounded, l10n.navCobrancas, AppColors.info, () => const CobrancasPage()),
+      if (p.canView('Servico')) (Icons.handyman_rounded, l10n.navServicos, AppColors.servicos, () => const ServicosPage()),
+      if (p.canView('Garantia')) (Icons.verified_user_rounded, l10n.navGarantias, AppColors.garantias, () => const GarantiasPage()),
+      if (p.canView('Arquivo')) (Icons.folder_rounded, l10n.navArquivos, AppColors.produtos, () => const ArquivosPage()),
+      if (relatorios) (Icons.insights_rounded, l10n.navRelatorios, AppColors.accent, () => const RelatoriosPage()),
+      if (p.canView('Os')) (Icons.calendar_month_rounded, l10n.navAgenda, AppColors.os, () => const AgendaPage()),
+      if (podeAdministrar(p)) (Icons.admin_panel_settings_rounded, l10n.navAdministracao, AppColors.clientes, () => const AdminPage()),
     ];
     final colunas = MediaQuery.sizeOf(context).width >= 700 ? 4 : 3;
     return Scaffold(
-      appBar: AppBar(title: const Text('Mais')),
+      appBar: AppBar(title: Text(l10n.navMais)),
       body: modulos.isEmpty
-          ? const EmptyView(icon: Icons.lock_outline_rounded, title: 'Nada por aqui', message: 'Seu usuário não tem acesso a outros módulos.')
+          ? EmptyView(icon: Icons.lock_outline_rounded, title: l10n.emptyNadaPorAqui, message: l10n.emptySemAcessoModulos)
           : ListView(
               padding: Gaps.pageOf(context),
               children: [

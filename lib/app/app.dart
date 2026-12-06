@@ -17,6 +17,7 @@ import '../features/cliente/cliente_shell.dart';
 import '../features/onboarding/onboarding_page.dart';
 import '../features/profile/seguranca_pages.dart';
 import '../features/shell/home_shell.dart';
+import '../l10n/app_localizations.dart';
 import 'app_state.dart';
 
 final navigatorKey = GlobalKey<NavigatorState>();
@@ -72,9 +73,9 @@ class _MaposAppState extends State<MaposApp> {
           theme: AppTheme.light(),
           darkTheme: AppTheme.dark(),
           themeMode: theme.mode,
-          locale: const Locale('pt', 'BR'),
           supportedLocales: const [Locale('pt', 'BR'), Locale('en', 'US')],
           localizationsDelegates: const [
+            AppLocalizations.delegate,
             GlobalMaterialLocalizations.delegate,
             GlobalWidgetsLocalizations.delegate,
             GlobalCupertinoLocalizations.delegate,

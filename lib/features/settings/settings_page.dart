@@ -6,6 +6,7 @@ import '../../core/config/app_config.dart';
 import '../../core/storage/session_store.dart';
 import '../../core/widgets/ui.dart';
 import '../../data/repositories/cadastros_repository.dart';
+import '../../l10n/app_localizations.dart';
 import '../about/about_page.dart';
 
 class SettingsPage extends StatelessWidget {
@@ -13,11 +14,12 @@ class SettingsPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final theme = context.watch<ThemeState>();
     final auth = context.read<AuthState>();
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Configurações')),
+      appBar: AppBar(title: Text(l10n.commonConfiguracoes)),
       body: ListView(
         padding: Gaps.pageOf(context),
         children: [
@@ -25,19 +27,19 @@ class SettingsPage extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                const SectionHeader('Aparência', padding: EdgeInsets.fromLTRB(4, Gaps.sm, 4, Gaps.sm)),
+                SectionHeader(l10n.settingsSecaoAparencia, padding: EdgeInsets.fromLTRB(4, Gaps.sm, 4, Gaps.sm)),
                 AppCard(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      Text('Tema', style: context.text.titleSmall),
+                      Text(l10n.settingsTema, style: context.text.titleSmall),
                       const SizedBox(height: Gaps.md),
                       SegmentedButton<ThemeMode>(
                         showSelectedIcon: false,
-                        segments: const [
-                          ButtonSegment(value: ThemeMode.system, icon: Icon(Icons.brightness_auto_outlined), label: Text('Sistema')),
-                          ButtonSegment(value: ThemeMode.light, icon: Icon(Icons.light_mode_outlined), label: Text('Claro')),
-                          ButtonSegment(value: ThemeMode.dark, icon: Icon(Icons.dark_mode_outlined), label: Text('Escuro')),
+                        segments: [
+                          ButtonSegment(value: ThemeMode.system, icon: Icon(Icons.brightness_auto_outlined), label: Text(l10n.settingsTemaSistema)),
+                          ButtonSegment(value: ThemeMode.light, icon: Icon(Icons.light_mode_outlined), label: Text(l10n.settingsTemaClaro)),
+                          ButtonSegment(value: ThemeMode.dark, icon: Icon(Icons.dark_mode_outlined), label: Text(l10n.settingsTemaEscuro)),
                         ],
                         selected: {theme.mode},
                         onSelectionChanged: (s) {
@@ -55,49 +57,49 @@ class SettingsPage extends StatelessWidget {
                     ],
                   ),
                 ),
-                const SectionHeader('Conexão'),
+                SectionHeader(l10n.settingsSecaoConexao),
                 Card(
                   child: Column(
                     children: [
                       ListTile(
                         leading: const Icon(Icons.dns_outlined),
-                        title: const Text('Servidor'),
-                        subtitle: Text(auth.serverUrl ?? 'Não configurado'),
+                        title: Text(l10n.commonServidor),
+                        subtitle: Text(auth.serverUrl ?? l10n.settingsNaoConfigurado),
                       ),
                       const Divider(indent: Gaps.lg, endIndent: Gaps.lg),
                       ListTile(
                         leading: const Icon(Icons.cleaning_services_outlined),
-                        title: const Text('Limpar dados offline'),
-                        subtitle: const Text('Remove as informações salvas para uso sem internet'),
+                        title: Text(l10n.settingsLimparOffline),
+                        subtitle: Text(l10n.settingsAvisoOffline),
                         onTap: () async {
                           await context.read<SessionStore>().clearCache();
-                          if (context.mounted) Toast.success(context, 'Dados offline removidos.');
+                          if (context.mounted) Toast.success(context, l10n.settingsDadosOfflineRemovidos);
                         },
                       ),
                     ],
                   ),
                 ),
-                const SectionHeader('Conta'),
+                SectionHeader(l10n.settingsSecaoConta),
                 Card(
                   child: Column(
                     children: [
                       ListTile(
                         leading: const Icon(Icons.info_outline_rounded),
-                        title: const Text('Sobre o app'),
+                        title: Text(l10n.settingsSobreApp),
                         trailing: const Icon(Icons.chevron_right_rounded),
                         onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const AboutPage())),
                       ),
                       const Divider(indent: Gaps.lg, endIndent: Gaps.lg),
                       ListTile(
                         leading: const Icon(Icons.logout_rounded, color: AppColors.danger),
-                        title: const Text('Sair', style: TextStyle(color: AppColors.danger)),
-                        subtitle: const Text('Para trocar de servidor, saia e entre novamente'),
+                        title: Text(l10n.commonSair, style: const TextStyle(color: AppColors.danger)),
+                        subtitle: Text(l10n.settingsTrocarServidor),
                         onTap: () async {
                           final ok = await confirmDialog(
                             context,
-                            title: 'Sair da conta?',
-                            message: 'Você precisará entrar novamente para acessar o app.',
-                            confirmLabel: 'Sair',
+                            title: l10n.dialogSairDaConta,
+                            message: l10n.settingsEntrarNovamente,
+                            confirmLabel: l10n.commonSair,
                             destructive: true,
                           );
                           if (ok && context.mounted) await context.read<AuthState>().logout();
@@ -107,7 +109,7 @@ class SettingsPage extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: Gaps.xl),
-                Text('Versão ${AppConfig.appVersion}', style: context.text.bodySmall, textAlign: TextAlign.center),
+                Text(l10n.settingsVersaoApp(AppConfig.appVersion), style: context.text.bodySmall, textAlign: TextAlign.center),
               ],
             ),
           ),
