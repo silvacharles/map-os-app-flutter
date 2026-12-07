@@ -2,16 +2,19 @@ import 'package:flutter/foundation.dart';
 
 abstract final class AppConfig {
   static const String appName = 'MAP-OS';
-  static const String appVersion = '4.0.0';
+  static const String appVersion = '3.0.0';
   static const String apiPrefix = '/api/v2';
   static const String legacyApiPrefix = '/api/v1';
 
   static const Duration requestTimeout = Duration(seconds: 20);
   static const int pageSize = 20;
 
-  static const String projectUrl = 'https://github.com/map-os/map-os-app-flutter';
-  static const String appSiteUrl = 'https://map-os.github.io/map-os-app-flutter';
-  static const String communityUrl = 'https://chat.whatsapp.com/GVSg8tPQzXy0grfYpRfQps';
+  static const String projectUrl =
+      'https://github.com/map-os/map-os-app-flutter';
+  static const String appSiteUrl =
+      'https://map-os.github.io/map-os-app-flutter';
+  static const String communityUrl =
+      'https://chat.whatsapp.com/GVSg8tPQzXy0grfYpRfQps';
 
   static String normalizeBaseUrl(String input) {
     var url = input.trim();

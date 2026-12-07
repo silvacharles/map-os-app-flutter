@@ -2,7 +2,7 @@ name: mapos_app
 description: "MAP-OS Mobile — gestão de ordens de serviço."
 publish_to: 'none'
 
-version: 4.0.0+40
+version: 3.0.0+1
 
 environment:
   sdk: ^3.7.2
