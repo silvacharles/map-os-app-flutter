@@ -5,6 +5,7 @@ import '../../core/network/api_exception.dart';
 import '../../core/widgets/ui.dart';
 import '../../data/models/admin.dart';
 import '../../data/repositories/admin_repository.dart';
+import '../../l10n/app_localizations.dart';
 
 const _icones = {
   'geral': Icons.tune_rounded,
@@ -29,8 +30,10 @@ class _ConfiguracoesDoSistemaPageState extends State<ConfiguracoesDoSistemaPage>
   void _recarregar() => setState(() => _abas = context.read<AdminRepository>().configuracoes());
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-        appBar: AppBar(title: const Text('Configurações do sistema')),
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return Scaffold(
+      appBar: AppBar(title: Text(l10n.adminConfiguracoesSistema)),
         body: AsyncView<List<AbaDeConfiguracao>>(
           future: _abas,
           onRetry: _recarregar,
@@ -47,7 +50,7 @@ class _ConfiguracoesDoSistemaPageState extends State<ConfiguracoesDoSistemaPage>
                         ListTile(
                           leading: Icon(_icones[a.id] ?? Icons.settings_outlined),
                           title: Text(a.nome),
-                          subtitle: Text('${a.campos.length} opções'),
+                          subtitle: Text(l10n.adminOpcoesContagem(a.campos.length)),
                           trailing: const Icon(Icons.chevron_right_rounded),
                           onTap: () async {
                             final salvou = await Navigator.push<bool>(context, MaterialPageRoute(builder: (_) => _AbaPage(aba: a)));
@@ -62,7 +65,8 @@ class _ConfiguracoesDoSistemaPageState extends State<ConfiguracoesDoSistemaPage>
             ],
           ),
         ),
-      );
+    );
+  }
 }
 
 class _AbaPage extends StatefulWidget {
@@ -120,13 +124,14 @@ class _AbaPageState extends State<_AbaPage> {
       Navigator.pop(context, false);
       return;
     }
+    final l10n = AppLocalizations.of(context);
     if (envio['API_JWT_KEY'] == true) {
-      final ok = await confirmDialog(context, title: 'Gerar uma chave nova?', message: 'Todos os aparelhos saem da conta, inclusive este. Você vai precisar entrar de novo.', confirmLabel: 'Gerar chave', destructive: true);
+      final ok = await confirmDialog(context, title: l10n.dialogGerarNovaChave, message: l10n.perfilAvisoSair, confirmLabel: l10n.adminGerarChave, destructive: true);
       if (!ok) return;
     }
     if (envio['API_ENABLED'] == false) {
       if (!mounted) return;
-      final ok = await confirmDialog(context, title: 'Desligar a API?', message: 'O aplicativo para de funcionar para todos, inclusive aqui. Só dá para ligar de novo pelo painel web.', confirmLabel: 'Desligar', destructive: true);
+      final ok = await confirmDialog(context, title: l10n.perfilDesligarApi, message: l10n.perfilAvisoDesligarApi, confirmLabel: l10n.adminDesligar, destructive: true);
       if (!ok) return;
     }
     setState(() {
@@ -137,7 +142,7 @@ class _AbaPageState extends State<_AbaPage> {
       if (!mounted) return;
       await context.read<AdminRepository>().salvarConfiguracoes(widget.aba.id, envio);
       if (!mounted) return;
-      Toast.success(context, 'Configurações salvas.');
+      Toast.success(context, AppLocalizations.of(context).adminConfigSalvas);
       Navigator.pop(context, true);
     } on ApiException catch (e) {
       if (mounted) setState(() => _erros = e.erros);
@@ -148,6 +153,7 @@ class _AbaPageState extends State<_AbaPage> {
   }
 
   Widget _campo(CampoDeConfiguracao c) {
+    final l10n = AppLocalizations.of(context);
     final erro = _erros[c.chave];
     final ajuda = c.ajuda.isEmpty ? null : c.ajuda;
     switch (c.tipo) {
@@ -217,8 +223,8 @@ class _AbaPageState extends State<_AbaPage> {
             onChanged: (_) => _alterados.add(c.chave),
             decoration: InputDecoration(
               labelText: c.rotulo,
-              hintText: segredo && c.segredoDefinido ? '•••••••• (definido)' : null,
-              helperText: segredo ? (c.segredoDefinido ? 'Deixe em branco para manter o atual.' : 'Ainda não definido.') : ajuda,
+              hintText: segredo && c.segredoDefinido ? l10n.adminSegredoDefinido : null,
+              helperText: segredo ? (c.segredoDefinido ? l10n.adminSegredoManter : l10n.adminSegredoNaoDefinido) : ajuda,
               helperMaxLines: 3,
               errorText: erro,
             ),
@@ -235,7 +241,7 @@ class _AbaPageState extends State<_AbaPage> {
     }
     return Scaffold(
       appBar: AppBar(title: Text(widget.aba.nome)),
-      bottomNavigationBar: BottomActionBar(child: LoadingButton(label: 'Salvar', icon: Icons.check_rounded, loading: _salvando, onPressed: _salvar)),
+      bottomNavigationBar: BottomActionBar(child: LoadingButton(label: AppLocalizations.of(context).actionSalvar, icon: Icons.check_rounded, loading: _salvando, onPressed: _salvar)),
       body: ListView(
         padding: Gaps.pageOf(context),
         children: [

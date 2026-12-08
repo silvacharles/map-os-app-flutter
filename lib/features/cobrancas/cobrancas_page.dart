@@ -9,6 +9,7 @@ import '../../core/widgets/ui.dart';
 import '../../data/models/cobranca.dart';
 import '../../data/repositories/gestao_repository.dart';
 import '../../data/repositories/os_repository.dart';
+import '../../l10n/app_localizations.dart';
 
 Future<int?> showGerarCobrancaSheet(BuildContext context, {required String origem, required int origemId}) => showModalBottomSheet<int>(
       context: context,
@@ -38,7 +39,7 @@ class _GerarCobrancaState extends State<_GerarCobranca> {
     try {
       final cobranca = await context.read<CobrancasRepository>().gerar(origem: widget.origem, origemId: widget.origemId, gateway: c.gateway, forma: c.forma);
       if (!mounted) return;
-      Toast.success(context, 'Cobrança #${cobranca.id} gerada.');
+      Toast.success(context, AppLocalizations.of(context).cobrancaGerada(cobranca.id));
       Navigator.pop(context, cobranca.id);
     } catch (e) {
       if (mounted) Toast.error(context, friendlyError(e));
@@ -59,14 +60,14 @@ class _GerarCobrancaState extends State<_GerarCobranca> {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Text('Gerar cobrança', style: context.text.titleLarge),
+                  Text(AppLocalizations.of(context).cobrancaGerarTitulo, style: context.text.titleLarge),
                   const SizedBox(height: Gaps.md),
                   if (snap.hasError)
                     Text(friendlyError(snap.error!))
                   else if (o == null)
                     const Center(child: CircularProgressIndicator())
                   else if (o.cobrancas.isEmpty)
-                    const Text('Nenhum gateway de pagamento está configurado no MAP-OS. Configure em Configurações › Pagamentos no painel.')
+                    Text(AppLocalizations.of(context).cobrancaSemGateway)
                   else ...[
                     RadioGroup<int>(
                       groupValue: _escolhida,
@@ -78,7 +79,7 @@ class _GerarCobrancaState extends State<_GerarCobranca> {
                       ),
                     ),
                     const SizedBox(height: Gaps.md),
-                    LoadingButton(label: 'Gerar', icon: Icons.request_quote_outlined, loading: _gerando, onPressed: _escolhida == null ? null : () => _gerar(o)),
+                    LoadingButton(label: AppLocalizations.of(context).cobrancaGerar, icon: Icons.request_quote_outlined, loading: _gerando, onPressed: _escolhida == null ? null : () => _gerar(o)),
                   ],
                 ],
               ),
@@ -117,20 +118,20 @@ class _CobrancasPageState extends State<CobrancasPage> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            ListTile(title: Text('Cobrança #${c.id} · ${c.origem}'), subtitle: Text('${Fmt.money(c.valor)} · ${c.statusDescricao.isEmpty ? c.situacao : c.statusDescricao}')),
+            ListTile(title: Text(AppLocalizations.of(context).cobrancaTituloAcoes(c.id, c.origem)), subtitle: Text('${Fmt.money(c.valor)} · ${c.statusDescricao.isEmpty ? c.situacao : c.statusDescricao}')),
             const Divider(height: 1),
-            if (c.link.isNotEmpty) ListTile(leading: const Icon(Icons.open_in_new_rounded), title: const Text('Abrir boleto ou link'), onTap: () => Navigator.pop(context, 'abrir')),
-            if (c.codigoDeBarras.isNotEmpty) ListTile(leading: const Icon(Icons.copy_rounded), title: const Text('Copiar código de barras'), onTap: () => Navigator.pop(context, 'copiar')),
+            if (c.link.isNotEmpty) ListTile(leading: const Icon(Icons.open_in_new_rounded), title: Text(AppLocalizations.of(context).cobrancaAbrirLink), onTap: () => Navigator.pop(context, 'abrir')),
+            if (c.codigoDeBarras.isNotEmpty) ListTile(leading: const Icon(Icons.copy_rounded), title: Text(AppLocalizations.of(context).cobrancaCopiarCodigo), onTap: () => Navigator.pop(context, 'copiar')),
             if (perms.canEdit('Cobranca')) ...[
-              ListTile(leading: const Icon(Icons.sync_rounded), title: const Text('Consultar status no gateway'), onTap: () => Navigator.pop(context, 'atualizar')),
-              if (!c.paga) ListTile(leading: const Icon(Icons.task_alt_rounded), title: const Text('Confirmar pagamento'), onTap: () => Navigator.pop(context, 'confirmar-pagamento')),
-              ListTile(leading: const Icon(Icons.mail_outline_rounded), title: const Text('Enviar por e-mail'), onTap: () => Navigator.pop(context, 'email')),
-              if (!c.paga) ListTile(leading: const Icon(Icons.block_rounded), title: const Text('Cancelar no gateway'), onTap: () => Navigator.pop(context, 'cancelar')),
+              ListTile(leading: const Icon(Icons.sync_rounded), title: Text(AppLocalizations.of(context).cobrancaConsultarStatus), onTap: () => Navigator.pop(context, 'atualizar')),
+              if (!c.paga) ListTile(leading: const Icon(Icons.task_alt_rounded), title: Text(AppLocalizations.of(context).cobrancaConfirmarPagamento), onTap: () => Navigator.pop(context, 'confirmar-pagamento')),
+              ListTile(leading: const Icon(Icons.mail_outline_rounded), title: Text(AppLocalizations.of(context).cobrancaEnviarEmail), onTap: () => Navigator.pop(context, 'email')),
+              if (!c.paga) ListTile(leading: const Icon(Icons.block_rounded), title: Text(AppLocalizations.of(context).cobrancaCancelarGateway), onTap: () => Navigator.pop(context, 'cancelar')),
             ],
             if (perms.canDelete('Cobranca'))
               ListTile(
                 leading: const Icon(Icons.delete_outline_rounded, color: AppColors.danger),
-                title: const Text('Excluir', style: TextStyle(color: AppColors.danger)),
+                title: Text(AppLocalizations.of(context).actionExcluir, style: const TextStyle(color: AppColors.danger)),
                 onTap: () => Navigator.pop(context, 'excluir'),
               ),
           ],
@@ -143,23 +144,23 @@ class _CobrancasPageState extends State<CobrancasPage> {
         await Launch.url(c.link);
       case 'copiar':
         await Clipboard.setData(ClipboardData(text: c.codigoDeBarras));
-        if (mounted) Toast.success(context, 'Código copiado.');
+        if (mounted) Toast.success(context, AppLocalizations.of(context).toastCopiado);
       case 'email':
-        await runAction(context, () => repo.enviarEmail(c.id), success: 'E-mail na fila de envio.');
+        await runAction(context, () => repo.enviarEmail(c.id), success: AppLocalizations.of(context).cobrancaEmailFila);
       case 'excluir':
-        final ok = await confirmDialog(context, title: 'Excluir a cobrança #${c.id}?', message: 'Ela também é cancelada no gateway.', confirmLabel: 'Excluir', destructive: true);
-        if (ok && mounted && await runAction(context, () => repo.delete(c.id), success: 'Cobrança excluída.')) _ctrl.refresh();
+        final ok = await confirmDialog(context, title: AppLocalizations.of(context).cobrancaExcluirTitulo(c.id), message: AppLocalizations.of(context).cobrancaExcluirMsg, confirmLabel: AppLocalizations.of(context).actionExcluir, destructive: true);
+        if (ok && mounted && await runAction(context, () => repo.delete(c.id), success: AppLocalizations.of(context).cobrancaExcluida)) _ctrl.refresh();
       case 'cancelar':
-        final ok = await confirmDialog(context, title: 'Cancelar a cobrança #${c.id}?', message: 'O cliente não vai mais conseguir pagar por ela.', confirmLabel: 'Cancelar cobrança', destructive: true);
-        if (ok && mounted && await runAction(context, () => repo.acao(c.id, acao), success: 'Cobrança cancelada.')) _ctrl.refresh();
+        final ok = await confirmDialog(context, title: AppLocalizations.of(context).cobrancaCancelarTitulo(c.id), message: AppLocalizations.of(context).cobrancaCancelarMsg, confirmLabel: AppLocalizations.of(context).cobrancaCancelarAcao, destructive: true);
+        if (ok && mounted && await runAction(context, () => repo.acao(c.id, acao), success: AppLocalizations.of(context).cobrancaCancelada)) _ctrl.refresh();
       default:
-        if (await runAction(context, () => repo.acao(c.id, acao), success: acao == 'atualizar' ? 'Status atualizado.' : 'Pagamento confirmado.')) _ctrl.refresh();
+        if (await runAction(context, () => repo.acao(c.id, acao), success: acao == 'atualizar' ? AppLocalizations.of(context).cobrancaStatusAtualizado : AppLocalizations.of(context).cobrancaPagamentoConfirmado)) _ctrl.refresh();
     }
   }
 
   @override
   Widget build(BuildContext context) => Scaffold(
-        appBar: AppBar(title: const Text('Cobranças')),
+        appBar: AppBar(title: Text(AppLocalizations.of(context).cobrancaTitulo)),
         body: PagedListView<Cobranca>(
           controller: _ctrl,
           header: Padding(
@@ -167,11 +168,11 @@ class _CobrancasPageState extends State<CobrancasPage> {
             child: ContentWidthScroll(
               child: Column(
                 children: [
-                  SearchField(hint: 'Cliente, número ou id no gateway', onChanged: _ctrl.setSearch),
+                  SearchField(hint: AppLocalizations.of(context).cobrancaBuscar, onChanged: _ctrl.setSearch),
                   const SizedBox(height: Gaps.sm),
                   Row(
                     children: [
-                      for (final (valor, rotulo) in [(null, 'Todas'), ('os', 'De OS'), ('venda', 'De vendas')])
+                      for (final (valor, rotulo) in [(null, AppLocalizations.of(context).cobrancaFiltroTodas), ('os', AppLocalizations.of(context).cobrancaFiltroOs), ('venda', AppLocalizations.of(context).cobrancaFiltroVendas)])
                         Padding(
                           padding: const EdgeInsets.only(right: Gaps.sm),
                           child: ChoiceChip(
@@ -191,8 +192,8 @@ class _CobrancasPageState extends State<CobrancasPage> {
           ),
           empty: (buscando) => EmptyView(
             icon: Icons.request_quote_outlined,
-            title: buscando ? 'Nenhuma cobrança encontrada' : 'Nenhuma cobrança',
-            message: buscando ? 'Tente outro termo.' : 'Gere cobranças pelo menu de uma OS ou venda.',
+            title: buscando ? AppLocalizations.of(context).cobrancaNenhumaEncontrada : AppLocalizations.of(context).cobrancaNenhuma,
+            message: buscando ? AppLocalizations.of(context).clienteTenteOutroTermo : AppLocalizations.of(context).cobrancaEmptyMsg,
           ),
           itemBuilder: (context, c) => AppCard(
             onTap: () => _acoes(c),
@@ -208,7 +209,7 @@ class _CobrancasPageState extends State<CobrancasPage> {
                       Text('#${c.id} · ${c.origem}', style: context.text.titleSmall),
                       Text(c.cliente, maxLines: 1, overflow: TextOverflow.ellipsis),
                       Text(
-                        [c.statusDescricao.isEmpty ? c.situacao : c.statusDescricao, if (c.vencimento != null) 'vence ${Fmt.date(c.vencimento)}', c.gateway].where((s) => s.isNotEmpty).join(' · '),
+                        [c.statusDescricao.isEmpty ? c.situacao : c.statusDescricao, if (c.vencimento != null) AppLocalizations.of(context).cobrancaVence(Fmt.date(c.vencimento)), c.gateway].where((s) => s.isNotEmpty).join(' · '),
                         style: context.text.bodySmall,
                       ),
                     ],

@@ -6,6 +6,7 @@ import '../../core/widgets/ui.dart';
 import '../../data/models/catalogo.dart';
 import '../../data/models/conta.dart';
 import '../../data/repositories/cadastros_repository.dart';
+import '../../l10n/app_localizations.dart';
 import '../agenda/agenda_page.dart';
 import '../clientes/cliente_form_page.dart';
 import '../garantias/garantias_pages.dart';
@@ -89,15 +90,16 @@ class _Header extends StatelessWidget {
   final DashboardData? data;
   final VoidCallback onRefresh;
 
-  String get _greeting {
+  String _greeting(AppLocalizations l10n) {
     final h = DateTime.now().hour;
-    if (h < 12) return 'Bom dia';
-    if (h < 18) return 'Boa tarde';
-    return 'Boa noite';
+    if (h < 12) return l10n.saudacaoBomDia;
+    if (h < 18) return l10n.saudacaoBoaTarde;
+    return l10n.saudacaoBoaNoite;
   }
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final firstName = (usuario?.nome ?? '').split(' ').first;
     return Container(
       decoration: const BoxDecoration(
@@ -132,7 +134,7 @@ class _Header extends StatelessWidget {
                           ),
                           const SizedBox(height: 4),
                           Text(
-                            firstName.isEmpty ? '$_greeting!' : '$_greeting, $firstName',
+                            firstName.isEmpty ? '${_greeting(l10n)}!' : '${_greeting(l10n)}, $firstName',
                             style: context.text.headlineSmall?.copyWith(color: Colors.white),
                           ),
                         ],
@@ -160,7 +162,7 @@ class _Header extends StatelessWidget {
                     Expanded(
                       child: _HeaderStat(
                         icon: Icons.autorenew_rounded,
-                        label: 'Em andamento',
+                        label: AppLocalizations.of(context).osEmAndamento,
                         value: data?.osAndamento.length,
                         color: const Color(0xFF60A5FA),
                         onTap: () => ShellScope.of(context)?.goTo(HomeShell.tabOs),
@@ -170,7 +172,7 @@ class _Header extends StatelessWidget {
                     Expanded(
                       child: _HeaderStat(
                         icon: Icons.radio_button_unchecked_rounded,
-                        label: 'Em aberto',
+                        label: AppLocalizations.of(context).osEmAberto,
                         value: data?.osAbertas.length,
                         color: const Color(0xFF4ADE80),
                         onTap: () => ShellScope.of(context)?.goTo(HomeShell.tabOs),
@@ -206,7 +208,7 @@ class _OsQuickSearchState extends State<_OsQuickSearch> {
   void _go() {
     final id = int.tryParse(_ctrl.text.trim());
     if (id == null || id <= 0) {
-      Toast.error(context, 'Digite um número de OS válido.');
+      Toast.error(context, AppLocalizations.of(context).dashboardDigiteNumeroOsValido);
       return;
     }
     FocusScope.of(context).unfocus();
@@ -223,7 +225,7 @@ class _OsQuickSearchState extends State<_OsQuickSearch> {
       style: const TextStyle(color: Colors.white),
       cursorColor: AppColors.accent,
       decoration: InputDecoration(
-        hintText: 'Abrir OS pelo número',
+        hintText: AppLocalizations.of(context).osAbrirPeloNumero,
         hintStyle: TextStyle(color: Colors.white.withValues(alpha: 0.55)),
         prefixIcon: Icon(Icons.tag_rounded, color: Colors.white.withValues(alpha: 0.7)),
         filled: true,
@@ -275,29 +277,30 @@ class _BodyState extends State<_Body> {
     final cols = width >= 900 ? 6 : 3;
 
     final kpis = [
-      (Icons.assignment_rounded, 'Ordens', data.countOs, AppColors.os, () => shell?.goTo(HomeShell.tabOs)),
-      (Icons.people_rounded, 'Clientes', data.clientes, AppColors.clientes, () => shell?.goTo(HomeShell.tabClientes)),
-      (Icons.inventory_2_rounded, 'Produtos', data.produtos, AppColors.produtos, () => shell?.goTo(HomeShell.tabProdutos)),
-      (Icons.handyman_rounded, 'Serviços', data.servicos, AppColors.servicos, _abrir(context, perms.canView('Servico'), const ServicosPage())),
-      (Icons.verified_user_rounded, 'Garantias', data.garantias, AppColors.garantias, _abrir(context, perms.canView('Garantia'), const GarantiasPage())),
-      (Icons.point_of_sale_rounded, 'Vendas', data.vendas, AppColors.vendas, _abrir(context, perms.canView('Venda'), const VendasPage())),
+      (Icons.assignment_rounded, AppLocalizations.of(context).navOrdens, data.countOs, AppColors.os, () => shell?.goTo(HomeShell.tabOs)),
+      (Icons.people_rounded, AppLocalizations.of(context).navClientes, data.clientes, AppColors.clientes, () => shell?.goTo(HomeShell.tabClientes)),
+      (Icons.inventory_2_rounded, AppLocalizations.of(context).navProdutos, data.produtos, AppColors.produtos, () => shell?.goTo(HomeShell.tabProdutos)),
+      (Icons.handyman_rounded, AppLocalizations.of(context).navServicos, data.servicos, AppColors.servicos, _abrir(context, perms.canView('Servico'), const ServicosPage())),
+      (Icons.verified_user_rounded, AppLocalizations.of(context).navGarantias, data.garantias, AppColors.garantias, _abrir(context, perms.canView('Garantia'), const GarantiasPage())),
+      (Icons.point_of_sale_rounded, AppLocalizations.of(context).navVendas, data.vendas, AppColors.vendas, _abrir(context, perms.canView('Venda'), const VendasPage())),
     ];
 
+    final l10n = AppLocalizations.of(context);
     final actions = [
       if (perms.canAdd('Os'))
-        (Icons.add_task_rounded, 'Nova OS', AppColors.os, () async {
+        (Icons.add_task_rounded, l10n.osNovaOs, AppColors.os, () async {
           await Navigator.push(context, MaterialPageRoute(builder: (_) => const OsFormPage()));
           onChanged();
         }),
       if (perms.canAdd('Cliente'))
-        (Icons.person_add_alt_rounded, 'Cliente', AppColors.clientes, () async {
+        (Icons.person_add_alt_rounded, l10n.commonCliente, AppColors.clientes, () async {
           await Navigator.push(context, MaterialPageRoute(builder: (_) => const ClienteFormPage()));
           onChanged();
         }),
-      (Icons.calendar_month_rounded, 'Agenda', AppColors.garantias, () async {
+      (Icons.calendar_month_rounded, l10n.navAgenda, AppColors.garantias, () async {
         await Navigator.push(context, MaterialPageRoute(builder: (_) => const AgendaPage()));
       }),
-      (Icons.search_rounded, 'Ordens', AppColors.servicos, () async => shell?.goTo(HomeShell.tabOs)),
+      (Icons.search_rounded, l10n.navOrdens, AppColors.servicos, () async => shell?.goTo(HomeShell.tabOs)),
     ];
 
     final osItems = _showAbertas ? data.osAbertas : data.osAndamento;
@@ -307,7 +310,7 @@ class _BodyState extends State<_Body> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const SectionHeader('Atalhos', padding: EdgeInsets.fromLTRB(4, Gaps.sm, 4, Gaps.sm)),
+          SectionHeader(l10n.dashboardAtalhos, padding: EdgeInsets.fromLTRB(4, Gaps.sm, 4, Gaps.sm)),
           Row(
             children: [
               for (final (i, a) in actions.indexed) ...[
@@ -316,7 +319,7 @@ class _BodyState extends State<_Body> {
               ],
             ],
           ),
-          const SectionHeader('Visão geral'),
+          SectionHeader(l10n.dashboardVisaoGeral),
           GridView.count(
             crossAxisCount: cols,
             shrinkWrap: true,
@@ -335,7 +338,7 @@ class _BodyState extends State<_Body> {
                 ),
             ],
           ),
-          SectionHeader('Ordens de serviço', action: 'Ver todas', onAction: () => shell?.goTo(HomeShell.tabOs)),
+          SectionHeader(l10n.dashboardOrdensDeServico, action: l10n.dashboardVerTodas, onAction: () => shell?.goTo(HomeShell.tabOs)),
           _OsToggle(
             showAbertas: _showAbertas,
             andamento: data.osAndamento.length,
@@ -358,7 +361,7 @@ class _BodyState extends State<_Body> {
                         Icon(Icons.inbox_outlined, size: 36, color: context.tokens.muted),
                         const SizedBox(height: Gaps.sm),
                         Text(
-                          _showAbertas ? 'Nenhuma OS em aberto.' : 'Nenhuma OS em andamento.',
+                          _showAbertas ? l10n.dashboardNenhumaOsAberta : l10n.dashboardNenhumaOsAndamento,
                           style: context.text.bodyMedium?.copyWith(color: context.tokens.muted),
                         ),
                       ],
@@ -373,7 +376,7 @@ class _BodyState extends State<_Body> {
             ),
           ),
           if (data.estoqueBaixo.isNotEmpty) ...[
-            SectionHeader('Estoque baixo · ${data.estoqueBaixo.length}'),
+            SectionHeader('${l10n.dashboardEstoqueBaixo} · ${data.estoqueBaixo.length}'),
             Card(
               child: Column(
                 children: [
@@ -540,8 +543,8 @@ class _OsToggle extends StatelessWidget {
       ),
       child: Row(
         children: [
-          option(false, 'Em andamento', andamento),
-          option(true, 'Em aberto', abertas),
+          option(false, AppLocalizations.of(context).osEmAndamento, andamento),
+          option(true, AppLocalizations.of(context).osEmAberto, abertas),
         ],
       ),
     );
@@ -555,6 +558,7 @@ class _StockTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final p = produto;
     final ratio = p.estoqueMinimo <= 0 ? 0.0 : (p.estoque / p.estoqueMinimo).clamp(0.0, 1.0);
     final color = p.estoque <= 0 ? AppColors.danger : AppColors.warning;
@@ -584,8 +588,8 @@ class _StockTile extends StatelessWidget {
                   const SizedBox(height: 4),
                   Text(
                     p.estoque <= 0
-                        ? 'Sem estoque · mínimo ${Fmt.number(p.estoqueMinimo)} ${p.unidade}'
-                        : '${Fmt.number(p.estoque)} de ${Fmt.number(p.estoqueMinimo)} ${p.unidade} (mínimo)',
+                        ? l10n.dashboardSemEstoque(Fmt.number(p.estoqueMinimo), p.unidade)
+                        : l10n.dashboardEstoqueDeMinimo(Fmt.number(p.estoque), Fmt.number(p.estoqueMinimo), p.unidade),
                     style: context.text.bodySmall,
                   ),
                 ],

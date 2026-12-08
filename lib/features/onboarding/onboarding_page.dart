@@ -7,6 +7,7 @@ import '../../app/app_state.dart';
 import '../../core/network/server_probe.dart';
 import '../../core/storage/session_store.dart';
 import '../../core/widgets/ui.dart';
+import '../../l10n/app_localizations.dart';
 import 'qr_servidor_page.dart';
 
 /// Onboarding do primeiro acesso: apresenta o app e configura o servidor.
@@ -43,14 +44,13 @@ class _Slide {
   final bool useLogo;
 }
 
-const _slides = [
+List<_Slide> _slidesOf(AppLocalizations l10n) => [
   _Slide(
     icon: Icons.handyman_rounded,
     color: AppColors.os,
     useLogo: true,
-    title: 'Bem-vindo ao\nRootSys Mobile',
-    text:
-        'Seu sistema de ordens de serviço no bolso, sincronizado com o MAP-OS da sua empresa.',
+    title: l10n.onboardingTitulo1,
+    text: l10n.onboardingTexto1,
     orbit: [
       Icons.assignment_outlined,
       Icons.people_alt_outlined,
@@ -59,10 +59,9 @@ const _slides = [
   ),
   _Slide(
     icon: Icons.assignment_rounded,
-    color: AppColors.produtos,
-    title: 'Ordens de serviço\nna palma da mão',
-    text:
-        'Abra, acompanhe e atualize OS em campo: status, produtos, serviços, anotações e fotos.',
+    color: AppColors.os,
+    title: l10n.onboardingTitulo2,
+    text: l10n.onboardingTexto2,
     orbit: [
       Icons.photo_camera_outlined,
       Icons.checklist_rounded,
@@ -72,9 +71,8 @@ const _slides = [
   _Slide(
     icon: Icons.people_alt_rounded,
     color: AppColors.clientes,
-    title: 'Clientes, estoque\ne agenda',
-    text:
-        'Ligue ou chame no WhatsApp com um toque, consulte produtos e serviços e veja sua agenda.',
+    title: l10n.onboardingTitulo3,
+    text: l10n.onboardingTexto3,
     orbit: [
       Icons.phone_in_talk_outlined,
       Icons.calendar_month_outlined,
@@ -84,9 +82,8 @@ const _slides = [
   _Slide(
     icon: Icons.dns_rounded,
     color: AppColors.servicos,
-    title: 'Direto no\nseu servidor',
-    text:
-        'O app conversa só com o seu MAP-OS, sem intermediários. E o que você já abriu continua disponível sem internet.',
+    title: l10n.onboardingTitulo4,
+    text: l10n.onboardingTexto4,
     orbit: [
       Icons.lock_outline_rounded,
       Icons.wifi_off_rounded,
@@ -96,12 +93,16 @@ const _slides = [
 ];
 
 class _OnboardingPageState extends State<OnboardingPage> {
+  AppLocalizations get l10n => AppLocalizations.of(context);
+
   final _pager = PageController();
   final _url = TextEditingController();
   final _urlFocus = FocusNode();
 
+  static const int _numSlides = 4;
+
   late final List<_Step> _steps = [
-    if (!widget.serverOnly) ...List.filled(_slides.length, _Step.intro),
+    if (!widget.serverOnly) ...List.filled(_numSlides, _Step.intro),
     _Step.perfil,
     _Step.serverType,
     _Step.serverUrl,
@@ -265,8 +266,8 @@ class _OnboardingPageState extends State<OnboardingPage> {
         Toast.info(
           context,
           detected == ServerMode.hosted
-              ? 'Endereço com HTTPS: mudamos para "Hospedado".'
-              : 'Endereço com HTTP: mudamos para "Rede local".',
+              ? AppLocalizations.of(context).onboardingUrlHttps
+              : AppLocalizations.of(context).onboardingUrlHttp,
         );
       }
       _mode = detected;
@@ -280,7 +281,11 @@ class _OnboardingPageState extends State<OnboardingPage> {
   Future<void> _test() async {
     final mode = _mode;
     if (mode == null) return;
-    final error = ServerProbe.validate(_url.text, mode);
+    final error = ServerProbe.validate(
+      _url.text,
+      mode,
+      AppLocalizations.of(context),
+    );
     if (error != null) {
       setState(() => _formatError = error);
       return;
@@ -294,6 +299,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
     final started = DateTime.now();
     final result = await ServerProbe.test(
       ServerProbe.buildUrl(_url.text, mode),
+      l10n: AppLocalizations.of(context),
     );
     // Tempo mínimo para a animação de teste não "piscar".
     final wait =
@@ -313,7 +319,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
   Color get _pageColor {
     switch (_step) {
       case _Step.intro:
-        return _slides[_page].color;
+        return _slidesOf(l10n)[_page].color;
       case _Step.perfil:
         return _tipo == TipoDeConta.cliente ? AppColors.clientes : AppColors.os;
       case _Step.serverType:
@@ -332,27 +338,39 @@ class _OnboardingPageState extends State<OnboardingPage> {
     switch (_step) {
       case _Step.intro:
         return _page == _firstServerPage - 1
-            ? ('Começar', Icons.arrow_forward_rounded, true)
-            : ('Próximo', Icons.arrow_forward_rounded, true);
+            ? (l10n.onboardingComecar, Icons.arrow_forward_rounded, true)
+            : (l10n.onboardingProximo, Icons.arrow_forward_rounded, true);
       case _Step.perfil:
-        return ('Continuar', Icons.arrow_forward_rounded, _tipo != null);
+        return (
+          l10n.onboardingContinuar,
+          Icons.arrow_forward_rounded,
+          _tipo != null,
+        );
       case _Step.serverType:
-        return ('Continuar', Icons.arrow_forward_rounded, _mode != null);
+        return (
+          l10n.onboardingContinuar,
+          Icons.arrow_forward_rounded,
+          _mode != null,
+        );
       case _Step.serverUrl:
         if (_result?.ok ?? false) {
           return (
-            widget.serverOnly ? 'Usar este servidor' : 'Continuar',
+            widget.serverOnly
+                ? l10n.onboardingUsarServidor
+                : l10n.onboardingContinuar,
             Icons.arrow_forward_rounded,
             true,
           );
         }
         return (
-          _result == null ? 'Testar conexão' : 'Testar novamente',
+          _result == null
+              ? l10n.onboardingTestarConexao
+              : l10n.onboardingTestarNovamente,
           Icons.wifi_tethering_rounded,
           !_testing,
         );
       case _Step.done:
-        return ('Fazer login', Icons.login_rounded, !_finishing);
+        return (l10n.onboardingFazerLogin, Icons.login_rounded, !_finishing);
     }
   }
 
@@ -416,7 +434,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
           children: [
             if (widget.serverOnly)
               IconButton(
-                tooltip: 'Fechar',
+                tooltip: l10n.actionFechar,
                 onPressed: () => Navigator.of(context).pop(),
                 icon: const Icon(Icons.close_rounded, color: Colors.white),
               )
@@ -431,7 +449,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
                 child: TextButton(
                   onPressed: () => _goTo(_firstServerPage),
                   style: TextButton.styleFrom(foregroundColor: Colors.white70),
-                  child: const Text('Pular'),
+                  child: Text(l10n.onboardingPular),
                 ),
               ),
             ),
@@ -468,7 +486,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
                             width: 56,
                             height: 56,
                             child: IconButton.filledTonal(
-                              tooltip: 'Voltar',
+                              tooltip: l10n.actionVoltar,
                               onPressed: _back,
                               style: IconButton.styleFrom(
                                 backgroundColor: Colors.white.withValues(
@@ -543,7 +561,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
   Widget _buildPage(BuildContext context, int i) {
     switch (_steps[i]) {
       case _Step.intro:
-        return _IntroSlide(slide: _slides[i]);
+        return _IntroSlide(slide: _slidesOf(AppLocalizations.of(context))[i]);
       case _Step.perfil:
         return _perfilPage(context);
       case _Step.serverType:
@@ -566,12 +584,12 @@ class _OnboardingPageState extends State<OnboardingPage> {
           children: [
             _StepLabel(_passo(_Step.perfil)),
             const SizedBox(height: Gaps.sm),
-            Text('Como você vai\nusar o app?', style: _titleStyle(context)),
+            Text(l10n.onboardingComoUsarApp, style: _titleStyle(context)),
             const SizedBox(height: Gaps.md),
             Text(
               widget.serverOnly
-                  ? 'Escolha o tipo de conta e confirme o servidor.'
-                  : 'Dá para trocar depois em "Alterar", na tela de login.',
+                  ? l10n.onboardingEscolhaTipoConta
+                  : l10n.onboardingTrocarDepois,
               style: _bodyStyle(context),
             ),
             const SizedBox(height: Gaps.xl),
@@ -580,11 +598,10 @@ class _OnboardingPageState extends State<OnboardingPage> {
               onTap: () => setState(() => _tipo = TipoDeConta.usuario),
               icon: Icons.engineering_outlined,
               color: AppColors.os,
-              title: 'Sou da assistência',
-              text:
-                  'Técnico, atendente ou administrador: gerencie OS, clientes, estoque e financeiro.',
+              title: l10n.clienteSouAssistencia,
+              text: l10n.onboardingSouAssistenciaTexto,
               badgeIcon: Icons.badge_outlined,
-              badge: 'Login de usuário do painel',
+              badge: l10n.onboardingLoginUsuarioPainel,
               example: 'tecnico@minhaempresa.com.br',
             ),
             const SizedBox(height: Gaps.md),
@@ -593,11 +610,10 @@ class _OnboardingPageState extends State<OnboardingPage> {
               onTap: () => setState(() => _tipo = TipoDeConta.cliente),
               icon: Icons.person_outline_rounded,
               color: AppColors.clientes,
-              title: 'Sou cliente',
-              text:
-                  'Acompanhe suas ordens de serviço, compras e cobranças, e pague com PIX.',
+              title: l10n.clienteSouCliente,
+              text: l10n.clienteAcompanhe,
               badgeIcon: Icons.mail_outline_rounded,
-              badge: 'Login da área do cliente',
+              badge: l10n.onboardingBadgeLoginCliente,
               example: 'seuemail@exemplo.com',
             ),
           ],
@@ -606,20 +622,25 @@ class _OnboardingPageState extends State<OnboardingPage> {
     );
   }
 
-  Widget _botaoQr() => SizedBox(
-    width: double.infinity,
-    child: OutlinedButton.icon(
-      onPressed: _escanearQr,
-      style: OutlinedButton.styleFrom(
-        foregroundColor: Colors.white,
-        side: BorderSide(color: Colors.white.withValues(alpha: 0.3)),
-        padding: const EdgeInsets.symmetric(vertical: 16),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+  Widget _botaoQr(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return SizedBox(
+      width: double.infinity,
+      child: OutlinedButton.icon(
+        onPressed: _escanearQr,
+        style: OutlinedButton.styleFrom(
+          foregroundColor: Colors.white,
+          side: BorderSide(color: Colors.white.withValues(alpha: 0.3)),
+          padding: const EdgeInsets.symmetric(vertical: 16),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+          ),
+        ),
+        icon: const Icon(Icons.qr_code_scanner_rounded),
+        label: Text(l10n.onboardingEscanearQr),
       ),
-      icon: const Icon(Icons.qr_code_scanner_rounded),
-      label: const Text('Escanear QR code do servidor'),
-    ),
-  );
+    );
+  }
 
   // ---- Tipo de servidor -----------------------------------------------------
 
@@ -632,19 +653,22 @@ class _OnboardingPageState extends State<OnboardingPage> {
           children: [
             _StepLabel(_passo(_Step.serverType)),
             const SizedBox(height: Gaps.sm),
-            Text('Onde está o seu\nMAP-OS?', style: _titleStyle(context)),
+            Text(
+              l10n.onboardingServidorTipoTitulo,
+              style: _titleStyle(context),
+            ),
             const SizedBox(height: Gaps.md),
             Text(
               _tipo == TipoDeConta.cliente
-                  ? 'Use o endereço que a assistência passou para você, ou leia o QR code dela.'
-                  : 'Leia o QR code em Configurações › API do painel, ou escolha como o app vai se conectar.',
+                  ? l10n.onboardingServidorTipoClienteMsg
+                  : l10n.onboardingServidorTipoUsuarioMsg,
               style: _bodyStyle(context),
             ),
             const SizedBox(height: Gaps.xl),
-            _botaoQr(),
+            _botaoQr(context),
             const SizedBox(height: Gaps.lg),
             Text(
-              'ou informe manualmente',
+              l10n.onboardingOuInformeManualmente,
               style: context.text.bodySmall?.copyWith(color: Colors.white54),
             ),
             const SizedBox(height: Gaps.md),
@@ -653,11 +677,10 @@ class _OnboardingPageState extends State<OnboardingPage> {
               onTap: () => _selectMode(ServerMode.hosted),
               icon: Icons.cloud_outlined,
               color: AppColors.clientes,
-              title: 'Hospedado na internet',
-              text:
-                  'Em um domínio, hospedagem ou VPS. Acessível de qualquer lugar.',
+              title: l10n.onboardingModoHospedado,
+              text: l10n.onboardingModoHospedadoMsg,
               badgeIcon: Icons.lock_rounded,
-              badge: 'HTTPS · conexão segura',
+              badge: l10n.onboardingBadgeHttps,
               example: 'minhaempresa.com.br/mapos',
             ),
             const SizedBox(height: Gaps.md),
@@ -666,11 +689,10 @@ class _OnboardingPageState extends State<OnboardingPage> {
               onTap: () => _selectMode(ServerMode.local),
               icon: Icons.router_outlined,
               color: AppColors.servicos,
-              title: 'Na rede local',
-              text:
-                  'Num computador ou servidor da empresa (XAMPP, WAMP, Docker…).',
+              title: l10n.onboardingModoLocal,
+              text: l10n.onboardingModoLocalMsg,
               badgeIcon: Icons.wifi_rounded,
-              badge: 'HTTP · mesma rede Wi-Fi',
+              badge: l10n.onboardingBadgeHttp,
               example: '192.168.0.10/mapos',
             ),
           ],
@@ -685,7 +707,11 @@ class _OnboardingPageState extends State<OnboardingPage> {
     final mode = _mode ?? ServerMode.hosted;
     final local = mode == ServerMode.local;
     final scheme = local ? 'http://' : 'https://';
-    final warning = ServerProbe.localhostWarning(_url.text, mode);
+    final warning = ServerProbe.localhostWarning(
+      _url.text,
+      mode,
+      AppLocalizations.of(context),
+    );
 
     return SingleChildScrollView(
       padding: const EdgeInsets.fromLTRB(Gaps.xl, Gaps.xl, Gaps.xl, Gaps.lg),
@@ -696,12 +722,12 @@ class _OnboardingPageState extends State<OnboardingPage> {
           children: [
             _StepLabel(_passo(_Step.serverUrl)),
             const SizedBox(height: Gaps.sm),
-            Text('Qual o endereço\ndo servidor?', style: _titleStyle(context)),
+            Text(l10n.onboardingServidorTitulo, style: _titleStyle(context)),
             const SizedBox(height: Gaps.md),
             Text(
               local
-                  ? 'Informe o IP do computador que roda o MAP-OS e, se houver, a porta e a pasta.'
-                  : 'Use o mesmo endereço que você abre no navegador para acessar o MAP-OS.',
+                  ? l10n.onboardingServidorLocalMsg
+                  : l10n.onboardingServidorHospedadoMsg,
               style: _bodyStyle(context),
             ),
             const SizedBox(height: Gaps.xl),
@@ -760,7 +786,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
                         ? null
                         : _url.text.isEmpty
                         ? IconButton(
-                          tooltip: 'Ler QR code',
+                          tooltip: l10n.onboardingTooltipLerQr,
                           icon: const Icon(
                             Icons.qr_code_scanner_rounded,
                             size: 22,
@@ -768,7 +794,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
                           onPressed: _escanearQr,
                         )
                         : IconButton(
-                          tooltip: 'Limpar',
+                          tooltip: l10n.commonLimpar,
                           icon: const Icon(Icons.close_rounded, size: 20),
                           onPressed: () {
                             _url.clear();
@@ -812,8 +838,8 @@ class _OnboardingPageState extends State<OnboardingPage> {
               padding: const EdgeInsets.symmetric(horizontal: Gaps.xs),
               child: Text(
                 local
-                    ? 'Dica: o celular precisa estar no mesmo Wi-Fi do servidor.'
-                    : 'Não precisa digitar "https://" nem "/api/v2".',
+                    ? l10n.onboardingDicaMesmoWifi
+                    : l10n.onboardingDicaSemProtocolo,
                 style: context.text.bodySmall?.copyWith(color: Colors.white54),
               ),
             ),
@@ -894,8 +920,8 @@ class _OnboardingPageState extends State<OnboardingPage> {
                 const SizedBox(height: Gaps.md),
                 Text(
                   _tipo == TipoDeConta.cliente
-                      ? 'Seu servidor está configurado. Agora é só entrar com o e-mail e a senha da área do cliente.'
-                      : 'Seu servidor está configurado. Agora é só entrar com o seu usuário do MAP-OS.',
+                      ? l10n.onboardingConfigOkCliente
+                      : l10n.onboardingConfigOkUsuario,
                   style: _bodyStyle(context),
                   textAlign: TextAlign.center,
                 ),
@@ -1670,7 +1696,7 @@ class _TestingCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Testando conexão…',
+                  AppLocalizations.of(context).onboardingTestando,
                   style: context.text.titleSmall?.copyWith(color: Colors.white),
                 ),
                 const SizedBox(height: 2),
@@ -1871,7 +1897,9 @@ class _ResultCard extends StatelessWidget {
               child: TextButton(
                 onPressed: onUseAnyway,
                 style: TextButton.styleFrom(foregroundColor: Colors.white54),
-                child: const Text('Usar mesmo assim'),
+                child: Text(
+                  AppLocalizations.of(context).onboardingUsarMesmoAssim,
+                ),
               ),
             ),
           ],

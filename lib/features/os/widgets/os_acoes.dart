@@ -6,6 +6,7 @@ import 'package:qr_flutter/qr_flutter.dart';
 import '../../../core/network/api_exception.dart';
 import '../../../core/widgets/ui.dart';
 import '../../../data/repositories/os_repository.dart';
+import '../../../l10n/app_localizations.dart';
 
 Future<void> showPixSheet(BuildContext context, {required Future<Pix> Function() carregar, required String titulo}) {
   return showModalBottomSheet<void>(
@@ -31,6 +32,7 @@ class _PixSheetState extends State<_PixSheet> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return SingleChildScrollView(
       padding: EdgeInsets.fromLTRB(Gaps.xl, Gaps.lg, Gaps.xl, Gaps.xl + Gaps.systemBottom(context)),
       child: FutureBuilder<Pix>(
@@ -62,16 +64,16 @@ class _PixSheetState extends State<_PixSheet> {
                   child: QrImageView(data: pix.payload, size: 220, backgroundColor: Colors.white, padding: EdgeInsets.zero),
                 ),
               const SizedBox(height: Gaps.md),
-              Text('Chave: ${pix.chave}', style: context.text.bodySmall),
+              Text(l10n.osChavePix(pix.chave), style: context.text.bodySmall),
               const SizedBox(height: Gaps.lg),
               SizedBox(
                 width: double.infinity,
                 child: FilledButton.icon(
                   icon: const Icon(Icons.copy_rounded),
-                  label: const Text('Copiar PIX copia e cola'),
+                  label: Text(l10n.cobrancaCopiarPix),
                   onPressed: () async {
                     await Clipboard.setData(ClipboardData(text: pix.payload));
-                    if (context.mounted) Toast.success(context, 'Código PIX copiado.');
+                    if (context.mounted) Toast.success(context, l10n.pixCopiado);
                   },
                 ),
               ),
@@ -89,7 +91,7 @@ Future<bool> showFaturarSheet(
   required String descricao,
   required double total,
   required Future<void> Function(FaturaInput fatura) faturar,
-  String sucesso = 'Faturado. A receita foi lançada no financeiro.',
+  String? sucesso,
 }) async {
   final r = await showModalBottomSheet<bool>(
     context: context,
@@ -110,7 +112,7 @@ class _FaturarSheet extends StatefulWidget {
   final String descricao;
   final double total;
   final Future<void> Function(FaturaInput fatura) faturar;
-  final String sucesso;
+  final String? sucesso;
 
   @override
   State<_FaturarSheet> createState() => _FaturarSheetState();
@@ -144,7 +146,7 @@ class _FaturarSheetState extends State<_FaturarSheet> {
 
   Future<void> _faturar() async {
     if (_forma == null) {
-      setState(() => _erros = {'forma_pagamento': 'Escolha a forma de pagamento.'});
+      setState(() => _erros = {'forma_pagamento': AppLocalizations.of(context).osEscolhaFormaPagamento});
       return;
     }
     setState(() {
@@ -163,7 +165,7 @@ class _FaturarSheetState extends State<_FaturarSheet> {
             ),
           );
       if (!mounted) return;
-      Toast.success(context, widget.sucesso);
+      Toast.success(context, widget.sucesso ?? AppLocalizations.of(context).commonFaturadoMsg);
       Navigator.pop(context, true);
     } on ApiException catch (e) {
       if (mounted) setState(() => _erros = e.erros);
@@ -175,6 +177,7 @@ class _FaturarSheetState extends State<_FaturarSheet> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return SingleChildScrollView(
       padding: EdgeInsets.fromLTRB(Gaps.xl, Gaps.lg, Gaps.xl, Gaps.xl + Gaps.systemBottom(context)),
       child: Column(
@@ -182,31 +185,31 @@ class _FaturarSheetState extends State<_FaturarSheet> {
         children: [
           Text(widget.titulo, style: context.text.titleLarge),
           const SizedBox(height: Gaps.xs),
-          Text('Total: ${Fmt.money(widget.total)}', style: context.text.bodyMedium),
+          Text(l10n.osTotalPrefix(Fmt.money(widget.total)), style: context.text.bodyMedium),
           const SizedBox(height: Gaps.lg),
-          AppTextField(controller: _descricao, label: 'Descrição do lançamento'),
+          AppTextField(controller: _descricao, label: l10n.financeiroDescricaoLancamento),
           if (_erros['descricao'] != null) _Erro(_erros['descricao']!),
           const SizedBox(height: Gaps.md),
-          DateField(label: 'Vencimento', value: _vencimento, onChanged: (d) => setState(() => _vencimento = d)),
+          DateField(label: l10n.commonVencimento, value: _vencimento, onChanged: (d) => setState(() => _vencimento = d)),
           const SizedBox(height: Gaps.md),
           DropdownButtonFormField<String>(
             initialValue: _forma,
-            decoration: InputDecoration(labelText: 'Forma de pagamento', errorText: _erros['forma_pagamento']),
+            decoration: InputDecoration(labelText: l10n.commonFormaPagamento, errorText: _erros['forma_pagamento']),
             items: [for (final f in _formas) DropdownMenuItem(value: f, child: Text(f))],
             onChanged: (v) => setState(() => _forma = v),
           ),
           SwitchListTile(
             contentPadding: EdgeInsets.zero,
-            title: const Text('Já recebido'),
+            title: Text(l10n.finJaRecebido),
             value: _recebido,
             onChanged: (v) => setState(() => _recebido = v),
           ),
-          if (_recebido) DateField(label: 'Data do recebimento', value: _recebimento, onChanged: (d) => setState(() => _recebimento = d)),
+          if (_recebido) DateField(label: l10n.financeiroDataRecebimento, value: _recebimento, onChanged: (d) => setState(() => _recebimento = d)),
           if (_erros['data_recebimento'] != null) _Erro(_erros['data_recebimento']!),
           const SizedBox(height: Gaps.md),
-          AppTextField(controller: _observacoes, label: 'Observações', maxLines: 2),
+          AppTextField(controller: _observacoes, label: l10n.finObservacoes, maxLines: 2),
           const SizedBox(height: Gaps.xl),
-          LoadingButton(label: 'Faturar', icon: Icons.receipt_long_rounded, loading: _salvando, onPressed: _faturar),
+          LoadingButton(label: l10n.vendaFaturar, icon: Icons.receipt_long_rounded, loading: _salvando, onPressed: _faturar),
         ],
       ),
     );

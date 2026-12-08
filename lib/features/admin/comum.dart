@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 
 import '../../core/widgets/ui.dart';
 import '../../data/repositories/cadastros_repository.dart';
+import '../../l10n/app_localizations.dart';
 
 class ControlesDeEndereco {
   ControlesDeEndereco(Map<String, String> inicial) {
@@ -44,7 +45,7 @@ class _CamposDeEnderecoState extends State<CamposDeEndereco> {
     if (!mounted) return;
     setState(() => _buscando = false);
     if (r == null) {
-      Toast.error(context, 'CEP não encontrado.');
+      Toast.error(context, AppLocalizations.of(context).formCepNaoEncontrado);
       return;
     }
     _c('rua').text = '${r['logradouro'] ?? ''}';
@@ -69,35 +70,38 @@ class _CamposDeEnderecoState extends State<CamposDeEndereco> {
       );
 
   @override
-  Widget build(BuildContext context) => Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          _campo(
-            'cep',
-            'CEP',
-            teclado: TextInputType.number,
-            sufixo: _buscando
-                ? const Padding(padding: EdgeInsets.all(14), child: SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2)))
-                : IconButton(tooltip: 'Buscar CEP', icon: const Icon(Icons.search_rounded), onPressed: _buscarCep),
-          ),
-          _campo('rua', 'Rua'),
-          Row(
-            children: [
-              Expanded(child: _campo('numero', 'Número', teclado: TextInputType.text)),
-              const SizedBox(width: Gaps.md),
-              Expanded(flex: 2, child: _campo('complemento', 'Complemento')),
-            ],
-          ),
-          _campo('bairro', 'Bairro'),
-          Row(
-            children: [
-              Expanded(flex: 3, child: _campo('cidade', 'Cidade')),
-              const SizedBox(width: Gaps.md),
-              Expanded(child: _campo('estado', 'UF')),
-            ],
-          ),
-        ],
-      );
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _campo(
+          'cep',
+          l10n.commonCep,
+          teclado: TextInputType.number,
+          sufixo: _buscando
+              ? const Padding(padding: EdgeInsets.all(14), child: SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2)))
+              : IconButton(tooltip: l10n.formBuscarCep, icon: const Icon(Icons.search_rounded), onPressed: _buscarCep),
+        ),
+        _campo('rua', l10n.formRua),
+        Row(
+          children: [
+            Expanded(child: _campo('numero', l10n.formNumero, teclado: TextInputType.text)),
+            const SizedBox(width: Gaps.md),
+            Expanded(flex: 2, child: _campo('complemento', l10n.formComplemento)),
+          ],
+        ),
+        _campo('bairro', l10n.formBairro),
+        Row(
+          children: [
+            Expanded(flex: 3, child: _campo('cidade', l10n.formCidade)),
+            const SizedBox(width: Gaps.md),
+            Expanded(child: _campo('estado', l10n.formUf)),
+          ],
+        ),
+      ],
+    );
+  }
 }
 
 Widget campoDeTexto(TextEditingController c, String rotulo, Map<String, String> erros, String chave, {TextInputType? teclado, bool senha = false, String? ajuda, int linhas = 1}) =>

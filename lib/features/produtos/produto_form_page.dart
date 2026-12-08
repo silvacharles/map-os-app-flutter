@@ -6,6 +6,7 @@ import '../../core/utils/input_masks.dart';
 import '../../core/widgets/ui.dart';
 import '../../data/models/catalogo.dart';
 import '../../data/repositories/cadastros_repository.dart';
+import '../../l10n/app_localizations.dart';
 
 class ProdutoFormPage extends StatefulWidget {
   const ProdutoFormPage({super.key, this.produto});
@@ -39,6 +40,7 @@ class _ProdutoFormPageState extends State<ProdutoFormPage> {
   }
 
   Future<void> _save() async {
+    final l10n = AppLocalizations.of(context);
     if (!_form.currentState!.validate()) return;
     setState(() => _saving = true);
     final produto = Produto(
@@ -55,7 +57,7 @@ class _ProdutoFormPageState extends State<ProdutoFormPage> {
     try {
       _p == null ? await repo.create(produto) : await repo.update(produto);
       if (!mounted) return;
-      Toast.success(context, _p == null ? 'Produto cadastrado.' : 'Produto atualizado.');
+      Toast.success(context, _p == null ? l10n.formProdutoCadastrado : l10n.formProdutoAtualizado);
       Navigator.pop(context, true);
     } catch (e) {
       if (mounted) Toast.error(context, e);
@@ -66,11 +68,12 @@ class _ProdutoFormPageState extends State<ProdutoFormPage> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final units = {..._unidades, _unidade}.toList();
     return Scaffold(
-      appBar: AppBar(title: Text(_p == null ? 'Novo produto' : 'Editar produto')),
+      appBar: AppBar(title: Text(_p == null ? l10n.produtoNovo : l10n.produtoEditar)),
       bottomNavigationBar: BottomActionBar(
-        child: LoadingButton(label: 'Salvar', icon: Icons.check_rounded, loading: _saving, onPressed: _save),
+        child: LoadingButton(label: l10n.actionSalvar, icon: Icons.check_rounded, loading: _saving, onPressed: _save),
       ),
       body: Form(
         key: _form,
@@ -82,20 +85,20 @@ class _ProdutoFormPageState extends State<ProdutoFormPage> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   FormSection(
-                    title: 'Produto',
+                    title: l10n.commonProduto,
                     icon: Icons.inventory_2_outlined,
                     children: [
                       AppTextField(
                         controller: _descricao,
-                        label: 'Descrição',
+                        label: l10n.commonDescricao,
                         icon: Icons.label_outline_rounded,
                         textCapitalization: TextCapitalization.sentences,
-                        validator: (v) => Validators.required(v, 'Descrição'),
+                        validator: (v) => Validators.required(v, l10n.erroCampoObrigatorio(l10n.commonDescricao)),
                       ),
-                      AppTextField(controller: _codigo, label: 'Código de barras', icon: Icons.qr_code_2_rounded),
+                      AppTextField(controller: _codigo, label: l10n.produtoCodigoBarras, icon: Icons.qr_code_2_rounded),
                       DropdownButtonFormField<String>(
                         initialValue: _unidade,
-                        decoration: const InputDecoration(labelText: 'Unidade', prefixIcon: Icon(Icons.straighten_rounded)),
+                        decoration: InputDecoration(labelText: l10n.produtoUnidade, prefixIcon: const Icon(Icons.straighten_rounded)),
                         items: [for (final u in units) DropdownMenuItem(value: u, child: Text(u))],
                         onChanged: (v) => setState(() => _unidade = v ?? 'UNID'),
                       ),
@@ -103,7 +106,7 @@ class _ProdutoFormPageState extends State<ProdutoFormPage> {
                   ),
                   const SizedBox(height: Gaps.md),
                   FormSection(
-                    title: 'Preços',
+                    title: l10n.produtoPrecos,
                     icon: Icons.payments_outlined,
                     children: [
                       Row(
@@ -111,7 +114,7 @@ class _ProdutoFormPageState extends State<ProdutoFormPage> {
                           Expanded(
                             child: AppTextField(
                               controller: _compra,
-                              label: 'Custo',
+                              label: l10n.commonCusto,
                               keyboardType: TextInputType.number,
                               inputFormatters: [MoneyMask()],
                             ),
@@ -120,10 +123,10 @@ class _ProdutoFormPageState extends State<ProdutoFormPage> {
                           Expanded(
                             child: AppTextField(
                               controller: _venda,
-                              label: 'Venda',
+                              label: l10n.produtoPrecoVenda,
                               keyboardType: TextInputType.number,
                               inputFormatters: [MoneyMask()],
-                              validator: (v) => Fmt.parseMoney(v ?? '') <= 0 ? 'Informe o preço' : null,
+                              validator: (v) => Fmt.parseMoney(v ?? '') <= 0 ? l10n.formInformePreco : null,
                             ),
                           ),
                         ],
@@ -132,7 +135,7 @@ class _ProdutoFormPageState extends State<ProdutoFormPage> {
                   ),
                   const SizedBox(height: Gaps.md),
                   FormSection(
-                    title: 'Estoque',
+                    title: l10n.commonEstoque,
                     icon: Icons.warehouse_outlined,
                     children: [
                       Row(
@@ -140,17 +143,17 @@ class _ProdutoFormPageState extends State<ProdutoFormPage> {
                           Expanded(
                             child: AppTextField(
                               controller: _estoque,
-                              label: 'Atual',
+                              label: l10n.commonEstoqueAtual,
                               keyboardType: const TextInputType.numberWithOptions(decimal: true),
                               inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9.,]'))],
-                              validator: (v) => Validators.required(v, 'Estoque'),
+                              validator: (v) => Validators.required(v, l10n.erroCampoObrigatorio(l10n.commonEstoque)),
                             ),
                           ),
                           const SizedBox(width: Gaps.md),
                           Expanded(
                             child: AppTextField(
                               controller: _minimo,
-                              label: 'Mínimo',
+                              label: l10n.commonMinimo,
                               keyboardType: const TextInputType.numberWithOptions(decimal: true),
                               inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9.,]'))],
                               textInputAction: TextInputAction.done,

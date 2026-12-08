@@ -17,6 +17,7 @@ import '../features/cliente/cliente_shell.dart';
 import '../features/onboarding/onboarding_page.dart';
 import '../features/profile/seguranca_pages.dart';
 import '../features/shell/home_shell.dart';
+import '../l10n/app_localizations.dart';
 import 'app_state.dart';
 
 final navigatorKey = GlobalKey<NavigatorState>();
@@ -72,9 +73,9 @@ class _MaposAppState extends State<MaposApp> {
           theme: AppTheme.light(),
           darkTheme: AppTheme.dark(),
           themeMode: theme.mode,
-          locale: const Locale('pt', 'BR'),
-          supportedLocales: const [Locale('pt', 'BR'), Locale('en', 'US')],
+          supportedLocales: const [Locale('pt', 'BR'), Locale('en', 'US'), Locale('es'), Locale('ru', 'RU')],
           localizationsDelegates: const [
+            AppLocalizations.delegate,
             GlobalMaterialLocalizations.delegate,
             GlobalWidgetsLocalizations.delegate,
             GlobalCupertinoLocalizations.delegate,
@@ -122,6 +123,7 @@ class _DoisFatoresObrigatorio extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return Stack(
       children: [
         const DoisFatoresPage(),
@@ -131,7 +133,7 @@ class _DoisFatoresObrigatorio extends StatelessWidget {
           child: TextButton.icon(
             onPressed: () => context.read<AuthState>().logout(),
             icon: const Icon(Icons.logout_rounded),
-            label: const Text('Sair'),
+            label: Text(l10n.commonSair),
           ),
         ),
       ],

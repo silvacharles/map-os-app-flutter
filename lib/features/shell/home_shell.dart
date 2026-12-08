@@ -5,6 +5,7 @@ import '../../core/config/app_config.dart';
 import '../../core/widgets/ui.dart';
 import '../../data/models/conta.dart';
 import '../../data/repositories/cadastros_repository.dart';
+import '../../l10n/app_localizations.dart';
 import '../clientes/clientes_page.dart';
 import '../dashboard/dashboard_page.dart';
 import '../os/os_list_page.dart';
@@ -45,13 +46,22 @@ class _HomeShellState extends State<HomeShell> {
   late final Future<Usuario?> _me =
       context.read<ContaRepository>().perfil().then<Usuario?>((u) => u).catchError((_) => null);
 
-  static const _destinations = [
-    (Icons.space_dashboard_outlined, Icons.space_dashboard_rounded, 'Início'),
-    (Icons.assignment_outlined, Icons.assignment_rounded, 'Ordens'),
-    (Icons.people_outline_rounded, Icons.people_rounded, 'Clientes'),
-    (Icons.inventory_2_outlined, Icons.inventory_2_rounded, 'Produtos'),
-    (Icons.apps_outlined, Icons.apps_rounded, 'Mais'),
+  static const _destinationIcons = [
+    (Icons.space_dashboard_outlined, Icons.space_dashboard_rounded),
+    (Icons.assignment_outlined, Icons.assignment_rounded),
+    (Icons.people_outline_rounded, Icons.people_rounded),
+    (Icons.inventory_2_outlined, Icons.inventory_2_rounded),
+    (Icons.apps_outlined, Icons.apps_rounded),
   ];
+
+  List<(IconData, IconData, String)> _destinations(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final labels = [l10n.navInicio, l10n.navOrdens, l10n.navClientes, l10n.navProdutos, l10n.navMais];
+    return [
+      for (var i = 0; i < _destinationIcons.length; i++)
+        (_destinationIcons[i].$1, _destinationIcons[i].$2, labels[i]),
+    ];
+  }
 
   void _go(int i) => setState(() {
         _index = i;
@@ -77,6 +87,7 @@ class _HomeShellState extends State<HomeShell> {
 
   @override
   Widget build(BuildContext context) {
+    final destinations = _destinations(context);
     final wide = MediaQuery.sizeOf(context).width >= 840;
     final body = IndexedStack(index: _index, children: List.generate(5, _page));
 
@@ -94,7 +105,7 @@ class _HomeShellState extends State<HomeShell> {
                     _Sidebar(
                       index: _index,
                       extended: MediaQuery.sizeOf(context).width >= 1200,
-                      destinations: _destinations,
+                      destinations: destinations,
                       onSelect: _go,
                       me: _me,
                     ),
@@ -111,7 +122,7 @@ class _HomeShellState extends State<HomeShell> {
                     selectedIndex: _index,
                     onDestinationSelected: _go,
                     destinations: [
-                      for (final d in _destinations)
+                      for (final d in destinations)
                         NavigationDestination(icon: Icon(d.$1), selectedIcon: Icon(d.$2), label: d.$3),
                     ],
                   ),
@@ -140,6 +151,7 @@ class _Sidebar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return AnimatedContainer(
       duration: const Duration(milliseconds: 250),
       curve: Curves.easeOutCubic,
@@ -169,7 +181,7 @@ class _Sidebar extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(AppConfig.appName, style: context.text.titleMedium),
-                          Text('Mobile', style: context.text.bodySmall),
+                          Text(l10n.commonMobile, style: context.text.bodySmall),
                         ],
                       ),
                     ),
@@ -211,13 +223,13 @@ class _Sidebar extends StatelessWidget {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
-                                      u?.nome ?? 'Minha conta',
+                                      u?.nome ?? l10n.authMinhaConta,
                                       maxLines: 1,
                                       overflow: TextOverflow.ellipsis,
                                       style: context.text.titleSmall,
                                     ),
                                     Text(
-                                      u?.email ?? 'Perfil e ajustes',
+                                      u?.email ?? l10n.authPerfilEAjustes,
                                       maxLines: 1,
                                       overflow: TextOverflow.ellipsis,
                                       style: context.text.bodySmall,

@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import '../../l10n/app_localizations.dart';
 import '../theme/app_theme.dart';
 import 'states.dart';
 
@@ -142,7 +143,8 @@ class _PagedListViewState<T> extends State<PagedListView<T>> {
                   );
                 }
                 if (c.error != null) {
-                  return TextButton(onPressed: c.refresh, child: const Text('Erro ao carregar. Tentar novamente'));
+                  final l10n = AppLocalizations.of(context);
+                  return TextButton(onPressed: c.refresh, child: Text(l10n.errorCarregar));
                 }
                 return const SizedBox.shrink();
               }

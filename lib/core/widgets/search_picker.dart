@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import '../../l10n/app_localizations.dart';
 import '../theme/app_theme.dart';
 import 'paged_list.dart';
 import 'states.dart';
@@ -12,7 +13,7 @@ Future<T?> showSearchPicker<T>(
   required String title,
   required Future<List<T>> Function(String search) fetch,
   required Widget Function(BuildContext context, T item) itemBuilder,
-  String hint = 'Buscar',
+  String? hint,
 }) {
   return showModalBottomSheet<T>(
     context: context,
@@ -31,7 +32,7 @@ class _SearchPicker<T> extends StatefulWidget {
   final String title;
   final Future<List<T>> Function(String search) fetch;
   final Widget Function(BuildContext context, T item) itemBuilder;
-  final String hint;
+  final String? hint;
 
   @override
   State<_SearchPicker<T>> createState() => _SearchPickerState<T>();
@@ -48,6 +49,7 @@ class _SearchPickerState<T> extends State<_SearchPicker<T>> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return Padding(
       padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
       child: Column(
@@ -59,7 +61,7 @@ class _SearchPickerState<T> extends State<_SearchPicker<T>> {
           ),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: Gaps.lg),
-            child: SearchField(hint: widget.hint, onChanged: _onSearch),
+            child: SearchField(hint: widget.hint ?? l10n.actionBuscar, onChanged: _onSearch),
           ),
           const SizedBox(height: Gaps.sm),
           Expanded(
@@ -70,7 +72,7 @@ class _SearchPickerState<T> extends State<_SearchPicker<T>> {
                 if (!snap.hasData) return const Center(child: CircularProgressIndicator());
                 final items = snap.data!;
                 if (items.isEmpty) {
-                  return const EmptyView(icon: Icons.search_off_rounded, title: 'Nada encontrado');
+                  return EmptyView(icon: Icons.search_off_rounded, title: l10n.emptyNadaEncontrado);
                 }
                 return ListView.builder(
                   padding: EdgeInsets.fromLTRB(Gaps.sm, 0, Gaps.sm, Gaps.xl + Gaps.systemBottom(context)),

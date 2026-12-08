@@ -5,6 +5,7 @@ import 'package:table_calendar/table_calendar.dart';
 import '../../core/widgets/ui.dart';
 import '../../data/models/ordem_servico.dart';
 import '../../data/repositories/os_repository.dart';
+import '../../l10n/app_localizations.dart';
 import '../os/widgets/os_card.dart';
 
 class AgendaPage extends StatefulWidget {
@@ -61,10 +62,11 @@ class _AgendaPageState extends State<AgendaPage> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final dayEvents = _eventsFor(_selected);
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Agenda'),
+        title: Text(l10n.navAgenda),
         actions: [
           TextButton(
             onPressed: () {
@@ -75,7 +77,7 @@ class _AgendaPageState extends State<AgendaPage> {
               });
               _load(now);
             },
-            child: const Text('Hoje'),
+            child: Text(l10n.commonHoje),
           ),
         ],
         bottom: _loading
@@ -93,16 +95,16 @@ class _AgendaPageState extends State<AgendaPage> {
                   child: Padding(
                     padding: const EdgeInsets.only(bottom: Gaps.sm),
                     child: TableCalendar<OrdemServico>(
-                      locale: 'pt_BR',
+                      locale: Localizations.localeOf(context).toString(),
                       firstDay: DateTime(2015),
                       lastDay: DateTime(2100),
                       focusedDay: _focused,
                       calendarFormat: _format,
                       startingDayOfWeek: StartingDayOfWeek.sunday,
-                      availableCalendarFormats: const {
-                        CalendarFormat.month: 'Mês',
-                        CalendarFormat.twoWeeks: '2 semanas',
-                        CalendarFormat.week: 'Semana',
+                      availableCalendarFormats: {
+                        CalendarFormat.month: l10n.agendaFormatoMes,
+                        CalendarFormat.twoWeeks: l10n.agendaFormato2Semanas,
+                        CalendarFormat.week: l10n.agendaFormatoSemana,
                       },
                       selectedDayPredicate: (d) => isSameDay(d, _selected),
                       eventLoader: _eventsFor,
@@ -174,15 +176,15 @@ class _AgendaPageState extends State<AgendaPage> {
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: Gaps.lg),
                 child: SectionHeader(
-                  '${Fmt.dateShort(_selected)} · ${dayEvents.length} ${dayEvents.length == 1 ? 'ordem' : 'ordens'}',
+                  '${Fmt.dateShort(_selected)} · ${l10n.agendaContagemOrdens(dayEvents.length)}',
                 ),
               ),
             ),
             if (_error != null)
               SliverToBoxAdapter(child: ErrorView(error: _error!, onRetry: () => _load(_focused)))
             else if (dayEvents.isEmpty)
-              const SliverToBoxAdapter(
-                child: EmptyView(icon: Icons.event_available_outlined, title: 'Nenhuma OS neste dia'),
+              SliverToBoxAdapter(
+                child: EmptyView(icon: Icons.event_available_outlined, title: l10n.agendaNenhumaOsDia),
               )
             else
               SliverPadding(

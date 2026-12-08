@@ -7,6 +7,7 @@ import '../../data/models/conta.dart';
 import '../../data/models/ordem_servico.dart';
 import '../../data/repositories/cadastros_repository.dart';
 import '../../data/repositories/os_repository.dart';
+import '../../l10n/app_localizations.dart';
 
 /// Cria ou edita uma OS. Retorna o id da OS salva.
 class OsFormPage extends StatefulWidget {
@@ -78,8 +79,8 @@ class _OsFormPageState extends State<OsFormPage> {
     final repo = context.read<ClientesRepository>();
     final c = await showSearchPicker<Sugestao>(
       context,
-      title: 'Selecionar cliente',
-      hint: 'Buscar por nome, telefone ou documento',
+      title: AppLocalizations.of(context).clienteSelecionar,
+      hint: AppLocalizations.of(context).clienteBuscarNomeTelefone,
       fetch: repo.sugestoes,
       itemBuilder: (context, c) => ListTile(
         leading: InitialsAvatar(c.nome, size: 38),
@@ -99,8 +100,8 @@ class _OsFormPageState extends State<OsFormPage> {
     final repo = context.read<OsRepository>();
     final t = await showSearchPicker<Sugestao>(
       context,
-      title: 'Termo de garantia',
-      hint: 'Buscar termo',
+      title: AppLocalizations.of(context).garantiaTermo,
+      hint: AppLocalizations.of(context).garantiaBuscarTermo,
       fetch: repo.termosDeGarantia,
       itemBuilder: (context, t) => ListTile(leading: const Icon(Icons.verified_user_outlined), title: Text(t.nome)),
     );
@@ -116,8 +117,8 @@ class _OsFormPageState extends State<OsFormPage> {
     final repo = context.read<ContaRepository>();
     final u = await showSearchPicker<Usuario>(
       context,
-      title: 'Selecionar técnico',
-      hint: 'Buscar técnico',
+      title: AppLocalizations.of(context).osSelecionarTecnico,
+      hint: AppLocalizations.of(context).osBuscarTecnico,
       fetch: (s) => repo.usuarios(search: s),
       itemBuilder: (context, u) => ListTile(
         leading: InitialsAvatar(u.nome, size: 38, imageUrl: u.fotoUrl),
@@ -138,7 +139,7 @@ class _OsFormPageState extends State<OsFormPage> {
     final valid = _form.currentState!.validate();
     if (!valid || _clienteId == null || _usuarioId == null) return;
     if (_fim.isBefore(_inicio)) {
-      Toast.error(context, 'A data final não pode ser anterior à inicial.');
+      Toast.error(context, AppLocalizations.of(context).osDataFinalInvalida);
       return;
     }
     setState(() => _saving = true);
@@ -165,7 +166,7 @@ class _OsFormPageState extends State<OsFormPage> {
         id = await repo.create(input);
       }
       if (!mounted) return;
-      Toast.success(context, _editing ? 'OS atualizada.' : 'OS #$id criada.');
+      Toast.success(context, _editing ? AppLocalizations.of(context).osAtualizada : AppLocalizations.of(context).osCriada(id));
       Navigator.pop(context, id);
     } catch (e) {
       if (mounted) Toast.error(context, e);
@@ -176,11 +177,12 @@ class _OsFormPageState extends State<OsFormPage> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return Scaffold(
-      appBar: AppBar(title: Text(_editing ? 'Editar OS #${_os!.id}' : 'Nova ordem de serviço')),
+      appBar: AppBar(title: Text(_editing ? l10n.osEditarTitulo(_os!.id) : l10n.osNovaOrdem)),
       bottomNavigationBar: BottomActionBar(
         child: LoadingButton(
-          label: _editing ? 'Salvar alterações' : 'Criar OS',
+          label: _editing ? l10n.osSalvarAlteracoes : l10n.osCriar,
           icon: Icons.check_rounded,
           loading: _saving,
           onPressed: _save,
@@ -196,26 +198,26 @@ class _OsFormPageState extends State<OsFormPage> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   FormSection(
-                    title: 'Atendimento',
+                    title: l10n.osAtendimento,
                     icon: Icons.assignment_ind_outlined,
                     children: [
                       PickerField(
-                        label: 'Cliente',
+                        label: l10n.finCliente,
                         icon: Icons.person_outline_rounded,
                         value: _clienteNome,
                         onTap: _pickCliente,
-                        errorText: _submitted && _clienteId == null ? 'Selecione o cliente' : null,
+                        errorText: _submitted && _clienteId == null ? l10n.osSelecioneCliente : null,
                       ),
                       PickerField(
-                        label: 'Técnico responsável',
+                        label: l10n.commonTecnicoResponsavel,
                         icon: Icons.engineering_outlined,
                         value: _usuarioNome,
                         onTap: _pickUsuario,
-                        errorText: _submitted && _usuarioId == null ? 'Selecione o técnico' : null,
+                        errorText: _submitted && _usuarioId == null ? l10n.osSelecioneTecnico : null,
                       ),
                       DropdownButtonFormField<String>(
                         initialValue: StatusColors.all.contains(_status) ? _status : null,
-                        decoration: const InputDecoration(labelText: 'Status', prefixIcon: Icon(Icons.flag_outlined)),
+                        decoration: InputDecoration(labelText: l10n.commonStatus, prefixIcon: const Icon(Icons.flag_outlined)),
                         items: [
                           for (final s in StatusColors.all)
                             DropdownMenuItem(
@@ -233,33 +235,33 @@ class _OsFormPageState extends State<OsFormPage> {
                       ),
                       Row(
                         children: [
-                          Expanded(child: DateField(label: 'Início', value: _inicio, onChanged: (d) => setState(() => _inicio = d))),
+                          Expanded(child: DateField(label: l10n.osInicio, value: _inicio, onChanged: (d) => setState(() => _inicio = d))),
                           const SizedBox(width: Gaps.md),
-                          Expanded(child: DateField(label: 'Previsão', value: _fim, onChanged: (d) => setState(() => _fim = d))),
+                          Expanded(child: DateField(label: l10n.commonPrevisao, value: _fim, onChanged: (d) => setState(() => _fim = d))),
                         ],
                       ),
                     ],
                   ),
                   const SizedBox(height: Gaps.md),
                   FormSection(
-                    title: 'Equipamento e problema',
+                    title: l10n.osEquipamentoProblema,
                     icon: Icons.build_circle_outlined,
                     children: [
                       AppTextField(
                         controller: _descricao,
-                        label: 'Descrição do produto/equipamento',
+                        label: l10n.produtoDescricaoEquipamento,
                         maxLines: 3,
                         textCapitalization: TextCapitalization.sentences,
                       ),
                       AppTextField(
                         controller: _defeito,
-                        label: 'Defeito relatado',
+                        label: l10n.osDefeitoRelatado,
                         maxLines: 3,
                         textCapitalization: TextCapitalization.sentences,
                       ),
                       AppTextField(
                         controller: _observacoes,
-                        label: 'Observações',
+                        label: l10n.finObservacoes,
                         maxLines: 3,
                         textCapitalization: TextCapitalization.sentences,
                       ),
@@ -268,18 +270,18 @@ class _OsFormPageState extends State<OsFormPage> {
                   if (_editing) ...[
                     const SizedBox(height: Gaps.md),
                     FormSection(
-                      title: 'Conclusão',
+                      title: l10n.commonConclusao,
                       icon: Icons.fact_check_outlined,
                       children: [
                         AppTextField(
                           controller: _laudo,
-                          label: 'Laudo técnico',
+                          label: l10n.osLaudoTecnico,
                           maxLines: 4,
                           textCapitalization: TextCapitalization.sentences,
                         ),
-                        AppTextField(controller: _garantia, label: 'Garantia (dias)', icon: Icons.verified_user_outlined, keyboardType: TextInputType.number),
+                        AppTextField(controller: _garantia, label: l10n.vendaGarantiaDias, icon: Icons.verified_user_outlined, keyboardType: TextInputType.number),
                         PickerField(
-                          label: 'Termo de garantia',
+                          label: l10n.garantiaTermo,
                           icon: Icons.gavel_outlined,
                           value: _termoNome,
                           onTap: _pickTermo,

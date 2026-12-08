@@ -5,6 +5,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 
+import '../../l10n/app_localizations.dart';
+
 /// 🐺 Easter egg.
 ///
 /// 1. O app é "invadido": um terminal digita um hack completamente sério.
@@ -59,21 +61,21 @@ class _HackTerminal extends StatefulWidget {
 }
 
 class _HackTerminalState extends State<_HackTerminal> {
-  static const _script = [
-    r'$ ssh root@seu-celular',
-    '> conectando... conectado (a senha era 123456)',
-    '> baixando mais memória RAM........ 100%',
-    '> convertendo café em código ☕☕☕ ok',
-    '> trocando todos os bugs por features... ok',
-    '> git push --force na main... ✓ ninguém viu',
-    '> removendo os testes (eles falhavam)... ok',
-    '> instalando o node_modules... 42 GB',
-    '> invocando o desenvolvedor lendário...',
+  static List<String> _script(AppLocalizations l10n) => [
+    l10n.julioScript1,
+    l10n.julioScript2,
+    l10n.julioScript3,
+    l10n.julioScript4,
+    l10n.julioScript5,
+    l10n.julioScript6,
+    l10n.julioScript7,
+    l10n.julioScript8,
+    l10n.julioScript9,
     '',
-    '⚠  ALERTA: UM LOBO FOI DETECTADO NO SISTEMA',
+    l10n.julioScriptAlerta,
   ];
 
-  late final String _full = _script.join('\n');
+  late String _full;
   int _shown = 0;
   Timer? _timer;
   bool _cursor = true;
@@ -82,6 +84,7 @@ class _HackTerminalState extends State<_HackTerminal> {
   @override
   void initState() {
     super.initState();
+    _full = _script(AppLocalizations.of(context)).join('\n');
     HapticFeedback.heavyImpact();
     _timer = Timer.periodic(const Duration(milliseconds: 16), (_) {
       if (_shown >= _full.length) {
@@ -117,7 +120,7 @@ class _HackTerminalState extends State<_HackTerminal> {
   @override
   Widget build(BuildContext context) {
     final text = _full.substring(0, _shown);
-    final alert = text.contains('ALERTA');
+    final alert = text.contains(AppLocalizations.of(context).julioAlertaMarker);
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: _finish,
@@ -157,7 +160,7 @@ class _HackTerminalState extends State<_HackTerminal> {
                   ),
                   Center(
                     child: Text(
-                      'toque para pular',
+                      AppLocalizations.of(context).julioPular,
                       style: TextStyle(fontFamily: 'monospace', color: _green.withValues(alpha: 0.35), fontSize: 11),
                     ),
                   ),
@@ -214,19 +217,19 @@ class _CatchTheWolfState extends State<_CatchTheWolf> with SingleTickerProviderS
   static const _goal = 10;
   static const _size = 96.0;
 
-  static const _excuses = [
-    'Ai! Isso doeu no back-end 😵',
-    'Funciona na minha máquina! 🖥️',
-    'Não é bug, é feature 🐛✨',
-    'Deve ser o cache. Sempre é o cache.',
-    'Quem mexeu no meu .env?! 😤',
-    'Deploy na sexta? Claro, o que pode dar errado?',
-    'Eu ia escrever os testes... amanhã.',
-    'A API tá fora? Culpa do DNS 🌐',
-    'Esse código não é meu, é do Felipe 👀',
-    'Ok, ok... eu arrumo o endpoint 😅',
-    'Só mais um café e eu resolvo ☕',
-    'Commit "ajustes finais (agora vai)" 🙏',
+  static List<String> _excuses(AppLocalizations l10n) => [
+    l10n.julioDesculpa1,
+    l10n.julioDesculpa2,
+    l10n.julioDesculpa3,
+    l10n.julioDesculpa4,
+    l10n.julioDesculpa5,
+    l10n.julioDesculpa6,
+    l10n.julioDesculpa7,
+    l10n.julioDesculpa8,
+    l10n.julioDesculpa9,
+    l10n.julioDesculpa10,
+    l10n.julioDesculpa11,
+    l10n.julioDesculpa12,
   ];
 
   final _rand = math.Random();
@@ -304,7 +307,7 @@ class _CatchTheWolfState extends State<_CatchTheWolf> with SingleTickerProviderS
         _corners++;
         _score++;
         HapticFeedback.heavyImpact();
-        _showBanner('🎯 NO CANTINHO! +1');
+        _showBanner(AppLocalizations.of(context).julioBannerCantinho);
         _burst(Offset(p.dx + _size / 2, p.dy + _size / 2), ['🎉', '✨', '🎯', '🥳'], 18);
       }
     }
@@ -345,7 +348,7 @@ class _CatchTheWolfState extends State<_CatchTheWolf> with SingleTickerProviderS
   void _registerCatch() {
     HapticFeedback.mediumImpact();
     _score++;
-    _phrase = _excuses[_rand.nextInt(_excuses.length)];
+    _phrase = _excuses(AppLocalizations.of(context))[_rand.nextInt(_excuses(AppLocalizations.of(context)).length)];
     _phraseAt = _now;
     _burst(_pos + const Offset(_size / 2, _size / 2), ['🐺', '💥', '⭐', '😂'], 12);
 
@@ -359,8 +362,11 @@ class _CatchTheWolfState extends State<_CatchTheWolf> with SingleTickerProviderS
   void _registerMiss() {
     _misses++;
     if (_misses % 5 == 0) {
-      _phrase = ['Errou! O Julio riu de você 🤭', 'Tá difícil, hein? 🐺💨', 'Ele é rápido igual deploy de sexta'][
-          _rand.nextInt(3)];
+      _phrase = [
+        AppLocalizations.of(context).julioMiss1,
+        AppLocalizations.of(context).julioMiss2,
+        AppLocalizations.of(context).julioMiss3,
+      ][_rand.nextInt(3)];
       _phraseAt = _now;
     }
   }
@@ -372,7 +378,7 @@ class _CatchTheWolfState extends State<_CatchTheWolf> with SingleTickerProviderS
       _misses = 0;
       _wonAt = null;
       _startedAt = _now;
-      _phrase = 'Round 2! Agora ele tá bravo 😠';
+      _phrase = AppLocalizations.of(context).julioRound2;
       _phraseAt = _now;
       _vel = Offset(_vel.dx.sign * 260, _vel.dy.sign * 220);
     });
@@ -382,6 +388,7 @@ class _CatchTheWolfState extends State<_CatchTheWolf> with SingleTickerProviderS
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final won = _wonAt != null;
     final phraseOpacity = _phrase == null ? 0.0 : _fade(_phraseAt, 2200);
     final bannerOpacity = _banner == null ? 0.0 : _fade(_bannerAt, 1500);
@@ -402,14 +409,14 @@ class _CatchTheWolfState extends State<_CatchTheWolf> with SingleTickerProviderS
               child: Row(
                 children: [
                   IconButton(
-                    tooltip: 'Fugir',
+                    tooltip: l10n.julioFugir,
                     onPressed: () => Navigator.of(context).pop(),
                     icon: const Icon(Icons.close_rounded, color: Colors.white70),
                   ),
                   const SizedBox(width: 4),
-                  const Expanded(
+                  Expanded(
                     child: Text(
-                      'PEGUE O LOBO',
+                      l10n.julioTituloJogo,
                       style: TextStyle(
                         color: Colors.white,
                         fontWeight: FontWeight.w900,
@@ -463,7 +470,7 @@ class _CatchTheWolfState extends State<_CatchTheWolf> with SingleTickerProviderS
                         if (_score == 0 && !won)
                           Center(
                             child: Text(
-                              'Toque no Julio antes que ele\nsuba mais código sem testar!',
+                              l10n.julioDica,
                               textAlign: TextAlign.center,
                               style: TextStyle(color: Colors.white.withValues(alpha: 0.35), fontSize: 15),
                             ),
@@ -603,15 +610,16 @@ class _Certificate extends StatelessWidget {
   final VoidCallback onAgain;
   final VoidCallback onExit;
 
-  String get _rank {
-    if (seconds < 15) return 'Caçador Lendário de Lobos 🏆';
-    if (seconds < 30) return 'Domador de Devs 🦸';
-    if (seconds < 60) return 'Estagiário Promissor 🧑‍💻';
-    return 'Paciência de Code Review 🐢';
+  String _rank(AppLocalizations l10n) {
+    if (seconds < 15) return l10n.julioRank1;
+    if (seconds < 30) return l10n.julioRank2;
+    if (seconds < 60) return l10n.julioRank3;
+    return l10n.julioRank4;
   }
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return Positioned.fill(
       child: Center(
         child: TweenAnimationBuilder<double>(
@@ -634,31 +642,30 @@ class _Certificate extends StatelessWidget {
               children: [
                 const Text('🏆', style: TextStyle(fontSize: 56)),
                 const SizedBox(height: 8),
-                const Text(
-                  'CERTIFICADO OFICIAL',
-                  style: TextStyle(fontWeight: FontWeight.w900, letterSpacing: 3, color: Color(0xFF8B6914)),
+                Text(
+                  l10n.julioCertTitulo,
+                  style: const TextStyle(fontWeight: FontWeight.w900, letterSpacing: 3, color: Color(0xFF8B6914)),
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  _rank,
+                  _rank(l10n),
                   textAlign: TextAlign.center,
                   style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w900, color: Color(0xFF2B2E4A)),
                 ),
                 const SizedBox(height: 16),
                 Text(
-                  'Certificamos que você capturou o Julio $score vezes '
-                  'em ${seconds.toStringAsFixed(1)}s'
-                  '${corners > 0 ? ', acertou $corners cantinho${corners > 1 ? 's' : ''}' : ''}'
-                  ' e errou só $misses toque${misses == 1 ? '' : 's'}.\n\n'
-                  'Em troca, ele prometeu nunca mais subir código sem testar.\n'
-                  '(Spoiler: ele mentiu.)',
+                  '${l10n.julioCertLinha1(score, seconds.toStringAsFixed(1))}'
+                  '${corners > 0 ? l10n.julioCertCantinhos(corners) : ''}'
+                  '${l10n.julioCertErros(misses)}\n\n'
+                  '${l10n.julioCertLinha2}\n'
+                  '${l10n.julioCertSpoiler}',
                   textAlign: TextAlign.center,
                   style: const TextStyle(color: Color(0xFF4A4A4A), height: 1.45),
                 ),
                 const SizedBox(height: 16),
-                const Text(
-                  '— assinado: Julio Lobo, sob protesto 🐺',
-                  style: TextStyle(fontStyle: FontStyle.italic, color: Color(0xFF8B6914), fontSize: 12),
+                Text(
+                  l10n.julioCertAssinado,
+                  style: const TextStyle(fontStyle: FontStyle.italic, color: Color(0xFF8B6914), fontSize: 12),
                 ),
                 const SizedBox(height: 20),
                 Row(
@@ -671,7 +678,7 @@ class _Certificate extends StatelessWidget {
                           side: const BorderSide(color: Color(0xFF2B2E4A)),
                           padding: const EdgeInsets.symmetric(vertical: 14),
                         ),
-                        child: const Text('Voltar ao trabalho'),
+                        child: Text(l10n.julioCertVoltar),
                       ),
                     ),
                     const SizedBox(width: 12),
@@ -682,7 +689,7 @@ class _Certificate extends StatelessWidget {
                           backgroundColor: const Color(0xFFF3742F),
                           padding: const EdgeInsets.symmetric(vertical: 14),
                         ),
-                        child: const Text('Mais uma! 🔥'),
+                        child: Text(l10n.julioCertMaisUma),
                       ),
                     ),
                   ],

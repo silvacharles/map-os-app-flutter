@@ -8,6 +8,7 @@ import '../../core/utils/input_masks.dart';
 import '../../core/widgets/ui.dart';
 import '../../data/models/conta.dart';
 import '../../data/repositories/cadastros_repository.dart';
+import '../../l10n/app_localizations.dart';
 
 class TrocarSenhaPage extends StatefulWidget {
   const TrocarSenhaPage({super.key});
@@ -41,7 +42,7 @@ class _TrocarSenhaPageState extends State<TrocarSenhaPage> {
     try {
       await context.read<ContaRepository>().trocarSenha(_atual.text, _nova.text);
       if (!mounted) return;
-      Toast.success(context, 'Senha alterada. As outras sessões da conta foram encerradas.');
+      Toast.success(context, AppLocalizations.of(context).adminSenhaAlterada);
       Navigator.pop(context);
     } on ApiException catch (e) {
       if (mounted) setState(() => _erros = e.erros);
@@ -53,9 +54,10 @@ class _TrocarSenhaPageState extends State<TrocarSenhaPage> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return Scaffold(
-      appBar: AppBar(title: const Text('Trocar senha')),
-      bottomNavigationBar: BottomActionBar(child: LoadingButton(label: 'Salvar', icon: Icons.check_rounded, loading: _salvando, onPressed: _salvar)),
+      appBar: AppBar(title: Text(l10n.perfilTrocarSenha)),
+      bottomNavigationBar: BottomActionBar(child: LoadingButton(label: l10n.actionSalvar, icon: Icons.check_rounded, loading: _salvando, onPressed: _salvar)),
       body: Form(
         key: _form,
         child: ListView(
@@ -65,24 +67,24 @@ class _TrocarSenhaPageState extends State<TrocarSenhaPage> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  AppTextField(controller: _atual, label: 'Senha atual', icon: Icons.lock_outline_rounded, obscure: true, validator: (v) => Validators.required(v, 'Senha atual')),
+                  AppTextField(controller: _atual, label: l10n.commonSenhaAtual, icon: Icons.lock_outline_rounded, obscure: true, validator: (v) => Validators.required(v, l10n.erroCampoObrigatorio(l10n.commonSenhaAtual))),
                   if (_erros['senha_atual'] != null) _erro(_erros['senha_atual']!),
                   const SizedBox(height: Gaps.md),
                   AppTextField(
                     controller: _nova,
-                    label: 'Nova senha',
+                    label: l10n.adminNovaSenha,
                     icon: Icons.password_rounded,
                     obscure: true,
-                    validator: (v) => (v ?? '').length < 8 ? 'Use pelo menos 8 caracteres.' : null,
+                    validator: (v) => (v ?? '').length < 8 ? l10n.adminSenhaUse8 : null,
                   ),
                   if (_erros['nova_senha'] != null) _erro(_erros['nova_senha']!),
                   const SizedBox(height: Gaps.md),
                   AppTextField(
                     controller: _confirmacao,
-                    label: 'Repita a nova senha',
+                    label: l10n.adminRepitaSenha,
                     icon: Icons.password_rounded,
                     obscure: true,
-                    validator: (v) => v != _nova.text ? 'As senhas não conferem.' : null,
+                    validator: (v) => v != _nova.text ? l10n.adminSenhasNaoConferem : null,
                   ),
                 ],
               ),
@@ -100,6 +102,7 @@ Widget _erro(String texto) => Padding(
     );
 
 Future<String?> pedirSenha(BuildContext context, {required String titulo, String? mensagem}) async {
+  final l10n = AppLocalizations.of(context);
   final controle = TextEditingController();
   final senha = await showDialog<String>(
     context: context,
@@ -110,12 +113,12 @@ Future<String?> pedirSenha(BuildContext context, {required String titulo, String
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           if (mensagem != null) ...[Text(mensagem), const SizedBox(height: Gaps.md)],
-          TextField(controller: controle, autofocus: true, obscureText: true, decoration: const InputDecoration(labelText: 'Sua senha')),
+          TextField(controller: controle, autofocus: true, obscureText: true, decoration: InputDecoration(labelText: l10n.commonSuaSenha)),
         ],
       ),
       actions: [
-        TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancelar')),
-        FilledButton(onPressed: () => Navigator.pop(context, controle.text), child: const Text('Confirmar')),
+        TextButton(onPressed: () => Navigator.pop(context), child: Text(l10n.commonCancelar)),
+        FilledButton(onPressed: () => Navigator.pop(context, controle.text), child: Text(l10n.commonConfirmar)),
       ],
     ),
   );
@@ -124,16 +127,17 @@ Future<String?> pedirSenha(BuildContext context, {required String titulo, String
 }
 
 Future<void> mostrarCodigosDeRecuperacao(BuildContext context, List<String> codigos) {
+  final l10n = AppLocalizations.of(context);
   return showDialog<void>(
     context: context,
     barrierDismissible: false,
     builder: (context) => AlertDialog(
-      title: const Text('Códigos de recuperação'),
+      title: Text(l10n.perfilCodigosRecuperacao),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text('Guarde estes códigos num lugar seguro. Cada um vale uma vez, no lugar do código do aplicativo. Eles não aparecem de novo.'),
+          Text(l10n.perfilAvisoCodigos),
           const SizedBox(height: Gaps.md),
           SelectableText(codigos.join('\n'), style: const TextStyle(fontFamily: 'monospace', fontSize: 16)),
         ],
@@ -141,9 +145,9 @@ Future<void> mostrarCodigosDeRecuperacao(BuildContext context, List<String> codi
       actions: [
         TextButton(
           onPressed: () => Clipboard.setData(ClipboardData(text: codigos.join('\n'))),
-          child: const Text('Copiar'),
+          child: Text(l10n.commonCopiar),
         ),
-        FilledButton(onPressed: () => Navigator.pop(context), child: const Text('Guardei')),
+        FilledButton(onPressed: () => Navigator.pop(context), child: Text(l10n.adminGuardei)),
       ],
     ),
   );
@@ -180,7 +184,7 @@ class _DoisFatoresPageState extends State<DoisFatoresPage> {
   }
 
   Future<void> _ativar() async {
-    final senha = await pedirSenha(context, titulo: 'Confirme sua senha');
+    final senha = await pedirSenha(context, titulo: AppLocalizations.of(context).adminConfirmeSenha);
     if (senha == null || !mounted) return;
     setState(() => _salvando = true);
     try {
@@ -203,7 +207,7 @@ class _DoisFatoresPageState extends State<DoisFatoresPage> {
   }
 
   Future<void> _novosCodigos() async {
-    final senha = await pedirSenha(context, titulo: 'Gerar novos códigos', mensagem: 'Os códigos anteriores deixam de valer.');
+    final senha = await pedirSenha(context, titulo: AppLocalizations.of(context).perfilGerarNovosCodigos, mensagem: AppLocalizations.of(context).adminCodigosAnterioresInvalidos);
     if (senha == null || !mounted) return;
     try {
       final codigos = await context.read<ContaRepository>().novosCodigos(senha);
@@ -215,16 +219,16 @@ class _DoisFatoresPageState extends State<DoisFatoresPage> {
   }
 
   Future<void> _desativar() async {
-    final senha = await pedirSenha(context, titulo: 'Desativar a verificação em duas etapas?');
+    final senha = await pedirSenha(context, titulo: AppLocalizations.of(context).dialogDesativar2fa);
     if (senha == null || !mounted) return;
-    final ok = await runAction(context, () => context.read<ContaRepository>().desativarDoisFatores(senha), success: 'Verificação em duas etapas desativada.');
+    final ok = await runAction(context, () => context.read<ContaRepository>().desativarDoisFatores(senha), success: AppLocalizations.of(context).admin2faDesativadaMsg);
     if (ok) _recarregar();
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Verificação em duas etapas')),
+      appBar: AppBar(title: Text(AppLocalizations.of(context).common2fa)),
       body: AsyncView<Conta>(
         future: _conta,
         onRetry: _recarregar,
@@ -243,40 +247,44 @@ class _DoisFatoresPageState extends State<DoisFatoresPage> {
     );
   }
 
-  List<Widget> _ativo(Conta conta) => [
-        const Icon(Icons.verified_user_rounded, size: 56, color: AppColors.success),
-        const SizedBox(height: Gaps.md),
-        Text('Ativa', style: context.text.headlineSmall, textAlign: TextAlign.center),
-        Text('Códigos de recuperação restantes: ${conta.codigosRestantes}', textAlign: TextAlign.center),
-        const SizedBox(height: Gaps.xl),
-        OutlinedButton.icon(onPressed: _novosCodigos, icon: const Icon(Icons.refresh_rounded), label: const Text('Gerar novos códigos de recuperação')),
-        const SizedBox(height: Gaps.md),
-        if (conta.doisFatoresExigido)
-          Text('Seu grupo de permissão exige a verificação em duas etapas: ela não pode ser desativada.', style: context.text.bodySmall, textAlign: TextAlign.center)
-        else
-          TextButton.icon(
-            onPressed: _desativar,
-            icon: const Icon(Icons.no_encryption_outlined, color: AppColors.danger),
-            label: const Text('Desativar', style: TextStyle(color: AppColors.danger)),
-          ),
-      ];
+  List<Widget> _ativo(Conta conta) {
+    final l10n = AppLocalizations.of(context);
+    return [
+      const Icon(Icons.verified_user_rounded, size: 56, color: AppColors.success),
+      const SizedBox(height: Gaps.md),
+      Text(l10n.perfil2faAtiva, style: context.text.headlineSmall, textAlign: TextAlign.center),
+      Text(l10n.adminCodigosRestantes(conta.codigosRestantes), textAlign: TextAlign.center),
+      const SizedBox(height: Gaps.xl),
+      OutlinedButton.icon(onPressed: _novosCodigos, icon: const Icon(Icons.refresh_rounded), label: Text(l10n.perfilGerarNovosCodigos)),
+      const SizedBox(height: Gaps.md),
+      if (conta.doisFatoresExigido)
+        Text(l10n.adminGrupoExige2fa, style: context.text.bodySmall, textAlign: TextAlign.center)
+      else
+        TextButton.icon(
+          onPressed: _desativar,
+          icon: const Icon(Icons.no_encryption_outlined, color: AppColors.danger),
+          label: Text(l10n.adminDesativar, style: const TextStyle(color: AppColors.danger)),
+        ),
+    ];
+  }
 
   List<Widget> _inativo(Conta conta) {
+    final l10n = AppLocalizations.of(context);
     final c = _configuracao;
     if (c == null) {
       return [
         const Icon(Icons.shield_outlined, size: 56),
         const SizedBox(height: Gaps.md),
-        Text(conta.doisFatoresExigido ? 'Seu grupo exige a verificação em duas etapas' : 'Proteja sua conta', style: context.text.titleLarge, textAlign: TextAlign.center),
+        Text(conta.doisFatoresExigido ? l10n.perfilGrupoExige2fa : l10n.perfilProtejaConta, style: context.text.titleLarge, textAlign: TextAlign.center),
         const SizedBox(height: Gaps.sm),
-        const Text('Além da senha, o login vai pedir um código de 6 dígitos do aplicativo autenticador (Google Authenticator, Authy, 2FAS...).', textAlign: TextAlign.center),
+        Text(l10n.perfilAviso2fa, textAlign: TextAlign.center),
         const SizedBox(height: Gaps.xl),
-        FilledButton.icon(onPressed: _comecar, icon: const Icon(Icons.qr_code_rounded), label: const Text('Configurar')),
+        FilledButton.icon(onPressed: _comecar, icon: const Icon(Icons.qr_code_rounded), label: Text(l10n.adminConfigurar)),
       ];
     }
     final qr = Uri.tryParse(c['qr_code'] as String? ?? '')?.data?.contentAsBytes();
     return [
-      const Text('1. No aplicativo autenticador, leia o QR code ou digite o segredo.'),
+      Text(l10n.perfilPasso1),
       const SizedBox(height: Gaps.md),
       if (qr != null)
         Center(
@@ -289,11 +297,11 @@ class _DoisFatoresPageState extends State<DoisFatoresPage> {
       const SizedBox(height: Gaps.sm),
       Center(child: SelectableText(c['segredo'] as String? ?? '', style: const TextStyle(fontFamily: 'monospace'))),
       const SizedBox(height: Gaps.xl),
-      const Text('2. Digite o código que o aplicativo mostra.'),
+      Text(l10n.perfilPasso2),
       const SizedBox(height: Gaps.md),
-      AppTextField(controller: _codigo, label: 'Código de 6 dígitos', icon: Icons.pin_outlined, keyboardType: TextInputType.number),
+      AppTextField(controller: _codigo, label: l10n.adminCodigo6, icon: Icons.pin_outlined, keyboardType: TextInputType.number),
       const SizedBox(height: Gaps.xl),
-      LoadingButton(label: 'Ativar', icon: Icons.check_rounded, loading: _salvando, onPressed: _ativar),
+      LoadingButton(label: l10n.adminAtivar, icon: Icons.check_rounded, loading: _salvando, onPressed: _ativar),
     ];
   }
 }
@@ -311,21 +319,23 @@ class _SessoesPageState extends State<SessoesPage> {
   void _recarregar() => setState(() => _sessoes = context.read<ContaRepository>().sessoes());
 
   Future<void> _encerrar(Sessao s) async {
-    final ok = await runAction(context, () => context.read<ContaRepository>().encerrarSessao(s.id), success: 'Sessão encerrada.');
+    final ok = await runAction(context, () => context.read<ContaRepository>().encerrarSessao(s.id), success: AppLocalizations.of(context).sessaoEncerrada);
     if (ok) _recarregar();
   }
 
   Future<void> _encerrarOutras() async {
-    final confirmou = await confirmDialog(context, title: 'Encerrar as outras sessões?', message: 'Os outros aparelhos vão precisar entrar de novo.', confirmLabel: 'Encerrar');
+    final l10n = AppLocalizations.of(context);
+    final confirmou = await confirmDialog(context, title: l10n.dialogEncerrarOutrasSessoes, message: l10n.perfilAvisoEncerrarSessoes, confirmLabel: l10n.actionEncerrar);
     if (!confirmou || !mounted) return;
-    final ok = await runAction(context, () => context.read<ContaRepository>().encerrarOutrasSessoes(), success: 'Outras sessões encerradas.');
+    final ok = await runAction(context, () => context.read<ContaRepository>().encerrarOutrasSessoes(), success: l10n.adminOutrasSessoesEncerradas);
     if (ok) _recarregar();
   }
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return Scaffold(
-      appBar: AppBar(title: const Text('Sessões ativas')),
+      appBar: AppBar(title: Text(l10n.perfilSessoesAtivas)),
       body: AsyncView<List<Sessao>>(
         future: _sessoes,
         onRetry: _recarregar,
@@ -344,15 +354,15 @@ class _SessoesPageState extends State<SessoesPage> {
                           ListTile(
                             leading: Icon(s.atual ? Icons.smartphone_rounded : Icons.devices_other_outlined),
                             title: Text(s.rotulo, maxLines: 1, overflow: TextOverflow.ellipsis),
-                            subtitle: Text([if (s.atual) 'Este aparelho', 'Último uso ${Fmt.dateTime(s.ultimoUso)}', if (s.ip.isNotEmpty) s.ip].join(' · ')),
-                            trailing: s.atual ? null : IconButton(tooltip: 'Encerrar', icon: const Icon(Icons.logout_rounded), onPressed: () => _encerrar(s)),
+                            subtitle: Text([if (s.atual) l10n.sessaoEsteAparelho, l10n.sessaoUltimoUso(Fmt.dateTime(s.ultimoUso)), if (s.ip.isNotEmpty) s.ip].join(' · ')),
+                            trailing: s.atual ? null : IconButton(tooltip: l10n.actionEncerrar, icon: const Icon(Icons.logout_rounded), onPressed: () => _encerrar(s)),
                           ),
                       ],
                     ),
                   ),
                   if (sessoes.length > 1) ...[
                     const SizedBox(height: Gaps.lg),
-                    OutlinedButton.icon(onPressed: _encerrarOutras, icon: const Icon(Icons.phonelink_erase_rounded), label: const Text('Encerrar todas as outras')),
+                    OutlinedButton.icon(onPressed: _encerrarOutras, icon: const Icon(Icons.phonelink_erase_rounded), label: Text(l10n.adminEncerrarTodasOutras)),
                   ],
                 ],
               ),

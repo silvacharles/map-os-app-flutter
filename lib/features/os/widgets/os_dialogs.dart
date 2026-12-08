@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 
 import '../../../core/utils/input_masks.dart';
 import '../../../core/widgets/ui.dart';
+import '../../../l10n/app_localizations.dart';
 
 /// Pede quantidade e preço unitário de um item. Retorna (quantidade, preço).
 Future<(double, double)?> showItemDialog(
@@ -11,7 +12,7 @@ Future<(double, double)?> showItemDialog(
   required String subtitle,
   double quantidade = 1,
   required double preco,
-  String confirmLabel = 'Adicionar',
+  String? confirmLabel,
 }) {
   return showModalBottomSheet<(double, double)>(
     context: context,
@@ -40,7 +41,7 @@ class _ItemSheet extends StatefulWidget {
   final String subtitle;
   final double quantidade;
   final double preco;
-  final String confirmLabel;
+  final String? confirmLabel;
 
   @override
   State<_ItemSheet> createState() => _ItemSheetState();
@@ -68,6 +69,7 @@ class _ItemSheetState extends State<_ItemSheet> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return Padding(
       padding: EdgeInsets.fromLTRB(Gaps.xl, 0, Gaps.xl, Gaps.sheetBottom(context) + Gaps.xl),
       child: Column(
@@ -88,7 +90,7 @@ class _ItemSheetState extends State<_ItemSheet> {
                   textAlign: TextAlign.center,
                   keyboardType: const TextInputType.numberWithOptions(decimal: true),
                   inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9.,]'))],
-                  decoration: const InputDecoration(labelText: 'Quantidade'),
+                  decoration: InputDecoration(labelText: l10n.commonQuantidade),
                   onChanged: (_) => setState(() {}),
                 ),
               ),
@@ -101,7 +103,7 @@ class _ItemSheetState extends State<_ItemSheet> {
             controller: _preco,
             keyboardType: TextInputType.number,
             inputFormatters: [MoneyMask()],
-            decoration: const InputDecoration(labelText: 'Preço unitário', prefixIcon: Icon(Icons.payments_outlined)),
+            decoration: InputDecoration(labelText: l10n.commonPrecoUnitario, prefixIcon: const Icon(Icons.payments_outlined)),
             onChanged: (_) => setState(() {}),
           ),
           const SizedBox(height: Gaps.lg),
@@ -110,7 +112,7 @@ class _ItemSheetState extends State<_ItemSheet> {
             decoration: BoxDecoration(color: context.tokens.subtle, borderRadius: BorderRadius.circular(Gaps.radiusSm)),
             child: Row(
               children: [
-                Text('Subtotal', style: context.text.bodyMedium),
+                Text(l10n.commonSubtotal, style: context.text.bodyMedium),
                 const Spacer(),
                 Text(Fmt.money(_q * _p), style: context.text.titleLarge),
               ],
@@ -119,7 +121,7 @@ class _ItemSheetState extends State<_ItemSheet> {
           const SizedBox(height: Gaps.lg),
           FilledButton(
             onPressed: _q > 0 ? () => Navigator.pop(context, (_q, _p)) : null,
-            child: Text(widget.confirmLabel),
+            child: Text(widget.confirmLabel ?? l10n.actionAdicionar),
           ),
         ],
       ),
@@ -174,21 +176,22 @@ class _DescontoSheetState extends State<_DescontoSheet> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return Padding(
       padding: EdgeInsets.fromLTRB(Gaps.xl, 0, Gaps.xl, Gaps.sheetBottom(context) + Gaps.xl),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text('Desconto', style: context.text.titleLarge),
+          Text(l10n.vendaDesconto, style: context.text.titleLarge),
           const SizedBox(height: 2),
-          Text('Subtotal da OS: ${Fmt.money(widget.subtotal)}', style: context.text.bodyMedium?.copyWith(color: context.tokens.muted)),
+          Text(l10n.osSubtotalOs(Fmt.money(widget.subtotal)), style: context.text.bodyMedium?.copyWith(color: context.tokens.muted)),
           const SizedBox(height: Gaps.xl),
           SegmentedButton<String>(
             showSelectedIcon: false,
-            segments: const [
-              ButtonSegment(value: 'real', label: Text(r'Valor (R$)')),
-              ButtonSegment(value: 'porcento', label: Text('Percentual (%)')),
+            segments: [
+              ButtonSegment(value: 'real', label: Text(l10n.finValor)),
+              ButtonSegment(value: 'porcento', label: Text(l10n.commonPercentual)),
             ],
             selected: {_tipo},
             onSelectionChanged: (s) => setState(() => _tipo = s.first),
@@ -200,10 +203,10 @@ class _DescontoSheetState extends State<_DescontoSheet> {
             keyboardType: const TextInputType.numberWithOptions(decimal: true),
             inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9.,]'))],
             decoration: InputDecoration(
-              labelText: _tipo == 'porcento' ? 'Percentual' : 'Valor do desconto',
+              labelText: _tipo == 'porcento' ? l10n.commonPercentualLabel : l10n.commonValorDoDesconto,
               prefixText: _tipo == 'porcento' ? null : r'R$ ',
               suffixText: _tipo == 'porcento' ? '%' : null,
-              errorText: _valid ? null : 'Desconto maior que o total',
+              errorText: _valid ? null : l10n.osDescontoMaiorQueTotal,
             ),
             onChanged: (_) => setState(() {}),
           ),
@@ -213,7 +216,7 @@ class _DescontoSheetState extends State<_DescontoSheet> {
             decoration: BoxDecoration(color: context.tokens.subtle, borderRadius: BorderRadius.circular(Gaps.radiusSm)),
             child: Row(
               children: [
-                Text('Total com desconto', style: context.text.bodyMedium),
+                Text(l10n.osTotalComDesconto, style: context.text.bodyMedium),
                 const Spacer(),
                 Text(Fmt.money(_final), style: context.text.titleLarge),
               ],
@@ -222,7 +225,7 @@ class _DescontoSheetState extends State<_DescontoSheet> {
           const SizedBox(height: Gaps.lg),
           FilledButton(
             onPressed: _valid ? () => Navigator.pop(context, (_v, _tipo, _final)) : null,
-            child: const Text('Aplicar desconto'),
+            child: Text(l10n.osAplicarDesconto),
           ),
         ],
       ),
@@ -244,7 +247,7 @@ Future<String?> showStatusSheet(BuildContext context, String atual) {
         children: [
           Padding(
             padding: const EdgeInsets.fromLTRB(Gaps.lg, 0, Gaps.lg, Gaps.md),
-            child: Text('Alterar status', style: sheet.text.titleLarge),
+            child: Text(AppLocalizations.of(sheet).osAlterarStatus, style: sheet.text.titleLarge),
           ),
           for (final s in StatusColors.all)
             ListTile(

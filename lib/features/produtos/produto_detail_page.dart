@@ -5,6 +5,7 @@ import '../../app/app_state.dart';
 import '../../core/widgets/ui.dart';
 import '../../data/models/catalogo.dart';
 import '../../data/repositories/cadastros_repository.dart';
+import '../../l10n/app_localizations.dart';
 import 'produto_form_page.dart';
 
 class ProdutoDetailPage extends StatefulWidget {
@@ -32,37 +33,41 @@ class _ProdutoDetailPageState extends State<ProdutoDetailPage> {
   }
 
   Future<void> _ajustarEstoque(Produto p) async {
+    final l10n = AppLocalizations.of(context);
     final controle = TextEditingController();
     final quantidade = await showDialog<int>(
       context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('Ajustar estoque'),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text('Estoque atual: ${Fmt.number(p.estoque)} ${p.unidade}'),
-            const SizedBox(height: Gaps.md),
-            TextField(
-              controller: controle,
-              autofocus: true,
-              keyboardType: const TextInputType.numberWithOptions(signed: true),
-              decoration: const InputDecoration(labelText: 'Quantidade', helperText: 'Use número negativo para retirar (ex.: -2).'),
-            ),
+      builder: (context) {
+        final dialogL10n = AppLocalizations.of(context);
+        return AlertDialog(
+          title: Text(dialogL10n.actionAjustarEstoque),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(dialogL10n.produtoEstoqueAtualComUnidade(Fmt.number(p.estoque), p.unidade)),
+              const SizedBox(height: Gaps.md),
+              TextField(
+                controller: controle,
+                autofocus: true,
+                keyboardType: const TextInputType.numberWithOptions(signed: true),
+                decoration: InputDecoration(labelText: dialogL10n.commonQuantidade, helperText: dialogL10n.formAjudaQuantidadeNegativa),
+              ),
+            ],
+          ),
+          actions: [
+            TextButton(onPressed: () => Navigator.pop(context), child: Text(dialogL10n.actionCancelar)),
+            FilledButton(onPressed: () => Navigator.pop(context, int.tryParse(controle.text.trim())), child: Text(dialogL10n.actionAjustar)),
           ],
-        ),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancelar')),
-          FilledButton(onPressed: () => Navigator.pop(context, int.tryParse(controle.text.trim())), child: const Text('Ajustar')),
-        ],
-      ),
+        );
+      },
     );
     controle.dispose();
     if (quantidade == null || quantidade == 0 || !mounted) return;
     final ok = await runAction(
       context,
       () => context.read<ProdutosRepository>().ajustarEstoque(p.id, quantidade),
-      success: 'Estoque ajustado (${quantidade > 0 ? '+' : ''}$quantidade).',
+      success: l10n.produtoEstoqueAjustado('${quantidade > 0 ? '+' : ''}$quantidade'),
     );
     if (ok) {
       _changed = true;
@@ -71,20 +76,22 @@ class _ProdutoDetailPageState extends State<ProdutoDetailPage> {
   }
 
   Future<void> _delete(Produto p) async {
+    final l10n = AppLocalizations.of(context);
     final ok = await confirmDialog(
       context,
-      title: 'Excluir produto?',
-      message: '"${p.descricao}" será removido permanentemente.',
-      confirmLabel: 'Excluir',
+      title: l10n.dialogExcluirProduto,
+      message: l10n.produtoExcluirMsg(p.descricao),
+      confirmLabel: l10n.actionExcluir,
       destructive: true,
     );
     if (!ok || !mounted) return;
-    final done = await runAction(context, () => context.read<ProdutosRepository>().delete(p.id), success: 'Produto excluído.');
+    final done = await runAction(context, () => context.read<ProdutosRepository>().delete(p.id), success: l10n.produtoExcluido);
     if (done && mounted) Navigator.pop(context, true);
   }
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final perms = context.watch<AuthState>().permissions;
     return PopScope(
       canPop: false,
@@ -97,15 +104,15 @@ class _ProdutoDetailPageState extends State<ProdutoDetailPage> {
           final p = snap.data;
           return Scaffold(
             appBar: AppBar(
-              title: const Text('Produto'),
+              title: Text(l10n.commonProduto),
               actions: [
                 if (p != null && perms.canEdit('Produto'))
-                  IconButton(tooltip: 'Ajustar estoque', icon: const Icon(Icons.exposure_outlined), onPressed: () => _ajustarEstoque(p)),
+                  IconButton(tooltip: l10n.actionAjustarEstoque, icon: const Icon(Icons.exposure_outlined), onPressed: () => _ajustarEstoque(p)),
                 if (p != null && perms.canEdit('Produto'))
-                  IconButton(tooltip: 'Editar', icon: const Icon(Icons.edit_outlined), onPressed: () => _edit(p)),
+                  IconButton(tooltip: l10n.actionEditar, icon: const Icon(Icons.edit_outlined), onPressed: () => _edit(p)),
                 if (p != null && perms.canDelete('Produto'))
                   IconButton(
-                    tooltip: 'Excluir',
+                    tooltip: l10n.actionExcluir,
                     icon: const Icon(Icons.delete_outline_rounded),
                     onPressed: () => _delete(p),
                   ),
@@ -123,6 +130,7 @@ class _ProdutoDetailPageState extends State<ProdutoDetailPage> {
   }
 
   Widget _content(BuildContext context, Produto p) {
+    final l10n = AppLocalizations.of(context);
     final stockColor = p.estoque <= 0
         ? AppColors.danger
         : p.estoqueBaixo
@@ -154,7 +162,7 @@ class _ProdutoDetailPageState extends State<ProdutoDetailPage> {
                       ),
                     ],
                     const SizedBox(height: Gaps.lg),
-                    Text('Preço de venda', style: context.text.bodySmall),
+                    Text(l10n.produtoPrecoDeVenda, style: context.text.bodySmall),
                     Text(Fmt.money(p.precoVenda), style: context.text.headlineMedium),
                   ],
                 ),
@@ -162,11 +170,11 @@ class _ProdutoDetailPageState extends State<ProdutoDetailPage> {
               const SizedBox(height: Gaps.md),
               Row(
                 children: [
-                  Expanded(child: _Metric(label: 'Custo', value: Fmt.money(p.precoCompra))),
+                  Expanded(child: _Metric(label: l10n.commonCusto, value: Fmt.money(p.precoCompra))),
                   const SizedBox(width: Gaps.sm),
                   Expanded(
                     child: _Metric(
-                      label: 'Margem',
+                      label: l10n.commonMargem,
                       value: p.precoCompra > 0 ? '${p.margem.toStringAsFixed(0)}%' : '—',
                       color: p.margem < 0 ? AppColors.danger : null,
                     ),
@@ -177,10 +185,10 @@ class _ProdutoDetailPageState extends State<ProdutoDetailPage> {
               Row(
                 children: [
                   Expanded(
-                    child: _Metric(label: 'Estoque', value: '${Fmt.number(p.estoque)} ${p.unidade}', color: stockColor),
+                    child: _Metric(label: l10n.commonEstoque, value: '${Fmt.number(p.estoque)} ${p.unidade}', color: stockColor),
                   ),
                   const SizedBox(width: Gaps.sm),
-                  Expanded(child: _Metric(label: 'Estoque mínimo', value: '${Fmt.number(p.estoqueMinimo)} ${p.unidade}')),
+                  Expanded(child: _Metric(label: l10n.commonEstoqueMinimo, value: '${Fmt.number(p.estoqueMinimo)} ${p.unidade}')),
                 ],
               ),
               if (p.estoqueBaixo) ...[
@@ -193,7 +201,7 @@ class _ProdutoDetailPageState extends State<ProdutoDetailPage> {
                       const SizedBox(width: Gaps.md),
                       Expanded(
                         child: Text(
-                          p.estoque <= 0 ? 'Produto sem estoque.' : 'Estoque abaixo do mínimo definido.',
+                          p.estoque <= 0 ? l10n.produtoSemEstoque : l10n.produtoEstoqueBaixo,
                           style: context.text.bodyMedium,
                         ),
                       ),

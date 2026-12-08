@@ -5,6 +5,7 @@ import '../../app/app_state.dart';
 import '../../core/widgets/ui.dart';
 import '../../data/models/cliente.dart';
 import '../../data/repositories/cadastros_repository.dart';
+import '../../l10n/app_localizations.dart';
 import 'cliente_detail_page.dart';
 import 'cliente_form_page.dart';
 
@@ -33,14 +34,15 @@ class _ClientesPageState extends State<ClientesPage> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final canAdd = context.watch<AuthState>().permissions.canAdd('Cliente');
     return Scaffold(
-      appBar: AppBar(title: const Text('Clientes')),
+      appBar: AppBar(title: Text(l10n.navClientes)),
       floatingActionButton: canAdd
           ? FloatingActionButton.extended(
               onPressed: () => _open(const ClienteFormPage()),
               icon: const Icon(Icons.person_add_alt_rounded),
-              label: const Text('Novo'),
+              label: Text(l10n.actionNovo),
             )
           : null,
       body: PagedListView<Cliente>(
@@ -48,13 +50,13 @@ class _ClientesPageState extends State<ClientesPage> {
         header: Padding(
           padding: const EdgeInsets.fromLTRB(Gaps.lg, 0, Gaps.lg, Gaps.sm),
           child: ContentWidthScroll(
-            child: SearchField(hint: 'Buscar por nome, documento...', onChanged: _ctrl.setSearch),
+            child: SearchField(hint: l10n.clienteBuscarDoc, onChanged: _ctrl.setSearch),
           ),
         ),
         empty: (searching) => EmptyView(
           icon: Icons.people_outline_rounded,
-          title: searching ? 'Nenhum cliente encontrado' : 'Nenhum cliente cadastrado',
-          message: searching ? 'Tente outro termo de busca.' : 'Cadastre o primeiro cliente para começar.',
+          title: searching ? l10n.clienteNenhumEncontrado : l10n.clienteNenhumCadastrado,
+          message: searching ? l10n.clienteTenteOutroTermo : l10n.clienteCadastrePrimeiro,
         ),
         itemBuilder: (context, c) => AppCard(
           padding: const EdgeInsets.symmetric(horizontal: Gaps.lg, vertical: Gaps.md),
@@ -70,7 +72,7 @@ class _ClientesPageState extends State<ClientesPage> {
                     Text(c.nome, style: context.text.titleSmall, maxLines: 1, overflow: TextOverflow.ellipsis),
                     const SizedBox(height: 2),
                     Text(
-                      [c.phone, c.documento].where((s) => s.isNotEmpty).join(' · ').ifEmpty('Sem contato'),
+                      [c.phone, c.documento].where((s) => s.isNotEmpty).join(' · ').ifEmpty(l10n.clienteSemContato),
                       style: context.text.bodySmall,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,

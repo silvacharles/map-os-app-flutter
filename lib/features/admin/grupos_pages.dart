@@ -5,6 +5,7 @@ import '../../core/network/api_exception.dart';
 import '../../core/widgets/ui.dart';
 import '../../data/models/admin.dart';
 import '../../data/repositories/admin_repository.dart';
+import '../../l10n/app_localizations.dart';
 
 class GruposPage extends StatefulWidget {
   const GruposPage({super.key});
@@ -24,9 +25,11 @@ class _GruposPageState extends State<GruposPage> {
   }
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-        appBar: AppBar(title: const Text('Grupos de permissão')),
-        floatingActionButton: FloatingActionButton.extended(onPressed: _abrir, icon: const Icon(Icons.add_rounded), label: const Text('Novo grupo')),
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return Scaffold(
+      appBar: AppBar(title: Text(l10n.adminGrupos)),
+      floatingActionButton: FloatingActionButton.extended(onPressed: _abrir, icon: const Icon(Icons.add_rounded), label: Text(l10n.adminNovoGrupo)),
         body: RefreshIndicator(
           onRefresh: () async => _recarregar(),
           child: AsyncView<List<GrupoDePermissao>>(
@@ -51,10 +54,10 @@ class _GruposPageState extends State<GruposPage> {
                                 Text(g.nome, style: context.text.titleSmall),
                                 Text(
                                   [
-                                    '${g.permissoes.length} permissões',
-                                    '${g.usuarios} ${g.usuarios == 1 ? 'usuário' : 'usuários'}',
-                                    if (g.exigir2fa) 'exige 2FA',
-                                    if (!g.ativo) 'inativo',
+                                    l10n.adminPermissoesContagem(g.permissoes.length),
+                                    l10n.adminUsuariosContagem(g.usuarios),
+                                    if (g.exigir2fa) l10n.adminExige2fa,
+                                    if (!g.ativo) l10n.adminInativoLabel,
                                   ].join(' · '),
                                   style: context.text.bodySmall,
                                 ),
@@ -73,7 +76,8 @@ class _GruposPageState extends State<GruposPage> {
             ),
           ),
         ),
-      );
+    );
+  }
 }
 
 class _GrupoFormPage extends StatefulWidget {
@@ -108,7 +112,7 @@ class _GrupoFormPageState extends State<_GrupoFormPage> {
     try {
       await context.read<AdminRepository>().salvarGrupo(widget.grupo?.id, nome: _nome.text.trim(), ativo: _ativo, exigir2fa: _exigir2fa, permissoes: _marcadas.toList());
       if (!mounted) return;
-      Toast.success(context, 'Grupo salvo. Quem está no grupo recebe as permissões novas na hora.');
+      Toast.success(context, AppLocalizations.of(context).adminGrupoSalvo);
       Navigator.pop(context, true);
     } on ApiException catch (e) {
       if (mounted) setState(() => _erros = e.erros);
@@ -119,15 +123,17 @@ class _GrupoFormPageState extends State<_GrupoFormPage> {
   }
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-        appBar: AppBar(title: Text(widget.grupo == null ? 'Novo grupo' : widget.grupo!.nome)),
-        bottomNavigationBar: BottomActionBar(child: LoadingButton(label: 'Salvar', icon: Icons.check_rounded, loading: _salvando, onPressed: _salvar)),
-        body: FutureBuilder<List<PermissaoDoCatalogo>>(
-          future: _catalogo,
-          builder: (context, snap) {
-            if (snap.hasError) return ErrorView(error: snap.error!, onRetry: () => setState(() {}));
-            final catalogo = snap.data;
-            if (catalogo == null) return const SkeletonList();
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return Scaffold(
+      appBar: AppBar(title: Text(widget.grupo == null ? l10n.adminNovoGrupo : widget.grupo!.nome)),
+      bottomNavigationBar: BottomActionBar(child: LoadingButton(label: l10n.actionSalvar, icon: Icons.check_rounded, loading: _salvando, onPressed: _salvar)),
+      body: FutureBuilder<List<PermissaoDoCatalogo>>(
+        future: _catalogo,
+        builder: (context, snap) {
+          if (snap.hasError) return ErrorView(error: snap.error!, onRetry: () => setState(() {}));
+          final catalogo = snap.data;
+          if (catalogo == null) return const SkeletonList();
             final porGrupo = <String, List<PermissaoDoCatalogo>>{};
             for (final p in catalogo) {
               porGrupo.putIfAbsent(p.grupo, () => []).add(p);
@@ -139,12 +145,12 @@ class _GrupoFormPageState extends State<_GrupoFormPage> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      TextField(controller: _nome, decoration: InputDecoration(labelText: 'Nome do grupo', errorText: _erros['nome'])),
-                      SwitchListTile(contentPadding: EdgeInsets.zero, title: const Text('Ativo'), value: _ativo, onChanged: (v) => setState(() => _ativo = v)),
+                      TextField(controller: _nome, decoration: InputDecoration(labelText: l10n.adminNomeGrupo, errorText: _erros['nome'])),
+                      SwitchListTile(contentPadding: EdgeInsets.zero, title: Text(l10n.commonAtivo), value: _ativo, onChanged: (v) => setState(() => _ativo = v)),
                       SwitchListTile(
                         contentPadding: EdgeInsets.zero,
-                        title: const Text('Exigir verificação em duas etapas'),
-                        subtitle: const Text('Quem não tiver o 2FA ativo precisa configurar antes de usar.'),
+                        title: Text(l10n.common2fa),
+                        subtitle: Text(l10n.adminExigir2faDesc),
                         value: _exigir2fa,
                         onChanged: (v) => setState(() => _exigir2fa = v),
                       ),
@@ -152,7 +158,7 @@ class _GrupoFormPageState extends State<_GrupoFormPage> {
                       for (final entrada in porGrupo.entries) ...[
                         SectionHeader(
                           entrada.key,
-                          action: entrada.value.every((p) => _marcadas.contains(p.codigo)) ? 'Desmarcar' : 'Marcar todas',
+                          action: entrada.value.every((p) => _marcadas.contains(p.codigo)) ? l10n.adminDesmarcar : l10n.adminMarcarTodas,
                           onAction: () => setState(() {
                             final todas = entrada.value.every((p) => _marcadas.contains(p.codigo));
                             for (final p in entrada.value) {
@@ -182,5 +188,6 @@ class _GrupoFormPageState extends State<_GrupoFormPage> {
             );
           },
         ),
-      );
+    );
+  }
 }

@@ -5,6 +5,7 @@ import '../../app/app_state.dart';
 import '../../core/widgets/ui.dart';
 import '../../data/models/catalogo.dart';
 import '../../data/repositories/cadastros_repository.dart';
+import '../../l10n/app_localizations.dart';
 import 'produto_detail_page.dart';
 import 'produto_form_page.dart';
 
@@ -33,14 +34,15 @@ class _ProdutosPageState extends State<ProdutosPage> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final canAdd = context.watch<AuthState>().permissions.canAdd('Produto');
     return Scaffold(
-      appBar: AppBar(title: const Text('Produtos')),
+      appBar: AppBar(title: Text(l10n.navProdutos)),
       floatingActionButton: canAdd
           ? FloatingActionButton.extended(
               onPressed: () => _open(const ProdutoFormPage()),
               icon: const Icon(Icons.add_rounded),
-              label: const Text('Novo'),
+              label: Text(l10n.actionNovo),
             )
           : null,
       body: PagedListView<Produto>(
@@ -48,13 +50,13 @@ class _ProdutosPageState extends State<ProdutosPage> {
         header: Padding(
           padding: const EdgeInsets.fromLTRB(Gaps.lg, 0, Gaps.lg, Gaps.sm),
           child: ContentWidthScroll(
-            child: SearchField(hint: 'Buscar por descrição ou código', onChanged: _ctrl.setSearch),
+            child: SearchField(hint: l10n.produtoBuscarDescricao, onChanged: _ctrl.setSearch),
           ),
         ),
         empty: (searching) => EmptyView(
           icon: Icons.inventory_2_outlined,
-          title: searching ? 'Nenhum produto encontrado' : 'Nenhum produto cadastrado',
-          message: searching ? 'Tente outro termo de busca.' : null,
+          title: searching ? l10n.produtoNenhumEncontrado : l10n.produtoNenhumCadastrado,
+          message: searching ? l10n.clienteTenteOutroTermo : null,
         ),
         itemBuilder: (context, p) => ProdutoTile(produto: p, onTap: () => _open(ProdutoDetailPage(produtoId: p.id))),
       ),
@@ -93,7 +95,7 @@ class ProdutoTile extends StatelessWidget {
                   children: [
                     Container(width: 6, height: 6, decoration: BoxDecoration(color: stockColor, shape: BoxShape.circle)),
                     const SizedBox(width: 6),
-                    Text('${Fmt.number(p.estoque)} ${p.unidade.toLowerCase()} em estoque', style: context.text.bodySmall),
+                    Text(AppLocalizations.of(context).produtoEmEstoque(Fmt.number(p.estoque), p.unidade.toLowerCase()), style: context.text.bodySmall),
                   ],
                 ),
               ],

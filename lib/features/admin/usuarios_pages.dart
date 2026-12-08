@@ -6,6 +6,7 @@ import '../../core/widgets/ui.dart';
 import '../../data/models/admin.dart';
 import '../../data/models/conta.dart';
 import '../../data/repositories/admin_repository.dart';
+import '../../l10n/app_localizations.dart';
 import 'comum.dart';
 
 class UsuariosPage extends StatefulWidget {
@@ -33,9 +34,11 @@ class _UsuariosPageState extends State<UsuariosPage> {
   }
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-        appBar: AppBar(title: const Text('Usuários')),
-        floatingActionButton: FloatingActionButton.extended(onPressed: _abrir, icon: const Icon(Icons.person_add_alt_rounded), label: const Text('Novo')),
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return Scaffold(
+      appBar: AppBar(title: Text(l10n.adminUsuarios)),
+      floatingActionButton: FloatingActionButton.extended(onPressed: _abrir, icon: const Icon(Icons.person_add_alt_rounded), label: Text(l10n.commonNovo)),
         body: PagedListView<Usuario>(
           controller: _ctrl,
           header: Padding(
@@ -43,11 +46,11 @@ class _UsuariosPageState extends State<UsuariosPage> {
             child: ContentWidthScroll(
               child: Column(
                 children: [
-                  SearchField(hint: 'Nome, e-mail ou CPF', onChanged: _ctrl.setSearch),
+                  SearchField(hint: l10n.adminBuscarUsuario, onChanged: _ctrl.setSearch),
                   const SizedBox(height: Gaps.sm),
                   Row(
                     children: [
-                      for (final (valor, rotulo) in [(null, 'Todos'), ('ativo', 'Ativos'), ('inativo', 'Inativos')])
+                      for (final (valor, rotulo) in [(null, l10n.filtroTodos), ('ativo', l10n.adminAtivos), ('inativo', l10n.adminInativos)])
                         Padding(
                           padding: const EdgeInsets.only(right: Gaps.sm),
                           child: ChoiceChip(
@@ -65,7 +68,7 @@ class _UsuariosPageState extends State<UsuariosPage> {
               ),
             ),
           ),
-          empty: (buscando) => const EmptyView(icon: Icons.group_outlined, title: 'Nenhum usuário encontrado'),
+          empty: (buscando) => EmptyView(icon: Icons.group_outlined, title: l10n.emptyNenhumUsuario),
           itemBuilder: (context, u) => AppCard(
             onTap: () => _abrir(u),
             padding: const EdgeInsets.all(Gaps.lg),
@@ -79,16 +82,17 @@ class _UsuariosPageState extends State<UsuariosPage> {
                     children: [
                       Text(u.nome, style: context.text.titleSmall, maxLines: 1, overflow: TextOverflow.ellipsis),
                       Text(u.email, maxLines: 1, overflow: TextOverflow.ellipsis),
-                      Text([u.grupo, if (u.doisFatoresAtivo) '2FA ativo'].where((s) => s.isNotEmpty).join(' · '), style: context.text.bodySmall),
+                      Text([u.grupo, if (u.doisFatoresAtivo) l10n.admin2faAtivo].where((s) => s.isNotEmpty).join(' · '), style: context.text.bodySmall),
                     ],
                   ),
                 ),
-                if (!u.ativo) Text('Inativo', style: context.text.labelSmall?.copyWith(color: AppColors.danger, fontWeight: FontWeight.w700)),
+                if (!u.ativo) Text(l10n.adminInativo, style: context.text.labelSmall?.copyWith(color: AppColors.danger, fontWeight: FontWeight.w700)),
               ],
             ),
           ),
         ),
-      );
+    );
+  }
 }
 
 class UsuarioFormPage extends StatefulWidget {
@@ -174,7 +178,7 @@ class _UsuarioFormPageState extends State<UsuarioFormPage> {
 
   Future<void> _salvar() async {
     if (_grupoId == null) {
-      setState(() => _erros = {'grupo_id': 'Escolha o grupo de permissão.'});
+      setState(() => _erros = {'grupo_id': AppLocalizations.of(context).adminEscolhaGrupo});
       return;
     }
     setState(() {
@@ -197,7 +201,7 @@ class _UsuarioFormPageState extends State<UsuarioFormPage> {
     try {
       await context.read<AdminRepository>().salvarUsuario(widget.id, dados);
       if (!mounted) return;
-      Toast.success(context, 'Usuário salvo.');
+      Toast.success(context, AppLocalizations.of(context).adminUsuarioSalvo);
       Navigator.pop(context, true);
     } on ApiException catch (e) {
       if (mounted) setState(() => _erros = e.erros);
@@ -209,34 +213,36 @@ class _UsuarioFormPageState extends State<UsuarioFormPage> {
 
   Future<void> _acao(String acao) async {
     final repo = context.read<AdminRepository>();
+    final l10n = AppLocalizations.of(context);
     final u = _usuario!;
     if (acao == '2fa') {
-      final ok = await confirmDialog(context, title: 'Redefinir a verificação em duas etapas?', message: '${u.nome} vai configurar o 2FA de novo no próximo acesso.', confirmLabel: 'Redefinir');
-      if (ok && mounted && await runAction(context, () => repo.redefinirDoisFatores(u.id), success: '2FA redefinido.')) await _carregar();
+      final ok = await confirmDialog(context, title: l10n.dialogRedefinir2fa, message: l10n.adminRedefinir2faMsg(u.nome), confirmLabel: l10n.adminRedefinir);
+      if (ok && mounted && await runAction(context, () => repo.redefinirDoisFatores(u.id), success: l10n.admin2faRedefinido)) await _carregar();
     } else {
-      final ok = await confirmDialog(context, title: 'Excluir ${u.nome}?', message: 'Prefira desativar se o usuário tiver OS ou vendas no histórico.', confirmLabel: 'Excluir', destructive: true);
-      if (ok && mounted && await runAction(context, () => repo.excluirUsuario(u.id), success: 'Usuário excluído.') && mounted) Navigator.pop(context, true);
+      final ok = await confirmDialog(context, title: l10n.dialogExcluirUsuario(u.nome), message: l10n.adminExcluirUsuarioMsg, confirmLabel: l10n.actionExcluir, destructive: true);
+      if (ok && mounted && await runAction(context, () => repo.excluirUsuario(u.id), success: l10n.adminUsuarioExcluido) && mounted) Navigator.pop(context, true);
     }
   }
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final novo = widget.id == null;
     return Scaffold(
       appBar: AppBar(
-        title: Text(novo ? 'Novo usuário' : 'Editar usuário'),
+        title: Text(novo ? l10n.adminNovoUsuario : l10n.adminEditarUsuario),
         actions: [
           if (_usuario != null)
             PopupMenuButton<String>(
               onSelected: _acao,
               itemBuilder: (_) => [
-                if (_usuario!.doisFatoresAtivo) const PopupMenuItem(value: '2fa', child: Text('Redefinir 2FA')),
-                const PopupMenuItem(value: 'excluir', child: Text('Excluir')),
+                if (_usuario!.doisFatoresAtivo) PopupMenuItem(value: '2fa', child: Text(l10n.adminRedefinir2faMenu)),
+                PopupMenuItem(value: 'excluir', child: Text(l10n.actionExcluir)),
               ],
             ),
         ],
       ),
-      bottomNavigationBar: _carregando || _erroAoCarregar != null ? null : BottomActionBar(child: LoadingButton(label: 'Salvar', icon: Icons.check_rounded, loading: _salvando, onPressed: _salvar)),
+      bottomNavigationBar: _carregando || _erroAoCarregar != null ? null : BottomActionBar(child: LoadingButton(label: l10n.actionSalvar, icon: Icons.check_rounded, loading: _salvando, onPressed: _salvar)),
       body: _carregando
           ? const SkeletonList()
           : _erroAoCarregar != null
@@ -248,48 +254,48 @@ class _UsuarioFormPageState extends State<UsuarioFormPage> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
-                          campoDeTexto(_nome, 'Nome', _erros, 'nome'),
-                          campoDeTexto(_email, 'E-mail', _erros, 'email', teclado: TextInputType.emailAddress),
+                          campoDeTexto(_nome, l10n.commonNome, _erros, 'nome'),
+                          campoDeTexto(_email, l10n.commonEmail, _erros, 'email', teclado: TextInputType.emailAddress),
                           Row(
                             children: [
-                              Expanded(child: campoDeTexto(_cpf, 'CPF', _erros, 'cpf', teclado: TextInputType.number)),
+                              Expanded(child: campoDeTexto(_cpf, l10n.commonCpf, _erros, 'cpf', teclado: TextInputType.number)),
                               const SizedBox(width: Gaps.md),
-                              Expanded(child: campoDeTexto(_rg, 'RG', _erros, 'rg')),
+                              Expanded(child: campoDeTexto(_rg, l10n.commonRg, _erros, 'rg')),
                             ],
                           ),
                           Row(
                             children: [
-                              Expanded(child: campoDeTexto(_telefone, 'Telefone', _erros, 'telefone', teclado: TextInputType.phone)),
+                              Expanded(child: campoDeTexto(_telefone, l10n.commonTelefone, _erros, 'telefone', teclado: TextInputType.phone)),
                               const SizedBox(width: Gaps.md),
-                              Expanded(child: campoDeTexto(_celular, 'Celular', _erros, 'celular', teclado: TextInputType.phone)),
+                              Expanded(child: campoDeTexto(_celular, l10n.commonCelular, _erros, 'celular', teclado: TextInputType.phone)),
                             ],
                           ),
-                          campoDeTexto(_senha, novo ? 'Senha' : 'Nova senha (opcional)', _erros, 'senha', senha: true, ajuda: novo ? 'Mínimo de 8 caracteres.' : 'Deixe em branco para manter.'),
+                          campoDeTexto(_senha, novo ? l10n.commonSenha : l10n.adminNovaSenhaOpcional, _erros, 'senha', senha: true, ajuda: novo ? l10n.adminSenhaMin8 : l10n.adminDeixeEmBranco),
                           DropdownButtonFormField<int>(
                             initialValue: _grupos.any((g) => g.id == _grupoId) ? _grupoId : null,
-                            decoration: InputDecoration(labelText: 'Grupo de permissão', errorText: _erros['grupo_id']),
-                            items: [for (final g in _grupos) DropdownMenuItem(value: g.id, child: Text(g.ativo ? g.nome : '${g.nome} (inativo)'))],
+                            decoration: InputDecoration(labelText: l10n.adminGrupoPermissao, errorText: _erros['grupo_id']),
+                            items: [for (final g in _grupos) DropdownMenuItem(value: g.id, child: Text(g.ativo ? g.nome : l10n.adminGrupoInativo(g.nome)))],
                             onChanged: (v) => setState(() => _grupoId = v),
                           ),
-                          SwitchListTile(contentPadding: EdgeInsets.zero, title: const Text('Ativo'), subtitle: const Text('Usuário inativo não consegue entrar.'), value: _ativo, onChanged: (v) => setState(() => _ativo = v)),
+                          SwitchListTile(contentPadding: EdgeInsets.zero, title: Text(l10n.commonAtivo), subtitle: Text(l10n.adminAtivoDesc), value: _ativo, onChanged: (v) => setState(() => _ativo = v)),
                           ListTile(
                             contentPadding: EdgeInsets.zero,
                             leading: const Icon(Icons.event_busy_outlined),
-                            title: const Text('Acesso expira em'),
-                            subtitle: Text(_expiracao == null ? 'Não expira' : Fmt.date(_expiracao), style: _erros['data_expiracao'] == null ? null : TextStyle(color: context.colors.error)),
-                            trailing: _expiracao == null ? const Icon(Icons.edit_calendar_outlined) : IconButton(tooltip: 'Não expira', icon: const Icon(Icons.close_rounded), onPressed: () => setState(() => _expiracao = null)),
+                            title: Text(l10n.adminAcessoExpira),
+                            subtitle: Text(_expiracao == null ? l10n.adminNaoExpira : Fmt.date(_expiracao), style: _erros['data_expiracao'] == null ? null : TextStyle(color: context.colors.error)),
+                            trailing: _expiracao == null ? const Icon(Icons.edit_calendar_outlined) : IconButton(tooltip: l10n.adminNaoExpira, icon: const Icon(Icons.close_rounded), onPressed: () => setState(() => _expiracao = null)),
                             onTap: () async {
                               final d = await showDatePicker(context: context, firstDate: DateTime.now(), lastDate: DateTime(2100), initialDate: _expiracao ?? DateTime.now().add(const Duration(days: 30)));
                               if (d != null) setState(() => _expiracao = d);
                             },
                           ),
-                          const SectionHeader('Endereço'),
+                          SectionHeader(l10n.commonEndereco),
                           CamposDeEndereco(endereco: _endereco, erros: _erros),
                         ],
                       ),
                     ),
                   ],
-                ),
+              ),
     );
   }
 }

@@ -6,6 +6,7 @@ import '../../core/network/api_exception.dart';
 import '../../core/widgets/ui.dart';
 import '../../data/models/conta.dart';
 import '../../data/repositories/admin_repository.dart';
+import '../../l10n/app_localizations.dart';
 import 'comum.dart';
 
 class EmitentePage extends StatefulWidget {
@@ -77,7 +78,7 @@ class _EmitentePageState extends State<EmitentePage> {
         'endereco': _endereco.valores,
       });
       if (!mounted) return;
-      Toast.success(context, 'Dados da empresa salvos.');
+      Toast.success(context, AppLocalizations.of(context).adminDadosSalvos);
       Navigator.pop(context, true);
     } on ApiException catch (e) {
       if (mounted) setState(() => _erros = e.erros);
@@ -92,15 +93,16 @@ class _EmitentePageState extends State<EmitentePage> {
     if (arquivo == null || !mounted) return;
     final bytes = await arquivo.readAsBytes();
     if (!mounted) return;
-    if (await runAction(context, () => context.read<AdminRepository>().trocarLogo(bytes, arquivo.name), success: 'Logo alterado.')) await _carregar();
+    if (await runAction(context, () => context.read<AdminRepository>().trocarLogo(bytes, arquivo.name), success: AppLocalizations.of(context).adminLogoAlterado)) await _carregar();
   }
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final e = _emitente;
     return Scaffold(
-      appBar: AppBar(title: const Text('Dados da empresa')),
-      bottomNavigationBar: e == null ? null : BottomActionBar(child: LoadingButton(label: 'Salvar', icon: Icons.check_rounded, loading: _salvando, onPressed: _salvar)),
+      appBar: AppBar(title: Text(l10n.adminDadosEmpresa)),
+      bottomNavigationBar: e == null ? null : BottomActionBar(child: LoadingButton(label: l10n.actionSalvar, icon: Icons.check_rounded, loading: _salvando, onPressed: _salvar)),
       body: _erroAoCarregar != null
           ? ErrorView(error: _erroAoCarregar!, onRetry: _carregar)
           : e == null
@@ -123,23 +125,23 @@ class _EmitentePageState extends State<EmitentePage> {
                                       : Image.network(e.logoUrl, width: 64, height: 64, fit: BoxFit.contain, errorBuilder: (_, _, _) => const IconBadge(Icons.storefront_outlined, color: AppColors.accent, size: 64)),
                                 ),
                                 const SizedBox(width: Gaps.md),
-                                Expanded(child: Text('O logo sai nas OS, vendas e recibos impressos.', style: context.text.bodySmall)),
-                                TextButton(onPressed: _trocarLogo, child: const Text('Trocar')),
+                                Expanded(child: Text(l10n.adminLogoHint, style: context.text.bodySmall)),
+                                TextButton(onPressed: _trocarLogo, child: Text(l10n.adminTrocar)),
                               ],
                             ),
                           ),
                           const SizedBox(height: Gaps.lg),
-                          campoDeTexto(_nome, 'Razão social ou nome', _erros, 'nome'),
+                          campoDeTexto(_nome, l10n.adminRazaoSocial, _erros, 'nome'),
                           Row(
                             children: [
-                              Expanded(child: campoDeTexto(_cnpj, 'CNPJ ou CPF', _erros, 'cnpj', teclado: TextInputType.number)),
+                              Expanded(child: campoDeTexto(_cnpj, l10n.adminCnpjCpf, _erros, 'cnpj', teclado: TextInputType.number)),
                               const SizedBox(width: Gaps.md),
-                              Expanded(child: campoDeTexto(_ie, 'Inscrição estadual', _erros, 'ie')),
+                              Expanded(child: campoDeTexto(_ie, l10n.adminInscricaoEstadual, _erros, 'ie')),
                             ],
                           ),
-                          campoDeTexto(_telefone, 'Telefone', _erros, 'telefone', teclado: TextInputType.phone),
-                          campoDeTexto(_email, 'E-mail', _erros, 'email', teclado: TextInputType.emailAddress),
-                          const SectionHeader('Endereço'),
+                          campoDeTexto(_telefone, l10n.commonTelefone, _erros, 'telefone', teclado: TextInputType.phone),
+                          campoDeTexto(_email, l10n.commonEmail, _erros, 'email', teclado: TextInputType.emailAddress),
+                          SectionHeader(l10n.commonEndereco),
                           CamposDeEndereco(endereco: _endereco, erros: _erros),
                         ],
                       ),

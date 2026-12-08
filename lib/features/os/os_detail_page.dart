@@ -9,6 +9,7 @@ import '../../data/models/ordem_servico.dart';
 import '../../data/repositories/os_repository.dart';
 import '../clientes/cliente_detail_page.dart';
 import '../cobrancas/cobrancas_page.dart';
+import '../../l10n/app_localizations.dart';
 import 'os_form_page.dart';
 import 'widgets/os_acoes.dart';
 import 'widgets/os_anexos_tab.dart';
@@ -55,7 +56,7 @@ class _OsDetailPageState extends State<OsDetailPage> {
     final ok = await runAction(
       context,
       () => context.read<OsRepository>().mudarStatus(os.id, s),
-      success: 'Status alterado para "$s".',
+      success: AppLocalizations.of(context).osStatusAlterado(s),
     );
     if (ok) await _reload();
   }
@@ -71,7 +72,7 @@ class _OsDetailPageState extends State<OsDetailPage> {
     final ok = await runAction(
       context,
       () => context.read<OsRepository>().aplicarDesconto(os.id, desconto: r.$1, tipo: r.$2),
-      success: 'Desconto aplicado.',
+      success: AppLocalizations.of(context).osDescontoAplicado,
     );
     if (ok) await _reload();
   }
@@ -80,17 +81,17 @@ class _OsDetailPageState extends State<OsDetailPage> {
     final repo = context.read<OsRepository>();
     switch (acao) {
       case 'pix':
-        await showPixSheet(context, carregar: () => repo.pix(os.id), titulo: 'PIX da OS #${os.id}');
+        await showPixSheet(context, carregar: () => repo.pix(os.id), titulo: AppLocalizations.of(context).osPixTitulo(os.id));
       case 'email':
-        await runAction(context, () => repo.enviarEmail(os.id), success: 'E-mail na fila de envio.');
+        await runAction(context, () => repo.enviarEmail(os.id), success: AppLocalizations.of(context).emailEnviadoNaFila);
       case 'faturar':
         final faturou = await showFaturarSheet(
           context,
-          titulo: 'Faturar OS #${os.id}',
-          descricao: 'Fatura da OS #${os.id}',
+          titulo: AppLocalizations.of(context).osFaturarTitulo(os.id),
+          descricao: AppLocalizations.of(context).osFaturaDesc(os.id),
           total: os.total,
           faturar: (f) => repo.faturar(os.id, f),
-          sucesso: 'OS faturada. A receita foi lançada no financeiro.',
+          sucesso: AppLocalizations.of(context).osFaturadaMsg,
         );
         if (faturou) await _reload();
       case 'cobranca':
@@ -103,52 +104,54 @@ class _OsDetailPageState extends State<OsDetailPage> {
   Future<void> _delete(OrdemServico os) async {
     final ok = await confirmDialog(
       context,
-      title: 'Excluir OS #${os.id}?',
-      message: 'A ordem de serviço e todos os seus itens serão removidos permanentemente.',
-      confirmLabel: 'Excluir',
+      title: AppLocalizations.of(context).dialogExcluirOs(os.id),
+      message: AppLocalizations.of(context).osExcluirMsg,
+      confirmLabel: AppLocalizations.of(context).actionExcluir,
       destructive: true,
     );
     if (!ok || !mounted) return;
-    final done = await runAction(context, () => context.read<OsRepository>().delete(os.id), success: 'OS excluída.');
+    final done = await runAction(context, () => context.read<OsRepository>().delete(os.id), success: AppLocalizations.of(context).osExcluida);
     if (done && mounted) Navigator.pop(context, true);
   }
 
   void _share(OrdemServico os) {
+    final l10n = AppLocalizations.of(context);
     final b = StringBuffer()
-      ..writeln('*Ordem de Serviço #${os.id}*')
-      ..writeln('Status: ${os.status}')
-      ..writeln('Cliente: ${os.nomeCliente}')
-      ..writeln('Período: ${Fmt.date(os.dataInicial)} a ${Fmt.date(os.dataFinal)}');
+      ..writeln(l10n.osShareTitulo(os.id))
+      ..writeln(l10n.osShareStatus(os.status))
+      ..writeln(l10n.osShareCliente(os.nomeCliente))
+      ..writeln(l10n.osSharePeriodo(Fmt.date(os.dataInicial), Fmt.date(os.dataFinal)));
     final desc = Fmt.plain(os.descricaoProduto);
-    if (desc.isNotEmpty) b.writeln('Equipamento: $desc');
+    if (desc.isNotEmpty) b.writeln(l10n.osShareEquipamento(desc));
     final def = Fmt.plain(os.defeito);
-    if (def.isNotEmpty) b.writeln('Defeito: $def');
+    if (def.isNotEmpty) b.writeln(l10n.osShareDefeito(def));
     if (os.produtos.isNotEmpty) {
-      b.writeln('\n*Produtos*');
+      b.writeln('\n*${l10n.osShareProdutos}*');
       for (final p in os.produtos) {
-        b.writeln('• ${Fmt.number(p.quantidade)}× ${p.nome} — ${Fmt.money(p.subTotal)}');
+        b.writeln(l10n.osShareItem(Fmt.number(p.quantidade), p.nome, Fmt.money(p.subTotal)));
       }
     }
     if (os.servicos.isNotEmpty) {
-      b.writeln('\n*Serviços*');
+      b.writeln('\n*${l10n.osShareServicos}*');
       for (final s in os.servicos) {
-        b.writeln('• ${Fmt.number(s.quantidade)}× ${s.nome} — ${Fmt.money(s.subTotal)}');
+        b.writeln(l10n.osShareItem(Fmt.number(s.quantidade), s.nome, Fmt.money(s.subTotal)));
       }
     }
-    if (os.temDesconto) b.writeln('\nDesconto: -${Fmt.money(os.valorDoDesconto)}');
-    b.writeln('\n*Total: ${Fmt.money(os.total)}*');
-    SharePlus.instance.share(ShareParams(text: b.toString(), subject: 'OS #${os.id}'));
+    if (os.temDesconto) b.writeln(l10n.osShareDesconto(Fmt.money(os.valorDoDesconto)));
+    b.writeln(l10n.osShareTotal(Fmt.money(os.total)));
+    SharePlus.instance.share(ShareParams(text: b.toString(), subject: l10n.osNumeroOs(os.id)));
   }
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final os = _os;
     final perms = context.watch<AuthState>().permissions;
     final canEdit = perms.canEdit('Os') && (os?.editavel ?? true);
 
     if (os == null) {
       return Scaffold(
-        appBar: AppBar(title: Text('OS #${widget.osId}')),
+        appBar: AppBar(title: Text(l10n.osNumeroOs(widget.osId))),
         body: _error != null ? ErrorView(error: _error!, onRetry: _reload) : const SkeletonList(count: 5),
       );
     }
@@ -157,26 +160,26 @@ class _OsDetailPageState extends State<OsDetailPage> {
       length: 5,
       child: Scaffold(
         appBar: AppBar(
-          title: Text('OS #${os.id}'),
+          title: Text(l10n.osNumeroOs(os.id)),
           actions: [
-            IconButton(tooltip: 'Compartilhar', icon: const Icon(Icons.ios_share_rounded), onPressed: () => _share(os)),
-            if (canEdit) IconButton(tooltip: 'Editar', icon: const Icon(Icons.edit_outlined), onPressed: () => _edit(os)),
+            IconButton(tooltip: l10n.actionCompartilhar, icon: const Icon(Icons.ios_share_rounded), onPressed: () => _share(os)),
+            if (canEdit) IconButton(tooltip: l10n.actionEditar, icon: const Icon(Icons.edit_outlined), onPressed: () => _edit(os)),
             PopupMenuButton<String>(
               onSelected: (acao) => _acao(acao, os),
               itemBuilder: (_) => [
-                const PopupMenuItem(value: 'pix', child: ListTile(leading: Icon(Icons.qr_code_2_rounded), title: Text('Cobrar com PIX'), contentPadding: EdgeInsets.zero)),
+                PopupMenuItem(value: 'pix', child: ListTile(leading: const Icon(Icons.qr_code_2_rounded), title: Text(l10n.cobrancaCobrarPix), contentPadding: EdgeInsets.zero)),
                 if (perms.canEdit('Os'))
-                  const PopupMenuItem(value: 'email', child: ListTile(leading: Icon(Icons.mail_outline_rounded), title: Text('Enviar por e-mail'), contentPadding: EdgeInsets.zero)),
+                  PopupMenuItem(value: 'email', child: ListTile(leading: const Icon(Icons.mail_outline_rounded), title: Text(l10n.cobrancaEnviarEmail), contentPadding: EdgeInsets.zero)),
                 if (canEdit && !os.faturado && os.status != 'Cancelado')
-                  const PopupMenuItem(value: 'faturar', child: ListTile(leading: Icon(Icons.receipt_long_rounded), title: Text('Faturar'), contentPadding: EdgeInsets.zero)),
+                  PopupMenuItem(value: 'faturar', child: ListTile(leading: const Icon(Icons.receipt_long_rounded), title: Text(l10n.vendaFaturar), contentPadding: EdgeInsets.zero)),
                 if (os.cobrancaId == null && os.total > 0 && perms.canAdd('Cobranca'))
-                  const PopupMenuItem(value: 'cobranca', child: ListTile(leading: Icon(Icons.request_quote_outlined), title: Text('Gerar cobrança'), contentPadding: EdgeInsets.zero)),
+                  PopupMenuItem(value: 'cobranca', child: ListTile(leading: const Icon(Icons.request_quote_outlined), title: Text(l10n.cobrancaGerar), contentPadding: EdgeInsets.zero)),
                 if (perms.canDelete('Os'))
-                  const PopupMenuItem(
+                  PopupMenuItem(
                     value: 'delete',
                     child: ListTile(
-                      leading: Icon(Icons.delete_outline_rounded, color: AppColors.danger),
-                      title: Text('Excluir OS'),
+                      leading: const Icon(Icons.delete_outline_rounded, color: AppColors.danger),
+                      title: Text(l10n.osExcluirOsMenu),
                       contentPadding: EdgeInsets.zero,
                     ),
                   ),
@@ -203,11 +206,11 @@ class _OsDetailPageState extends State<OsDetailPage> {
                 tabs: TabBar(
                   isScrollable: true,
                   tabs: [
-                    const Tab(text: 'Resumo'),
-                    Tab(text: 'Produtos · ${os.produtos.length}'),
-                    Tab(text: 'Serviços · ${os.servicos.length}'),
-                    Tab(text: 'Anexos · ${os.anexos.length}'),
-                    Tab(text: 'Notas · ${os.anotacoes.length}'),
+                    Tab(text: l10n.osTabResumo),
+                    Tab(text: l10n.osTabProdutos(os.produtos.length)),
+                    Tab(text: l10n.osTabServicos(os.servicos.length)),
+                    Tab(text: l10n.osAnexosContagem(os.anexos.length)),
+                    Tab(text: l10n.osNotasContagem(os.anotacoes.length)),
                   ],
                 ),
               ),
@@ -243,6 +246,7 @@ class _Header extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return Padding(
       padding: const EdgeInsets.fromLTRB(Gaps.lg, Gaps.xs, Gaps.lg, Gaps.md),
       child: AppCard(
@@ -264,8 +268,7 @@ class _Header extends StatelessWidget {
                   ),
                 ),
                 const Spacer(),
-                if (os.faturado)
-                  const StatusChip('Faturado', dense: true),
+                if (os.faturado) StatusChip(l10n.osStatusFaturado, dense: true),
               ],
             ),
             const SizedBox(height: Gaps.lg),
@@ -283,19 +286,19 @@ class _Header extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(os.nomeCliente, style: context.text.titleMedium, maxLines: 1, overflow: TextOverflow.ellipsis),
-                        Text(os.phone.isEmpty ? 'Sem telefone' : os.phone, style: context.text.bodySmall),
+                        Text(os.phone.isEmpty ? l10n.osSemTelefone : os.phone, style: context.text.bodySmall),
                       ],
                     ),
                   ),
                   if (os.phone.isNotEmpty) ...[
                     IconButton.filledTonal(
-                      tooltip: 'Ligar',
+                      tooltip: l10n.acaoLigar,
                       icon: const Icon(Icons.call_outlined, size: 20),
                       onPressed: () => Launch.phone(os.phone),
                     ),
                     const SizedBox(width: 4),
                     IconButton.filled(
-                      tooltip: 'WhatsApp',
+                      tooltip: l10n.commonWhatsapp,
                       style: IconButton.styleFrom(backgroundColor: const Color(0xFF25D366), foregroundColor: Colors.white),
                       icon: const Icon(Icons.chat_rounded, size: 20),
                       onPressed: () => abrirWhatsAppDaOs(context, os),
@@ -309,13 +312,13 @@ class _Header extends StatelessWidget {
             const SizedBox(height: Gaps.md),
             Row(
               children: [
-                Expanded(child: _Meta(label: 'Entrada', value: Fmt.date(os.dataInicial))),
-                Expanded(child: _Meta(label: 'Previsão', value: Fmt.date(os.dataFinal))),
+                Expanded(child: _Meta(label: l10n.commonEntrada, value: Fmt.date(os.dataInicial))),
+                Expanded(child: _Meta(label: l10n.commonPrevisao, value: Fmt.date(os.dataFinal))),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.end,
                     children: [
-                      Text('Total', style: context.text.bodySmall),
+                      Text(l10n.vendaTotal, style: context.text.bodySmall),
                       const SizedBox(height: 2),
                       Text(Fmt.money(os.total), style: context.text.titleLarge?.copyWith(color: AppColors.accent)),
                     ],
@@ -329,7 +332,7 @@ class _Header extends StatelessWidget {
                 children: [
                   Icon(Icons.engineering_outlined, size: 16, color: context.tokens.muted),
                   const SizedBox(width: 6),
-                  Text('Responsável: ${os.responsavel}', style: context.text.bodySmall),
+                  Text(l10n.osResponsavel(os.responsavel), style: context.text.bodySmall),
                 ],
               ),
             ],
@@ -366,6 +369,7 @@ class _ResumoTab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return ListView(
       padding: Gaps.pageOf(context),
       children: [
@@ -373,21 +377,21 @@ class _ResumoTab extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              TextBlock(title: 'Equipamento', text: os.descricaoProduto, icon: Icons.devices_other_outlined),
+              TextBlock(title: l10n.commonEquipamento, text: os.descricaoProduto, icon: Icons.devices_other_outlined),
               const Padding(padding: EdgeInsets.symmetric(vertical: Gaps.lg), child: Divider()),
-              TextBlock(title: 'Defeito relatado', text: os.defeito, icon: Icons.report_problem_outlined),
+              TextBlock(title: l10n.osDefeitoRelatado, text: os.defeito, icon: Icons.report_problem_outlined),
               const Padding(padding: EdgeInsets.symmetric(vertical: Gaps.lg), child: Divider()),
-              TextBlock(title: 'Laudo técnico', text: os.laudoTecnico, icon: Icons.fact_check_outlined),
+              TextBlock(title: l10n.osLaudoTecnico, text: os.laudoTecnico, icon: Icons.fact_check_outlined),
               const Padding(padding: EdgeInsets.symmetric(vertical: Gaps.lg), child: Divider()),
-              TextBlock(title: 'Observações', text: os.observacoes, icon: Icons.notes_rounded),
+              TextBlock(title: l10n.finObservacoes, text: os.observacoes, icon: Icons.notes_rounded),
               if (os.garantia.isNotEmpty) ...[
                 const Padding(padding: EdgeInsets.symmetric(vertical: Gaps.lg), child: Divider()),
                 TextBlock(
-                  title: 'Garantia',
+                  title: l10n.osGarantiaTitulo,
                   text: [
-                    '${os.garantia} dias',
-                    if (os.garantiaAte != null) 'até ${Fmt.date(os.garantiaAte)}',
-                    if (os.termoGarantia.isNotEmpty) 'termo: ${os.termoGarantia}',
+                    l10n.osGarantiaDias(os.garantia),
+                    if (os.garantiaAte != null) l10n.osGarantiaAte(Fmt.date(os.garantiaAte)),
+                    if (os.termoGarantia.isNotEmpty) l10n.osGarantiaTermo(os.termoGarantia),
                   ].join(' · '),
                   icon: Icons.verified_user_outlined,
                 ),
@@ -395,24 +399,24 @@ class _ResumoTab extends StatelessWidget {
             ],
           ),
         ),
-        const SectionHeader('Valores'),
+        SectionHeader(l10n.osValores),
         AppCard(
           child: Column(
             children: [
-              _line(context, 'Produtos', Fmt.money(os.totalProdutos)),
-              _line(context, 'Serviços', Fmt.money(os.totalServicos)),
-              if (os.descontoItens > 0) _line(context, 'Descontos nos itens (já incluídos)', Fmt.money(os.descontoItens), color: AppColors.success),
+              _line(context, l10n.vendaProdutos, Fmt.money(os.totalProdutos)),
+              _line(context, l10n.produtoServicos, Fmt.money(os.totalServicos)),
+              if (os.descontoItens > 0) _line(context, l10n.osDescontosItens, Fmt.money(os.descontoItens), color: AppColors.success),
               if (os.temDesconto)
                 _line(
                   context,
-                  os.tipoDesconto == 'porcento' ? 'Desconto (${Fmt.number(os.desconto)}%)' : 'Desconto',
+                  os.tipoDesconto == 'porcento' ? l10n.osDescontoPorcento('${Fmt.number(os.desconto)}%') : l10n.vendaDesconto,
                   '- ${Fmt.money(os.valorDoDesconto)}',
                   color: AppColors.success,
                 ),
               const Padding(padding: EdgeInsets.symmetric(vertical: Gaps.sm), child: Divider()),
               Row(
                 children: [
-                  Text('Total', style: context.text.titleMedium),
+                  Text(l10n.vendaTotal, style: context.text.titleMedium),
                   const Spacer(),
                   Text(Fmt.money(os.total), style: context.text.headlineSmall),
                 ],
@@ -424,7 +428,7 @@ class _ResumoTab extends StatelessWidget {
                   child: OutlinedButton.icon(
                     onPressed: onDesconto,
                     icon: const Icon(Icons.local_offer_outlined),
-                    label: Text(os.temDesconto ? 'Alterar desconto' : 'Aplicar desconto'),
+                    label: Text(os.temDesconto ? l10n.osAlterarDesconto : l10n.osAplicarDesconto),
                   ),
                 ),
               ],
@@ -434,10 +438,10 @@ class _ResumoTab extends StatelessWidget {
         if (!os.editavel)
           Padding(
             padding: const EdgeInsets.only(top: Gaps.md),
-            child: Text('Esta OS está faturada ou cancelada e não pode mais ser alterada.', style: context.text.bodySmall?.copyWith(color: context.tokens.muted)),
+            child: Text(l10n.osSomenteLeitura, style: context.text.bodySmall?.copyWith(color: context.tokens.muted)),
           ),
         if (os.historico.isNotEmpty) ...[
-          const SectionHeader('Histórico de status'),
+          SectionHeader(l10n.osHistoricoStatus),
           AppCard(
             child: Column(
               children: [

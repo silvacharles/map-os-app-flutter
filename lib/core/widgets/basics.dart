@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../l10n/app_localizations.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import '../utils/formatters.dart';
@@ -210,7 +211,7 @@ class InfoRow extends StatelessWidget {
                   Text(label, style: context.text.bodySmall),
                   const SizedBox(height: 2),
                   Text(
-                    empty ? 'Não informado' : value,
+                    empty ? AppLocalizations.of(context).commonNaoInformado : value,
                     style: context.text.bodyLarge?.copyWith(
                       color: empty ? context.tokens.muted : null,
                       fontStyle: empty ? FontStyle.italic : null,
@@ -252,7 +253,7 @@ class TextBlock extends StatelessWidget {
         ),
         const SizedBox(height: Gaps.sm),
         Text(
-          content.isEmpty ? 'Nada registrado.' : content,
+          content.isEmpty ? AppLocalizations.of(context).commonNadaRegistrado : content,
           style: context.text.bodyMedium?.copyWith(
             color: content.isEmpty ? context.tokens.muted : null,
             height: 1.45,

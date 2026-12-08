@@ -3,6 +3,7 @@ import 'dart:convert';
 
 import 'package:http/http.dart' as http;
 
+import '../../l10n/app_localizations.dart';
 import '../config/app_config.dart';
 
 /// Onde o MAP-OS do usuário roda. Define o protocolo usado.
@@ -32,11 +33,11 @@ class ProbeResult {
   final Duration? elapsed;
   final List<String> tips;
 
-  factory ProbeResult.success(String url, Duration elapsed) => ProbeResult._(
+  factory ProbeResult.success(String url, Duration elapsed, AppLocalizations l10n) => ProbeResult._(
         ok: true,
         url: url,
-        title: 'Conexão estabelecida!',
-        message: 'Encontramos a API do MAP-OS em ${elapsed.inMilliseconds} ms.',
+        title: l10n.probeConexaoOkTitulo,
+        message: l10n.probeConexaoOkMsg(elapsed.inMilliseconds),
         elapsed: elapsed,
       );
 
@@ -62,26 +63,26 @@ abstract final class ServerProbe {
   }
 
   /// Valida o formato antes de testar. Retorna a mensagem de erro ou null.
-  static String? validate(String input, ServerMode mode) {
+  static String? validate(String input, ServerMode mode, AppLocalizations l10n) {
     final url = buildUrl(input, mode);
-    if (url.isEmpty) return 'Informe o endereço do servidor.';
+    if (url.isEmpty) return l10n.probeInformeEndereco;
     final uri = Uri.tryParse(url);
     if (uri == null || uri.host.isEmpty || url.contains(' ')) {
-      return 'Endereço inválido. Ex.: ${mode == ServerMode.local ? '192.168.0.10/mapos' : 'minhaempresa.com.br/mapos'}';
+      return l10n.probeEnderecoInvalido(mode == ServerMode.local ? '192.168.0.10/mapos' : 'minhaempresa.com.br/mapos');
     }
     return null;
   }
 
   /// Aviso para quem digita "localhost" no celular.
-  static String? localhostWarning(String input, ServerMode mode) {
+  static String? localhostWarning(String input, ServerMode mode, AppLocalizations l10n) {
     final host = Uri.tryParse(buildUrl(input, mode))?.host ?? '';
     if (host == 'localhost' || host.startsWith('127.')) {
-      return 'No celular, "localhost" é o próprio celular. Use o IP do computador que roda o MAP-OS (ex.: 192.168.0.10).';
+      return l10n.probeLocalhostAviso;
     }
     return null;
   }
 
-  static Future<ProbeResult> test(String baseUrl, {http.Client? client}) async {
+  static Future<ProbeResult> test(String baseUrl, {http.Client? client, required AppLocalizations l10n}) async {
     final c = client ?? http.Client();
     final local = baseUrl.startsWith('http://');
     final sw = Stopwatch()..start();
@@ -91,21 +92,21 @@ abstract final class ServerProbe {
       if (res.statusCode == 404 && !_ehApiV2(res) && await _temApiV1(c, baseUrl)) {
         return ProbeResult.fail(
           baseUrl,
-          'MAP-OS desatualizado',
-          'Este servidor ainda usa a API antiga (v1). Este app precisa da API v2.',
-          const ['Peça ao administrador para atualizar o MAP-OS para a versão mais recente.'],
+          l10n.probeDesatualizadoTitulo,
+          l10n.probeDesatualizadoMsg,
+          [l10n.probeDesatualizadoDica],
         );
       }
-      return _classify(baseUrl, res, sw.elapsed);
+      return _classify(baseUrl, res, sw.elapsed, l10n);
     } on TimeoutException {
       return ProbeResult.fail(
         baseUrl,
-        'O servidor não respondeu',
-        'Esperamos ${timeout.inSeconds}s e não tivemos resposta.',
-        local ? _localTips : _hostedTips,
+        l10n.probeNaoRespondeuTitulo,
+        l10n.probeNaoRespondeuMsg(timeout.inSeconds),
+        local ? _localTips(l10n) : _hostedTips(l10n),
       );
     } catch (e) {
-      return _classifyError(baseUrl, e.toString(), local);
+      return _classifyError(baseUrl, e.toString(), local, l10n);
     } finally {
       if (client == null) c.close();
     }
@@ -139,7 +140,7 @@ abstract final class ServerProbe {
     }
   }
 
-  static ProbeResult _classify(String url, http.Response res, Duration elapsed) {
+  static ProbeResult _classify(String url, http.Response res, Duration elapsed, AppLocalizations l10n) {
     final code = res.statusCode;
 
     // Redirecionamento (POST não segue automaticamente).
@@ -148,16 +149,16 @@ abstract final class ServerProbe {
       if (url.startsWith('http://') && location.startsWith('https://')) {
         return ProbeResult.fail(
           url,
-          'Esse servidor usa HTTPS',
-          'O servidor redirecionou para uma conexão segura.',
-          const ['Volte e escolha a opção "Hospedado (HTTPS)".'],
+          l10n.probeUsaHttpsTitulo,
+          l10n.probeUsaHttpsMsg,
+          [l10n.probeUsaHttpsDica],
         );
       }
       return ProbeResult.fail(
         url,
-        'O servidor redirecionou a requisição',
-        location.isEmpty ? 'Recebemos um redirecionamento (HTTP $code).' : 'Redirecionado para: $location',
-        const ['Use o endereço final do MAP-OS, exatamente como aparece no navegador.'],
+        l10n.probeRedirecionouTitulo,
+        location.isEmpty ? l10n.probeRedirecionouMsgVazio(code) : l10n.probeRedirecionouMsgPara(location),
+        [l10n.probeRedirecionouDica],
       );
     }
 
@@ -165,24 +166,22 @@ abstract final class ServerProbe {
     if (body != null && (body['type'] ?? '').toString().startsWith('urn:mapos:erro')) {
       switch (body['codigo']) {
         case 'chave_insegura':
-          return ProbeResult.fail(url, 'API sem chave configurada', 'Encontramos o MAP-OS, mas a chave dos tokens da API não foi configurada.',
-              const ['Peça ao administrador para gerar a chave em Configurações › API.']);
+          return ProbeResult.fail(url, l10n.probeSemChaveTitulo, l10n.probeSemChaveMsg, [l10n.probeSemChaveDica]);
         case 'banco_desatualizado':
-          return ProbeResult.fail(url, 'Banco de dados desatualizado', 'Encontramos o MAP-OS, mas o banco de dados precisa ser atualizado.',
-              const ['Peça ao administrador para abrir o painel e atualizar o banco de dados.']);
+          return ProbeResult.fail(url, l10n.probeBancoTitulo, l10n.probeBancoMsg, [l10n.probeBancoDica]);
       }
-      return ProbeResult.success(url, elapsed);
+      return ProbeResult.success(url, elapsed, l10n);
     }
 
     if (code == 404) {
       return ProbeResult.fail(
         url,
-        'API do MAP-OS não encontrada',
-        'O servidor respondeu, mas não existe um MAP-OS nesse caminho.',
-        const [
-          'Confira se o caminho está completo (ex.: dominio.com.br/mapos).',
-          'Abra o endereço no navegador: deve aparecer a tela de login do MAP-OS.',
-          'Verifique se a API está ativada (Configurações › API) e se o MAP-OS está atualizado.',
+        l10n.probeApiNaoEncontradaTitulo,
+        l10n.probeApiNaoEncontradaMsg,
+        [
+          l10n.probeApiNaoEncontradaDica1,
+          l10n.probeApiNaoEncontradaDica2,
+          l10n.probeApiNaoEncontradaDica3,
         ],
       );
     }
@@ -190,34 +189,34 @@ abstract final class ServerProbe {
     if (code >= 500) {
       return ProbeResult.fail(
         url,
-        'Erro no servidor (HTTP $code)',
-        'O servidor foi encontrado, mas falhou ao processar a requisição.',
-        const ['Verifique os logs do servidor ou tente novamente em instantes.'],
+        l10n.probeErroServidorTitulo(code),
+        l10n.probeErroServidorMsg,
+        [l10n.probeErroServidorDica],
       );
     }
 
     return ProbeResult.fail(
       url,
-      'Isso não parece um MAP-OS',
-      'O servidor respondeu (HTTP $code), mas não com a API do MAP-OS.',
-      const [
-        'Confira se o endereço aponta para a pasta do MAP-OS.',
-        'Abra o endereço no navegador: deve aparecer a tela de login do MAP-OS.',
+      l10n.probeNaoPareceMaposTitulo,
+      l10n.probeNaoPareceMaposMsg(code),
+      [
+        l10n.probeNaoPareceMaposDica1,
+        l10n.probeNaoPareceMaposDica2,
       ],
     );
   }
 
-  static ProbeResult _classifyError(String url, String error, bool local) {
+  static ProbeResult _classifyError(String url, String error, bool local, AppLocalizations l10n) {
     final e = error.toLowerCase();
 
     if (e.contains('handshake') || e.contains('certificate') || e.contains('wrong_version_number')) {
       return ProbeResult.fail(
         url,
-        'Problema com o certificado SSL',
-        'Não foi possível criar uma conexão segura (HTTPS) com o servidor.',
-        const [
-          'Se o servidor não tem certificado SSL, escolha "Local (HTTP)".',
-          'Se tem, verifique se o certificado está válido e não expirou.',
+        l10n.probeSslTitulo,
+        l10n.probeSslMsg,
+        [
+          l10n.probeSslDica1,
+          l10n.probeSslDica2,
         ],
       );
     }
@@ -225,11 +224,11 @@ abstract final class ServerProbe {
     if (e.contains('failed host lookup') || e.contains('no address associated')) {
       return ProbeResult.fail(
         url,
-        'Endereço não encontrado',
-        'Não conseguimos encontrar esse domínio.',
-        const [
-          'Confira se o endereço foi digitado corretamente.',
-          'Verifique se o celular está conectado à internet.',
+        l10n.probeDominioNaoEncontradoTitulo,
+        l10n.probeDominioNaoEncontradoMsg,
+        [
+          l10n.probeDominioDica1,
+          l10n.probeDominioDica2,
         ],
       );
     }
@@ -237,45 +236,45 @@ abstract final class ServerProbe {
     if (e.contains('connection refused')) {
       return ProbeResult.fail(
         url,
-        'Conexão recusada',
-        'O endereço existe, mas nada respondeu nessa porta.',
+        l10n.probeRecusadaTitulo,
+        l10n.probeRecusadaMsg,
         local
-            ? const [
-                'Verifique se o Apache/servidor web está rodando.',
-                'Se usa porta diferente de 80, informe-a (ex.: 192.168.0.10:8080/mapos).',
-                'Libere a porta no firewall do computador.',
+            ? [
+                l10n.probeRecusadaDicaLocal1,
+                l10n.probeRecusadaDicaLocal2,
+                l10n.probeRecusadaDicaLocal3,
               ]
-            : const ['Verifique se o servidor está no ar e a porta está correta.'],
+            : [l10n.probeRecusadaDicaHospedado],
       );
     }
 
     if (e.contains('xmlhttprequest') || e.contains('failed to fetch')) {
       return ProbeResult.fail(
         url,
-        'Acesso bloqueado pelo navegador',
-        'O navegador bloqueou a conexão com o servidor.',
-        const ['Verifique se o MAP-OS permite acesso externo (CORS) e usa HTTPS.'],
+        l10n.probeBloqueadoTitulo,
+        l10n.probeBloqueadoMsg,
+        [l10n.probeBloqueadoDica],
       );
     }
 
     return ProbeResult.fail(
       url,
-      'Não foi possível conectar',
-      'O servidor não pôde ser alcançado.',
-      local ? _localTips : _hostedTips,
+      l10n.probeFalhaGenericaTitulo,
+      l10n.probeFalhaGenericaMsg,
+      local ? _localTips(l10n) : _hostedTips(l10n),
     );
   }
 
-  static const _localTips = [
-    'O celular precisa estar na mesma rede Wi-Fi do servidor.',
-    'Use o IP do computador (ex.: 192.168.0.10), não "localhost".',
-    'Verifique se o firewall libera a porta do servidor web.',
-  ];
+  static List<String> _localTips(AppLocalizations l10n) => [
+        l10n.probeDicaLocal1,
+        l10n.probeDicaLocal2,
+        l10n.probeDicaLocal3,
+      ];
 
-  static const _hostedTips = [
-    'Verifique se o celular está conectado à internet.',
-    'Confira se o endereço está correto e o site está no ar.',
-  ];
+  static List<String> _hostedTips(AppLocalizations l10n) => [
+        l10n.probeDicaHospedado1,
+        l10n.probeDicaHospedado2,
+      ];
 
   static String _trimSlashes(String s) {
     var r = s;

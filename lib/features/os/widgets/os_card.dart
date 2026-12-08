@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../core/widgets/ui.dart';
 import '../../../data/models/ordem_servico.dart';
+import '../../../l10n/app_localizations.dart';
 import '../os_detail_page.dart';
 
 class OsCard extends StatelessWidget {
@@ -15,6 +16,7 @@ class OsCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final descricao = Fmt.plain(os.descricaoProduto).isNotEmpty ? Fmt.plain(os.descricaoProduto) : Fmt.plain(os.defeito);
     return AppCard(
       padding: const EdgeInsets.all(Gaps.lg),
@@ -28,7 +30,7 @@ class OsCard extends StatelessWidget {
           Row(
             children: [
               Text(
-                'OS #${os.id}',
+                l10n.osNumeroOs(os.id),
                 style: context.text.labelLarge?.copyWith(color: context.tokens.muted, letterSpacing: 0.2),
               ),
               const Spacer(),
@@ -37,7 +39,7 @@ class OsCard extends StatelessWidget {
           ),
           const SizedBox(height: Gaps.sm),
           Text(
-            os.nomeCliente.isEmpty ? 'Cliente não informado' : os.nomeCliente,
+            os.nomeCliente.isEmpty ? l10n.osClienteNaoInformado : os.nomeCliente,
             style: context.text.titleMedium,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,

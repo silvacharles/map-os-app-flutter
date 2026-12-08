@@ -5,6 +5,7 @@ import '../../app/app_state.dart';
 import '../../core/widgets/ui.dart';
 import '../../data/models/ordem_servico.dart';
 import '../../data/repositories/os_repository.dart';
+import '../../l10n/app_localizations.dart';
 import 'os_detail_page.dart';
 import 'os_form_page.dart';
 import 'widgets/os_card.dart';
@@ -47,14 +48,15 @@ class _OsListPageState extends State<OsListPage> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final canAdd = context.watch<AuthState>().permissions.canAdd('Os');
     return Scaffold(
-      appBar: AppBar(title: const Text('Ordens de serviço')),
+      appBar: AppBar(title: Text(l10n.osOrdensDeServico)),
       floatingActionButton: canAdd
           ? FloatingActionButton.extended(
               onPressed: _create,
               icon: const Icon(Icons.add_rounded),
-              label: const Text('Nova OS'),
+              label: Text(l10n.osNovaOs),
             )
           : null,
       body: PagedListView<OrdemServico>(
@@ -63,7 +65,7 @@ class _OsListPageState extends State<OsListPage> {
           children: [
             Padding(
               padding: const EdgeInsets.fromLTRB(Gaps.lg, 0, Gaps.lg, Gaps.sm),
-              child: ContentWidthScroll(child: SearchField(hint: 'Buscar por cliente ou nº', onChanged: _ctrl.setSearch)),
+              child: ContentWidthScroll(child: SearchField(hint: l10n.osBuscarPorNumero, onChanged: _ctrl.setSearch)),
             ),
             SizedBox(
               height: 44,
@@ -71,7 +73,7 @@ class _OsListPageState extends State<OsListPage> {
                 scrollDirection: Axis.horizontal,
                 padding: const EdgeInsets.symmetric(horizontal: Gaps.lg),
                 children: [
-                  _filter(null, 'Todas'),
+                  _filter(null, l10n.filtroTodas),
                   for (final s in StatusColors.all) _filter(s, s),
                 ],
               ),
@@ -81,9 +83,9 @@ class _OsListPageState extends State<OsListPage> {
         ),
         empty: (searching) => EmptyView(
           icon: Icons.assignment_outlined,
-          title: searching || _status != null ? 'Nenhuma OS encontrada' : 'Nenhuma OS cadastrada',
-          message: _status != null ? 'Não há ordens com status "$_status".' : null,
-          actionLabel: _status != null ? 'Limpar filtro' : null,
+          title: searching || _status != null ? l10n.osNenhumaEncontrada : l10n.osNenhumaCadastrada,
+          message: _status != null ? l10n.osNenhumaComStatus(_status!) : null,
+          actionLabel: _status != null ? l10n.osLimparFiltro : null,
           onAction: () => _setStatus(null),
         ),
         itemBuilder: (context, os) => OsCard(os: os, onChanged: _ctrl.refresh),

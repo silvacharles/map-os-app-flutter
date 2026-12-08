@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../../../core/widgets/ui.dart';
 import '../../../data/models/ordem_servico.dart';
 import '../../../data/repositories/os_repository.dart';
+import '../../../l10n/app_localizations.dart';
 
 class OsNotasTab extends StatefulWidget {
   const OsNotasTab({super.key, required this.os, required this.canEdit, required this.onChanged});
@@ -42,11 +43,12 @@ class _OsNotasTabState extends State<OsNotasTab> {
   }
 
   Future<void> _remove(Anotacao n) async {
+    final l10n = AppLocalizations.of(context);
     final ok = await confirmDialog(
       context,
-      title: 'Excluir anotação?',
-      message: 'Essa ação não pode ser desfeita.',
-      confirmLabel: 'Excluir',
+      title: l10n.dialogExcluirAnotacao,
+      message: l10n.commonAcaoIrreversivel,
+      confirmLabel: l10n.actionExcluir,
       destructive: true,
     );
     if (!ok || !mounted) return;
@@ -56,18 +58,19 @@ class _OsNotasTabState extends State<OsNotasTab> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final notas = widget.os.anotacoes.reversed.toList();
     return Column(
       children: [
         Expanded(
           child: notas.isEmpty
               ? ListView(
-                  children: const [
-                    SizedBox(height: Gaps.xl),
+                  children: [
+                    const SizedBox(height: Gaps.xl),
                     EmptyView(
                       icon: Icons.sticky_note_2_outlined,
-                      title: 'Nenhuma anotação',
-                      message: 'Registre o andamento do atendimento para a equipe.',
+                      title: l10n.emptyNenhumaAnotacao,
+                      message: l10n.osRegistrarAndamento,
                     ),
                   ],
                 )
@@ -106,7 +109,7 @@ class _OsNotasTabState extends State<OsNotasTab> {
                           ),
                           if (widget.canEdit)
                             IconButton(
-                              tooltip: 'Excluir',
+                              tooltip: l10n.actionExcluir,
                               visualDensity: VisualDensity.compact,
                               icon: Icon(Icons.close_rounded, size: 18, color: context.tokens.muted),
                               onPressed: () => _remove(n),
@@ -134,7 +137,7 @@ class _OsNotasTabState extends State<OsNotasTab> {
                       minLines: 1,
                       maxLines: 4,
                       textCapitalization: TextCapitalization.sentences,
-                      decoration: const InputDecoration(hintText: 'Escreva uma anotação...'),
+                      decoration: InputDecoration(hintText: l10n.osDescrevaAnotacao),
                     ),
                   ),
                   const SizedBox(width: Gaps.sm),
