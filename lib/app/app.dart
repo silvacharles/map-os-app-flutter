@@ -73,7 +73,7 @@ class _MaposAppState extends State<MaposApp> {
           theme: AppTheme.light(),
           darkTheme: AppTheme.dark(),
           themeMode: theme.mode,
-          supportedLocales: const [Locale('pt', 'BR'), Locale('en', 'US')],
+          supportedLocales: const [Locale('pt', 'BR'), Locale('en', 'US'), Locale('es'), Locale('ru', 'RU')],
           localizationsDelegates: const [
             AppLocalizations.delegate,
             GlobalMaterialLocalizations.delegate,

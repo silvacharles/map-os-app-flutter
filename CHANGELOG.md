@@ -8,7 +8,9 @@ e este projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR
 ## [Unreleased]
 
 ### Adicionado
-- Internacionalização (i18n) completa do app com suporte a **pt-BR** e **en-US** usando ARB + `flutter_localizations`
+- Internacionalização (i18n) completa do app com suporte a **pt-BR**, **en-US**, **es** e **ru-RU** usando ARB + `flutter_localizations`
+- Novo arquivo de traduções `lib/l10n/app_es.arb` com as 977 chaves traduzidas para espanhol e `Locale('es')` adicionado aos `supportedLocales`
+- Novo arquivo de traduções `lib/l10n/app_ru.arb` com as 977 chaves traduzidas para russo (plural ICU one/few/many/other) e `Locale('ru', 'RU')` adicionado aos `supportedLocales`
 - Novo arquivo de configuração `l10n.yaml` e `generate: true` no `pubspec.yaml`
 - Novos arquivos de traduções `lib/l10n/app_pt.arb` (template) e `lib/l10n/app_en.arb` com ~460 chaves cada, incluindo placeholders e regras de plural
 - Geração do `AppLocalizations` via `flutter gen-l10n`, com delegates configurados no `MaterialApp` (`app.dart`)
@@ -21,8 +23,8 @@ e este projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR
 
 ### Corrigido
 - Strings hardcoded em português agora são exibidas conforme o idioma suportado do dispositivo
-- Quebra de linha literal (`\n` visível) nos títulos do onboarding em português: o ARB usava `\\n` (escape duplo) em vez de `\n`
-- Idioma do app não acompanhava o idioma do dispositivo: removido o `locale` fixo em pt-BR no `MaterialApp`; o idioma agora é resolvido pelos `supportedLocales` (pt-BR, en-US) com fallback para pt-BR
+- Quebra de linha literal (`\n` visível) nos títulos do onboarding: o ARB usava `\\n` (escape duplo) em vez de `\n` nos arquivos pt e en (chave `onboardingComoUsarApp`)
+- Idioma do app não acompanhava o idioma do dispositivo: removido o `locale` fixo em pt-BR no `MaterialApp`; o idioma теперь é resolvido pelos `supportedLocales` (pt-BR, en-US, es, ru-RU) с fallback для pt-BR
 
 ## [v2.0.2] - 2025-06-09
 

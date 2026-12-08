@@ -327,7 +327,7 @@
   "onboardingTestarConexao": "Test connection",
   "onboardingTestarNovamente": "Test again",
   "onboardingFazerLogin": "Sign in",
-  "onboardingComoUsarApp": "How will you\\nuse the app?",
+  "onboardingComoUsarApp": "How will you\nuse the app?",
   "onboardingEscolhaTipoConta": "Choose the account type and confirm the server.",
   "onboardingTrocarDepois": "You can change it later via \"Change\" on the login screen.",
   "onboardingSouAssistenciaTexto": "Technician, attendant or administrator: manage work orders, customers, stock and finance.",

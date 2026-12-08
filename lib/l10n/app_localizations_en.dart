@@ -1047,7 +1047,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get onboardingFazerLogin => 'Sign in';
 
   @override
-  String get onboardingComoUsarApp => 'How will you\\nuse the app?';
+  String get onboardingComoUsarApp => 'How will you\nuse the app?';
 
   @override
   String get onboardingEscolhaTipoConta =>
