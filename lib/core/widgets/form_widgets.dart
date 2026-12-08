@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../l10n/app_localizations.dart';
 import '../theme/app_theme.dart';
 import '../utils/formatters.dart';
 
@@ -123,6 +124,7 @@ class DateField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return InkWell(
       borderRadius: BorderRadius.circular(Gaps.radiusSm),
       onTap: () async {
@@ -139,7 +141,7 @@ class DateField extends StatelessWidget {
           labelText: label,
           prefixIcon: const Icon(Icons.event_outlined),
         ),
-        child: Text(Fmt.date(value, empty: 'Selecionar')),
+        child: Text(Fmt.date(value, empty: l10n.commonSelecionar)),
       ),
     );
   }

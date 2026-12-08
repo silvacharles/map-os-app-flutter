@@ -482,7 +482,7 @@ class _CreditsState extends State<_Credits> {
           textAlign: TextAlign.center,
         ),
         const SizedBox(height: 2),
-        Text('© ${DateTime.now().year} · MAP-OS Mobile v${AppConfig.appVersion}', style: muted, textAlign: TextAlign.center),
+        Text('© ${DateTime.now().year} · ${l10n.settingsVersaoApp(AppConfig.appVersion)}', style: muted, textAlign: TextAlign.center),
       ],
     );
   }

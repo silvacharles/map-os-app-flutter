@@ -367,6 +367,48 @@ class AppLocalizationsRu extends AppLocalizations {
   String get commonSair => 'Выйти';
 
   @override
+  String get commonSelecionar => 'Выбрать';
+
+  @override
+  String get dashboardAtalhos => 'Быстрые действия';
+
+  @override
+  String get dashboardVisaoGeral => 'Обзор';
+
+  @override
+  String get dashboardOrdensDeServico => 'Заказы на сервис';
+
+  @override
+  String get dashboardVerTodas => 'Показать все';
+
+  @override
+  String get dashboardNenhumaOsAberta => 'Нет открытых заказов.';
+
+  @override
+  String get dashboardNenhumaOsAndamento => 'Нет заказов в работе.';
+
+  @override
+  String get dashboardEstoqueBaixo => 'Низкий остаток';
+
+  @override
+  String dashboardSemEstoque(Object minimo, Object unidade) {
+    return 'Нет в наличии · мин. $minimo $unidade';
+  }
+
+  @override
+  String dashboardEstoqueDeMinimo(
+    Object estoque,
+    Object minimo,
+    Object unidade,
+  ) {
+    return '$estoque из $minimo $unidade (мин.)';
+  }
+
+  @override
+  String get dashboardDigiteNumeroOsValido =>
+      'Введите действительный номер заказа.';
+
+  @override
   String get commonWhatsapp => 'WhatsApp';
 
   @override

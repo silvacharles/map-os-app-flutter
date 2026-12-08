@@ -208,7 +208,7 @@ class _OsQuickSearchState extends State<_OsQuickSearch> {
   void _go() {
     final id = int.tryParse(_ctrl.text.trim());
     if (id == null || id <= 0) {
-      Toast.error(context, 'Digite um número de OS válido.');
+      Toast.error(context, AppLocalizations.of(context).dashboardDigiteNumeroOsValido);
       return;
     }
     FocusScope.of(context).unfocus();
@@ -285,21 +285,22 @@ class _BodyState extends State<_Body> {
       (Icons.point_of_sale_rounded, AppLocalizations.of(context).navVendas, data.vendas, AppColors.vendas, _abrir(context, perms.canView('Venda'), const VendasPage())),
     ];
 
+    final l10n = AppLocalizations.of(context);
     final actions = [
       if (perms.canAdd('Os'))
-        (Icons.add_task_rounded, 'Nova OS', AppColors.os, () async {
+        (Icons.add_task_rounded, l10n.osNovaOs, AppColors.os, () async {
           await Navigator.push(context, MaterialPageRoute(builder: (_) => const OsFormPage()));
           onChanged();
         }),
       if (perms.canAdd('Cliente'))
-        (Icons.person_add_alt_rounded, 'Cliente', AppColors.clientes, () async {
+        (Icons.person_add_alt_rounded, l10n.commonCliente, AppColors.clientes, () async {
           await Navigator.push(context, MaterialPageRoute(builder: (_) => const ClienteFormPage()));
           onChanged();
         }),
-      (Icons.calendar_month_rounded, 'Agenda', AppColors.garantias, () async {
+      (Icons.calendar_month_rounded, l10n.navAgenda, AppColors.garantias, () async {
         await Navigator.push(context, MaterialPageRoute(builder: (_) => const AgendaPage()));
       }),
-      (Icons.search_rounded, 'Ordens', AppColors.servicos, () async => shell?.goTo(HomeShell.tabOs)),
+      (Icons.search_rounded, l10n.navOrdens, AppColors.servicos, () async => shell?.goTo(HomeShell.tabOs)),
     ];
 
     final osItems = _showAbertas ? data.osAbertas : data.osAndamento;
@@ -309,7 +310,7 @@ class _BodyState extends State<_Body> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const SectionHeader('Atalhos', padding: EdgeInsets.fromLTRB(4, Gaps.sm, 4, Gaps.sm)),
+          SectionHeader(l10n.dashboardAtalhos, padding: EdgeInsets.fromLTRB(4, Gaps.sm, 4, Gaps.sm)),
           Row(
             children: [
               for (final (i, a) in actions.indexed) ...[
@@ -318,7 +319,7 @@ class _BodyState extends State<_Body> {
               ],
             ],
           ),
-          const SectionHeader('Visão geral'),
+          SectionHeader(l10n.dashboardVisaoGeral),
           GridView.count(
             crossAxisCount: cols,
             shrinkWrap: true,
@@ -337,7 +338,7 @@ class _BodyState extends State<_Body> {
                 ),
             ],
           ),
-          SectionHeader('Ordens de serviço', action: 'Ver todas', onAction: () => shell?.goTo(HomeShell.tabOs)),
+          SectionHeader(l10n.dashboardOrdensDeServico, action: l10n.dashboardVerTodas, onAction: () => shell?.goTo(HomeShell.tabOs)),
           _OsToggle(
             showAbertas: _showAbertas,
             andamento: data.osAndamento.length,
@@ -360,7 +361,7 @@ class _BodyState extends State<_Body> {
                         Icon(Icons.inbox_outlined, size: 36, color: context.tokens.muted),
                         const SizedBox(height: Gaps.sm),
                         Text(
-                          _showAbertas ? 'Nenhuma OS em aberto.' : 'Nenhuma OS em andamento.',
+                          _showAbertas ? l10n.dashboardNenhumaOsAberta : l10n.dashboardNenhumaOsAndamento,
                           style: context.text.bodyMedium?.copyWith(color: context.tokens.muted),
                         ),
                       ],
@@ -375,7 +376,7 @@ class _BodyState extends State<_Body> {
             ),
           ),
           if (data.estoqueBaixo.isNotEmpty) ...[
-            SectionHeader('Estoque baixo · ${data.estoqueBaixo.length}'),
+            SectionHeader('${l10n.dashboardEstoqueBaixo} · ${data.estoqueBaixo.length}'),
             Card(
               child: Column(
                 children: [
@@ -557,6 +558,7 @@ class _StockTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final p = produto;
     final ratio = p.estoqueMinimo <= 0 ? 0.0 : (p.estoque / p.estoqueMinimo).clamp(0.0, 1.0);
     final color = p.estoque <= 0 ? AppColors.danger : AppColors.warning;
@@ -586,8 +588,8 @@ class _StockTile extends StatelessWidget {
                   const SizedBox(height: 4),
                   Text(
                     p.estoque <= 0
-                        ? 'Sem estoque · mínimo ${Fmt.number(p.estoqueMinimo)} ${p.unidade}'
-                        : '${Fmt.number(p.estoque)} de ${Fmt.number(p.estoqueMinimo)} ${p.unidade} (mínimo)',
+                        ? l10n.dashboardSemEstoque(Fmt.number(p.estoqueMinimo), p.unidade)
+                        : l10n.dashboardEstoqueDeMinimo(Fmt.number(p.estoque), Fmt.number(p.estoqueMinimo), p.unidade),
                     style: context.text.bodySmall,
                   ),
                 ],

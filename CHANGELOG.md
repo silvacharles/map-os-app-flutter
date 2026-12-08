@@ -24,7 +24,23 @@ e este projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR
 ### Corrigido
 - Strings hardcoded em português agora são exibidas conforme o idioma suportado do dispositivo
 - Quebra de linha literal (`\n` visível) nos títulos do onboarding: o ARB usava `\\n` (escape duplo) em vez de `\n` nos arquivos pt e en (chave `onboardingComoUsarApp`)
-- Idioma do app não acompanhava o idioma do dispositivo: removido o `locale` fixo em pt-BR no `MaterialApp`; o idioma теперь é resolvido pelos `supportedLocales` (pt-BR, en-US, es, ru-RU) с fallback для pt-BR
+- Idioma do app não acompanhava o idioma do dispositivo: removido o `locale` fixo em pt-BR no `MaterialApp`; o idioma agora é resolvido pelos `supportedLocales` (pt-BR, en-US, es, ru-RU) com fallback para pt-BR
+- **Botão "Sair" na tela de 2FA** (`_DoisFatoresObrigatorio`) agora usa `l10n.commonSair`
+- **Texto "Selecionar" no DateField** (`form_widgets.dart`) agora usa `l10n.commonSelecionar`
+- **Rodapé de copyright na tela de login** (`login_page.dart`) agora usa `l10n.settingsVersaoApp`
+- Nova chave de tradução `commonSelecionar` adicionada em pt, en, es, ru
+- **Dashboard** (`dashboard_page.dart`): 9 strings hardcoded migradas para l10n:
+  - "Atalhos" → `dashboardAtalhos`
+  - "Visão geral" → `dashboardVisaoGeral`
+  - "Ordens de serviço" / "Ver todas" → `dashboardOrdensDeServico` / `dashboardVerTodas`
+  - "Nova OS" → `osNovaOs` (existente)
+  - "Cliente" → `commonCliente` (existente)
+  - "Agenda" → `navAgenda` (existente)
+  - "Ordens" → `navOrdens` (existente)
+  - "Nenhuma OS em aberto/andamento" → `dashboardNenhumaOsAberta` / `dashboardNenhumaOsAndamento`
+  - "Estoque baixo" → `dashboardEstoqueBaixo`
+  - "Sem estoque · mínimo X" / "X de Y (mínimo)" → `dashboardSemEstoque` / `dashboardEstoqueDeMinimo` (com placeholders)
+  - "Digite um número de OS válido" → `dashboardDigiteNumeroOsValido`
 
 ## [v2.0.2] - 2025-06-09
 

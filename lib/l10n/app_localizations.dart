@@ -804,6 +804,76 @@ abstract class AppLocalizations {
   /// **'Sair'**
   String get commonSair;
 
+  /// Texto padrão para campos de seleção vazios
+  ///
+  /// In pt, this message translates to:
+  /// **'Selecionar'**
+  String get commonSelecionar;
+
+  /// Título da seção de atalhos no dashboard
+  ///
+  /// In pt, this message translates to:
+  /// **'Atalhos'**
+  String get dashboardAtalhos;
+
+  /// Título da seção de visão geral no dashboard
+  ///
+  /// In pt, this message translates to:
+  /// **'Visão geral'**
+  String get dashboardVisaoGeral;
+
+  /// Título da seção de ordens de serviço no dashboard
+  ///
+  /// In pt, this message translates to:
+  /// **'Ordens de serviço'**
+  String get dashboardOrdensDeServico;
+
+  /// Ação para ver todas as ordens de serviço
+  ///
+  /// In pt, this message translates to:
+  /// **'Ver todas'**
+  String get dashboardVerTodas;
+
+  /// Mensagem quando não há OS em aberto no dashboard
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhuma OS em aberto.'**
+  String get dashboardNenhumaOsAberta;
+
+  /// Mensagem quando não há OS em andamento no dashboard
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhuma OS em andamento.'**
+  String get dashboardNenhumaOsAndamento;
+
+  /// Título da seção de estoque baixo no dashboard
+  ///
+  /// In pt, this message translates to:
+  /// **'Estoque baixo'**
+  String get dashboardEstoqueBaixo;
+
+  /// Mensagem de produto sem estoque no dashboard
+  ///
+  /// In pt, this message translates to:
+  /// **'Sem estoque · mínimo {minimo} {unidade}'**
+  String dashboardSemEstoque(Object minimo, Object unidade);
+
+  /// Mensagem de estoque atual vs mínimo no dashboard
+  ///
+  /// In pt, this message translates to:
+  /// **'{estoque} de {minimo} {unidade} (mínimo)'**
+  String dashboardEstoqueDeMinimo(
+    Object estoque,
+    Object minimo,
+    Object unidade,
+  );
+
+  /// Erro ao digitar número de OS inválido no dashboard
+  ///
+  /// In pt, this message translates to:
+  /// **'Digite um número de OS válido.'**
+  String get dashboardDigiteNumeroOsValido;
+
   /// Rótulo: WhatsApp
   ///
   /// In pt, this message translates to:

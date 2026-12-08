@@ -367,6 +367,47 @@ class AppLocalizationsPt extends AppLocalizations {
   String get commonSair => 'Sair';
 
   @override
+  String get commonSelecionar => 'Selecionar';
+
+  @override
+  String get dashboardAtalhos => 'Atalhos';
+
+  @override
+  String get dashboardVisaoGeral => 'Visão geral';
+
+  @override
+  String get dashboardOrdensDeServico => 'Ordens de serviço';
+
+  @override
+  String get dashboardVerTodas => 'Ver todas';
+
+  @override
+  String get dashboardNenhumaOsAberta => 'Nenhuma OS em aberto.';
+
+  @override
+  String get dashboardNenhumaOsAndamento => 'Nenhuma OS em andamento.';
+
+  @override
+  String get dashboardEstoqueBaixo => 'Estoque baixo';
+
+  @override
+  String dashboardSemEstoque(Object minimo, Object unidade) {
+    return 'Sem estoque · mínimo $minimo $unidade';
+  }
+
+  @override
+  String dashboardEstoqueDeMinimo(
+    Object estoque,
+    Object minimo,
+    Object unidade,
+  ) {
+    return '$estoque de $minimo $unidade (mínimo)';
+  }
+
+  @override
+  String get dashboardDigiteNumeroOsValido => 'Digite um número de OS válido.';
+
+  @override
   String get commonWhatsapp => 'WhatsApp';
 
   @override

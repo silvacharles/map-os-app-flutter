@@ -123,6 +123,7 @@ class _DoisFatoresObrigatorio extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return Stack(
       children: [
         const DoisFatoresPage(),
@@ -132,7 +133,7 @@ class _DoisFatoresObrigatorio extends StatelessWidget {
           child: TextButton.icon(
             onPressed: () => context.read<AuthState>().logout(),
             icon: const Icon(Icons.logout_rounded),
-            label: const Text('Sair'),
+            label: Text(l10n.commonSair),
           ),
         ),
       ],

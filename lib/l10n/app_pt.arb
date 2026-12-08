@@ -475,6 +475,50 @@
   "@commonSair": {
     "description": "Botão de ação: sair"
   },
+  "commonSelecionar": "Selecionar",
+  "@commonSelecionar": {
+    "description": "Texto padrão para campos de seleção vazios"
+  },
+  "dashboardAtalhos": "Atalhos",
+  "@dashboardAtalhos": {
+    "description": "Título da seção de atalhos no dashboard"
+  },
+  "dashboardVisaoGeral": "Visão geral",
+  "@dashboardVisaoGeral": {
+    "description": "Título da seção de visão geral no dashboard"
+  },
+  "dashboardOrdensDeServico": "Ordens de serviço",
+  "@dashboardOrdensDeServico": {
+    "description": "Título da seção de ordens de serviço no dashboard"
+  },
+  "dashboardVerTodas": "Ver todas",
+  "@dashboardVerTodas": {
+    "description": "Ação para ver todas as ordens de serviço"
+  },
+  "dashboardNenhumaOsAberta": "Nenhuma OS em aberto.",
+  "@dashboardNenhumaOsAberta": {
+    "description": "Mensagem quando não há OS em aberto no dashboard"
+  },
+  "dashboardNenhumaOsAndamento": "Nenhuma OS em andamento.",
+  "@dashboardNenhumaOsAndamento": {
+    "description": "Mensagem quando não há OS em andamento no dashboard"
+  },
+  "dashboardEstoqueBaixo": "Estoque baixo",
+  "@dashboardEstoqueBaixo": {
+    "description": "Título da seção de estoque baixo no dashboard"
+  },
+  "dashboardSemEstoque": "Sem estoque · mínimo {minimo} {unidade}",
+  "@dashboardSemEstoque": {
+    "description": "Mensagem de produto sem estoque no dashboard"
+  },
+  "dashboardEstoqueDeMinimo": "{estoque} de {minimo} {unidade} (mínimo)",
+  "@dashboardEstoqueDeMinimo": {
+    "description": "Mensagem de estoque atual vs mínimo no dashboard"
+  },
+  "dashboardDigiteNumeroOsValido": "Digite um número de OS válido.",
+  "@dashboardDigiteNumeroOsValido": {
+    "description": "Erro ao digitar número de OS inválido no dashboard"
+  },
   "commonWhatsapp": "WhatsApp",
   "@commonWhatsapp": {
     "description": "Rótulo: WhatsApp"

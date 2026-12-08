@@ -368,6 +368,49 @@ class AppLocalizationsEs extends AppLocalizations {
   String get commonSair => 'Cerrar sesión';
 
   @override
+  String get commonSelecionar => 'Seleccionar';
+
+  @override
+  String get dashboardAtalhos => 'Accesos directos';
+
+  @override
+  String get dashboardVisaoGeral => 'Resumen';
+
+  @override
+  String get dashboardOrdensDeServico => 'Órdenes de servicio';
+
+  @override
+  String get dashboardVerTodas => 'Ver todas';
+
+  @override
+  String get dashboardNenhumaOsAberta => 'Ninguna orden de servicio abierta.';
+
+  @override
+  String get dashboardNenhumaOsAndamento =>
+      'Ninguna orden de servicio en curso.';
+
+  @override
+  String get dashboardEstoqueBaixo => 'Stock bajo';
+
+  @override
+  String dashboardSemEstoque(Object minimo, Object unidade) {
+    return 'Sin stock · mínimo $minimo $unidade';
+  }
+
+  @override
+  String dashboardEstoqueDeMinimo(
+    Object estoque,
+    Object minimo,
+    Object unidade,
+  ) {
+    return '$estoque de $minimo $unidade (mínimo)';
+  }
+
+  @override
+  String get dashboardDigiteNumeroOsValido =>
+      'Introduce un número de OS válido.';
+
+  @override
   String get commonWhatsapp => 'WhatsApp';
 
   @override
