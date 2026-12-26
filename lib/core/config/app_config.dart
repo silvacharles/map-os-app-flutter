@@ -1,8 +1,8 @@
 import 'package:flutter/foundation.dart';
 
 abstract final class AppConfig {
-  static const String appName = 'MAP-OS';
-  static const String appVersion = '3.0.0';
+  static const String appName = 'RootSys-OS';
+  static const String appVersion = '3.1.0';
   static const String apiPrefix = '/api/v2';
   static const String legacyApiPrefix = '/api/v1';
 
@@ -15,6 +15,10 @@ abstract final class AppConfig {
       'https://map-os.github.io/map-os-app-flutter';
   static const String communityUrl =
       'https://chat.whatsapp.com/GVSg8tPQzXy0grfYpRfQps';
+  static const String privacyUrl =
+      'https://sistema.rootsys.com.br/rootsysmobile/politica-privacidade/';
+  static const String termUrl =
+      'https://sistema.rootsys.com.br/rootsysmobile/termo-uso/';
 
   static String normalizeBaseUrl(String input) {
     var url = input.trim();

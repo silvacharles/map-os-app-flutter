@@ -10,20 +10,45 @@ jobs:
   build:
     name: Build APK
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v5
         with:
           java-version: '21'
           distribution: 'temurin'
+
+      - name: Recriar arquivo Keystore
+        run: echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 --decode > android/app/upload-keystore.jks
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+
+      - name: Recriar arquivo key.properties
+        run: |
+          cat << EOF > android/key.properties
+          storePassword=${{ secrets.KEYSTORE_PASSWORD }}
+          keyPassword=${{ secrets.KEY_PASSWORD }}
+          keyAlias=${{ secrets.KEY_ALIAS }}
+          storeFile=upload-keystore.jks
+          EOF
+
       - uses: subosito/flutter-action@v2.18.0
         with:
           channel: stable
       - run: flutter pub get
       - run: flutter build apk --release --split-per-abi
+
+      - name: Extrair versão do pubspec.yaml
+        id: get_version
+        run: |
+          VERSION=$(grep '^version:' pubspec.yaml | sed 's/version: //' | cut -d'+' -f1 | tr -d ' ')
+          echo "tag=v$VERSION" >> $GITHUB_OUTPUT
+
       - name: Push APK to Releases
         uses: ncipollo/release-action@v1.14.0
         with:
+          tag: ${{ steps.get_version.outputs.tag }}
           artifacts: "build/app/outputs/apk/release/*.apk"
-          token: ${{ secrets.TOKEN }}
-          generateReleaseNotes: true
+          token: ${{ secrets.GITHUB_TOKEN }}
+          generateReleaseNotes: true   # opcional: auto-gera notes dos commits

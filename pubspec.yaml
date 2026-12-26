@@ -1,8 +1,8 @@
 name: mapos_app
-description: "MAP-OS Mobile — gestão de ordens de serviço."
+description: "RootSys Mobile — gestão de ordens de serviço."
 publish_to: 'none'
 
-version: 3.0.0+1
+version: 3.1.0+2
 
 environment:
   sdk: ^3.7.2
@@ -20,7 +20,7 @@ dependencies:
   intl: ^0.20.2
 
   # UI
-  shimmer: ^3.0.0
+  shimmer: ^4.0.0
   table_calendar: ^3.1.2
   photo_view: ^0.15.0
 
@@ -28,7 +28,7 @@ dependencies:
   url_launcher: ^6.3.0
   image_picker: ^1.1.2
   share_plus: ^13.3.1
-  cupertino_icons: ^1.0.8
+  cupertino_icons: ^2.0.0
   flutter_secure_storage: ^11.2.0
   mobile_scanner: ^7.4.4
   file_picker: ^13.3.2
@@ -37,7 +37,7 @@ dependencies:
 dev_dependencies:
   flutter_test:
     sdk: flutter
-  flutter_lints: ^5.0.0
+  flutter_lints: ^6.0.0
   flutter_launcher_icons: ^0.14.4
 
 flutter:
