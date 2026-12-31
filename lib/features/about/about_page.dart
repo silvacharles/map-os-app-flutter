@@ -5,6 +5,7 @@ import '../../core/config/app_config.dart';
 import '../../core/widgets/ui.dart';
 import '../../l10n/app_localizations.dart';
 import 'legal_web_view_page.dart';
+import 'licencas_codigo_aberto_page.dart';
 
 class AboutPage extends StatelessWidget {
   const AboutPage({super.key});
@@ -201,6 +202,24 @@ class AboutPage extends StatelessWidget {
                         ),
                         onTap: () => _openLegal(
                             context, AppConfig.privacyUrl, l10n.legalPoliticaDePrivacidade),
+                      ),
+                      const Divider(indent: Gaps.lg, endIndent: Gaps.lg),
+                      ListTile(
+                        leading: const IconBadge(
+                          Icons.book_rounded,
+                          color: AppColors.brand,
+                          size: 36,
+                        ),
+                        title: Text(l10n.legalLicencaCodigoAberto),
+                        trailing: const Icon(
+                          Icons.open_in_new_rounded,
+                          size: 18,
+                        ),
+                        onTap: () => Navigator.of(context).push(
+                          MaterialPageRoute(
+                            builder: (_) => const LicencasCodigoAbertoPage(),
+                          ),
+                        ),
                       ),
                     ],
                   ),
