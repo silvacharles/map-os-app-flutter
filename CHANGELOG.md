@@ -8,6 +8,13 @@ e este projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR
 ## [Unreleased]
 
 ### Adicionado
+- Link "Avaliar na Play Store" na página Sobre (abre `playStoreUrl` no navegador externo)
+- Nova seção "Legal" na página Sobre com Termo de Uso e Política de Privacidade, abertos em WebView interno (`LegalWebViewPage`)
+- Dependência `webview_flutter` adicionada ao `pubspec.yaml`
+
+## [v3.1.0] - 2026-12-31
+
+### Adicionado
 - Internacionalização (i18n) completa do app com suporte a **pt-BR**, **en-US**, **es** e **ru-RU** usando ARB + `flutter_localizations`
 - Novo arquivo de traduções `lib/l10n/app_es.arb` com as 977 chaves traduzidas para espanhol e `Locale('es')` adicionado aos `supportedLocales`
 - Novo arquivo de traduções `lib/l10n/app_ru.arb` com as 977 chaves traduzidas para russo (plural ICU one/few/many/other) e `Locale('ru', 'RU')` adicionado aos `supportedLocales`
