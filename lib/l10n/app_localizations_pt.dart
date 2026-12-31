@@ -1378,6 +1378,12 @@ class AppLocalizationsPt extends AppLocalizations {
   String get legalPoliticaDePrivacidade => 'Política de Privacidade';
 
   @override
+  String get legalLicencaCodigoAberto => 'Licenças de Código Aberto';
+
+  @override
+  String get aboutBibliotecas => 'Bibliotecas';
+
+  @override
   String get agendaFormatoMes => 'Mês';
 
   @override

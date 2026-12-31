@@ -1380,6 +1380,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get legalPoliticaDePrivacidade => 'Privacy Policy';
 
   @override
+  String get legalLicencaCodigoAberto => 'Open Source Licenses';
+
+  @override
+  String get aboutBibliotecas => 'Libraries';
+
+  @override
   String get agendaFormatoMes => 'Month';
 
   @override

@@ -1377,6 +1377,12 @@ class AppLocalizationsRu extends AppLocalizations {
   String get legalPoliticaDePrivacidade => 'Политика конфиденциальности';
 
   @override
+  String get legalLicencaCodigoAberto => 'Лицензии с открытым исходным кодом';
+
+  @override
+  String get aboutBibliotecas => 'Библиотеки';
+
+  @override
   String get agendaFormatoMes => 'Месяц';
 
   @override

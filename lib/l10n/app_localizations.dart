@@ -2671,6 +2671,18 @@ abstract class AppLocalizations {
   /// **'Política de Privacidade'**
   String get legalPoliticaDePrivacidade;
 
+  /// Link: licenças de código aberto
+  ///
+  /// In pt, this message translates to:
+  /// **'Licenças de Código Aberto'**
+  String get legalLicencaCodigoAberto;
+
+  /// Seção: bibliotecas utilizadas
+  ///
+  /// In pt, this message translates to:
+  /// **'Bibliotecas'**
+  String get aboutBibliotecas;
+
   /// Formato do calendário: mês
   ///
   /// In pt, this message translates to:
