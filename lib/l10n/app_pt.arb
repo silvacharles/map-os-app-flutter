@@ -1889,6 +1889,22 @@
   "@aboutColaborador": {
     "description": "Papel do membro da equipe: colaborador"
   },
+  "aboutAvaliarPlayStore": "Avaliar na Play Store",
+  "@aboutAvaliarPlayStore": {
+    "description": "Link: avaliar o app na Play Store"
+  },
+  "aboutLegal": "Legal",
+  "@aboutLegal": {
+    "description": "Seção: legal na página Sobre"
+  },
+  "legalTermoDeUso": "Termo de Uso",
+  "@legalTermoDeUso": {
+    "description": "Link: termo de uso"
+  },
+  "legalPoliticaDePrivacidade": "Política de Privacidade",
+  "@legalPoliticaDePrivacidade": {
+    "description": "Link: política de privacidade"
+  },
 
   "agendaFormatoMes": "Mês",
   "@agendaFormatoMes": {

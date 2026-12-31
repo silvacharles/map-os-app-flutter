@@ -4,6 +4,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../core/config/app_config.dart';
 import '../../core/widgets/ui.dart';
 import '../../l10n/app_localizations.dart';
+import 'legal_web_view_page.dart';
 
 class AboutPage extends StatelessWidget {
   const AboutPage({super.key});
@@ -34,6 +35,14 @@ class AboutPage extends StatelessWidget {
     );
     if (!ok && context.mounted)
       Toast.error(context, AppLocalizations.of(context).aboutErroAbrirLink);
+  }
+
+  void _openLegal(BuildContext context, String url, String title) {
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => LegalWebViewPage(url: url, title: title),
+      ),
+    );
   }
 
   @override
@@ -139,6 +148,59 @@ class AboutPage extends StatelessWidget {
                           size: 18,
                         ),
                         onTap: () => _open(context, AppConfig.projectUrl),
+                      ),
+                      const Divider(indent: Gaps.lg, endIndent: Gaps.lg),
+                      ListTile(
+                        leading: const IconBadge(
+                          Icons.star_rounded,
+                          color: AppColors.accent,
+                          size: 36,
+                        ),
+                        title: Text(l10n.aboutAvaliarPlayStore),
+                        subtitle: const Text(
+                          'play.google.com/store/apps/details?id=br.com.charlessilva.mapos',
+                        ),
+                        trailing: const Icon(
+                          Icons.open_in_new_rounded,
+                          size: 18,
+                        ),
+                        onTap: () => _open(context, AppConfig.playStoreUrl),
+                      ),
+                    ],
+                  ),
+                ),
+                SectionHeader(l10n.aboutLegal),
+                Card(
+                  child: Column(
+                    children: [
+                      ListTile(
+                        leading: const IconBadge(
+                          Icons.description_rounded,
+                          color: AppColors.brand,
+                          size: 36,
+                        ),
+                        title: Text(l10n.legalTermoDeUso),
+                        trailing: const Icon(
+                          Icons.open_in_new_rounded,
+                          size: 18,
+                        ),
+                        onTap: () =>
+                            _openLegal(context, AppConfig.termUrl, l10n.legalTermoDeUso),
+                      ),
+                      const Divider(indent: Gaps.lg, endIndent: Gaps.lg),
+                      ListTile(
+                        leading: const IconBadge(
+                          Icons.privacy_tip_rounded,
+                          color: AppColors.brand,
+                          size: 36,
+                        ),
+                        title: Text(l10n.legalPoliticaDePrivacidade),
+                        trailing: const Icon(
+                          Icons.open_in_new_rounded,
+                          size: 18,
+                        ),
+                        onTap: () => _openLegal(
+                            context, AppConfig.privacyUrl, l10n.legalPoliticaDePrivacidade),
                       ),
                     ],
                   ),

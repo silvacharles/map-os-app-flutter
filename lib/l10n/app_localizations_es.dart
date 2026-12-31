@@ -1373,6 +1373,18 @@ class AppLocalizationsEs extends AppLocalizations {
   String get aboutColaborador => 'Colaborador';
 
   @override
+  String get aboutAvaliarPlayStore => 'Valorar en Play Store';
+
+  @override
+  String get aboutLegal => 'Legal';
+
+  @override
+  String get legalTermoDeUso => 'Términos de Uso';
+
+  @override
+  String get legalPoliticaDePrivacidade => 'Política de Privacidad';
+
+  @override
   String get agendaFormatoMes => 'Mes';
 
   @override

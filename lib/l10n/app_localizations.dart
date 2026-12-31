@@ -2647,6 +2647,30 @@ abstract class AppLocalizations {
   /// **'Colaborador'**
   String get aboutColaborador;
 
+  /// Link: avaliar o app na Play Store
+  ///
+  /// In pt, this message translates to:
+  /// **'Avaliar na Play Store'**
+  String get aboutAvaliarPlayStore;
+
+  /// Seção: legal na página Sobre
+  ///
+  /// In pt, this message translates to:
+  /// **'Legal'**
+  String get aboutLegal;
+
+  /// Link: termo de uso
+  ///
+  /// In pt, this message translates to:
+  /// **'Termo de Uso'**
+  String get legalTermoDeUso;
+
+  /// Link: política de privacidade
+  ///
+  /// In pt, this message translates to:
+  /// **'Política de Privacidade'**
+  String get legalPoliticaDePrivacidade;
+
   /// Formato do calendário: mês
   ///
   /// In pt, this message translates to:

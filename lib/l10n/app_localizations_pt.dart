@@ -1366,6 +1366,18 @@ class AppLocalizationsPt extends AppLocalizations {
   String get aboutColaborador => 'Colaborador';
 
   @override
+  String get aboutAvaliarPlayStore => 'Avaliar na Play Store';
+
+  @override
+  String get aboutLegal => 'Legal';
+
+  @override
+  String get legalTermoDeUso => 'Termo de Uso';
+
+  @override
+  String get legalPoliticaDePrivacidade => 'Política de Privacidade';
+
+  @override
   String get agendaFormatoMes => 'Mês';
 
   @override

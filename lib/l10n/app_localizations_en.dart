@@ -1368,6 +1368,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get aboutColaborador => 'Contributor';
 
   @override
+  String get aboutAvaliarPlayStore => 'Rate on Play Store';
+
+  @override
+  String get aboutLegal => 'Legal';
+
+  @override
+  String get legalTermoDeUso => 'Terms of Use';
+
+  @override
+  String get legalPoliticaDePrivacidade => 'Privacy Policy';
+
+  @override
   String get agendaFormatoMes => 'Month';
 
   @override

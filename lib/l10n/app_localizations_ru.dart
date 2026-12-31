@@ -1365,6 +1365,18 @@ class AppLocalizationsRu extends AppLocalizations {
   String get aboutColaborador => 'Участник';
 
   @override
+  String get aboutAvaliarPlayStore => 'Оценить в Play Store';
+
+  @override
+  String get aboutLegal => 'Правовая информация';
+
+  @override
+  String get legalTermoDeUso => 'Условия использования';
+
+  @override
+  String get legalPoliticaDePrivacidade => 'Политика конфиденциальности';
+
+  @override
   String get agendaFormatoMes => 'Месяц';
 
   @override

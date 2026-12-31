@@ -13,6 +13,8 @@ abstract final class AppConfig {
       'https://github.com/map-os/map-os-app-flutter';
   static const String appSiteUrl =
       'https://map-os.github.io/map-os-app-flutter';
+  static const String playStoreUrl =
+      'https://play.google.com/store/apps/details?id=br.com.charlessilva.mapos';
   static const String communityUrl =
       'https://chat.whatsapp.com/GVSg8tPQzXy0grfYpRfQps';
   static const String privacyUrl =
