@@ -1905,6 +1905,14 @@
   "@legalPoliticaDePrivacidade": {
     "description": "Link: política de privacidade"
   },
+  "legalLicencaCodigoAberto": "Licenças de Código Aberto",
+  "@legalLicencaCodigoAberto": {
+    "description": "Link: licenças de código aberto"
+  },
+  "aboutBibliotecas": "Bibliotecas",
+  "@aboutBibliotecas": {
+    "description": "Seção: bibliotecas utilizadas"
+  },
 
   "agendaFormatoMes": "Mês",
   "@agendaFormatoMes": {
