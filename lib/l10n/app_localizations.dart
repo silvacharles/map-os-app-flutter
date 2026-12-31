@@ -102,7 +102,7 @@ abstract class AppLocalizations {
   /// Nome do aplicativo exibido no título da janela
   ///
   /// In pt, this message translates to:
-  /// **'MAP-OS Mobile'**
+  /// **'RootSys Mobile'**
   String get appTitle;
 
   /// Item de navegação: Início

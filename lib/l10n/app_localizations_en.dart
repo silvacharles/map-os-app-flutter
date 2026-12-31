@@ -9,7 +9,7 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appTitle => 'MAP-OS Mobile';
+  String get appTitle => 'RootSys Mobile';
 
   @override
   String get navInicio => 'Home';

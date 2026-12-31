@@ -1,7 +1,7 @@
 {
   "@@locale": "pt",
 
-  "appTitle": "MAP-OS Mobile",
+  "appTitle": "RootSys Mobile",
   "@appTitle": {
     "description": "Nome do aplicativo exibido no título da janela"
   },
