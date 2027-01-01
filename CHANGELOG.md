@@ -7,6 +7,25 @@ e este projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR
 
 ## [Unreleased]
 
+
+## [v3.3.0] - 2027-01-01
+
+### Adicionado
+- Notificações locais no Android via `flutter_local_notifications` (`^18.0.0`) com permissão `POST_NOTIFICATIONS` solicitada em tempo de execução
+- Canal de notificação `map_os` com som e ícone do app
+- `OsNotificationService`: `notificarNovaOs` e `notificarStatusAlterado`, com navegação ao tocar na notificação abrindo a tela da OS
+- `OsPollingService`: polling periódico de 5 minutos detectando mudanças de OS via API
+- Preferência para ativar/desativar notificações na tela de Configurações
+- Strings de notificação internacionalizadas (pt-BR, en-US, es, ru-RU) via `AppLocalizations`
+
+### Alterado
+- `AndroidManifest.xml`: permissão `POST_NOTIFICATIONS` adicionada
+- `pubspec.yaml`: dependência `flutter_local_notifications` adicionada
+
+### Corrigido
+- Labels das notificações ajustadas em todos os idiomas suportados
+- Escopo do Provider em `app.dart` (`Provider.value`)
+
 ## [v3.2.1] - 2026-12-31
 
 ### Corrigido

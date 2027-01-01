@@ -2,7 +2,7 @@ name: mapos_app
 description: "RootSys Mobile — gestão de ordens de serviço."
 publish_to: 'none'
 
-version: 3.2.1+4
+version: 3.3.0+5
 
 environment:
   sdk: ^3.7.2

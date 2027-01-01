@@ -2,7 +2,7 @@ import 'package:flutter/foundation.dart';
 
 abstract final class AppConfig {
   static const String appName = 'RootSys-OS';
-  static const String appVersion = '3.2.1';
+  static const String appVersion = '3.3.0';
   static const String apiPrefix = '/api/v2';
   static const String legacyApiPrefix = '/api/v1';
 

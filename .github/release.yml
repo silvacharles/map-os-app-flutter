@@ -1,0 +1,31 @@
+changelog:
+  exclude:
+    labels:
+      - ignore-for-release
+    authors:
+      - github-actions[bot]
+
+  categories:
+    - title: "🚀 Novidades"
+      labels:
+        - feature
+        - enhancement
+
+    - title: "🐛 Correções"
+      labels:
+        - bug
+        - fix
+
+    - title: "🔒 Segurança"
+      labels:
+        - security
+
+    - title: "⚙️ Melhorias e manutenção"
+      labels:
+        - chore
+        - refactor
+        - dependencies
+
+    - title: "📦 Outras alterações"
+      labels:
+        - "*"
