@@ -7,6 +7,14 @@ e este projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR
 
 ## [Unreleased]
 
+## [v3.2.1] - 2026-12-31
+
+### Corrigido
+- **Easter egg do login** (`login_page.dart`): clicar em "Julio Lobo" nos créditos volta a abrir a página do easter egg (`JulioLoboPage`) — >
+- **Tela Sobre** (`about_page.dart`): removida a URL crua da Play Store do subtítulo do item "Avaliar na Play Store"
+
+## [v3.2.0] - 2026-12-31
+
 ### Adicionado
 - Link "Avaliar na Play Store" na página Sobre (abre `playStoreUrl` no navegador externo)
 - Nova seção "Legal" na página Sobre com Termo de Uso e Política de Privacidade, abertos em WebView interno (`LegalWebViewPage`)
