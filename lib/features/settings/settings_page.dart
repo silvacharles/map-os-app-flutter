@@ -79,6 +79,22 @@ class SettingsPage extends StatelessWidget {
                     ],
                   ),
                 ),
+                SectionHeader(l10n.settingsSecaoNotificacoes),
+                Card(
+                  child: Column(
+                    children: [
+                      ListTile(
+                        leading: const Icon(Icons.notifications_outlined),
+                        title: Text(l10n.settingsNotificacoes),
+                        subtitle: Text(l10n.settingsNotificacoesDescricao),
+                        trailing: Switch(
+                          value: context.watch<SessionStore>().notificacoesAtivadas,
+                          onChanged: (v) => context.read<SessionStore>().setNotificacoesAtivadas(v),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
                 SectionHeader(l10n.settingsSecaoConta),
                 Card(
                   child: Column(

@@ -3764,5 +3764,54 @@
         "example": "1.2.3"
       }
     }
+  },
+
+  "notificacaoCanalNome": "MAP-OS",
+  "@notificacaoCanalNome": {
+    "description": "Nome do canal de notificações do Android"
+  },
+  "notificacaoCanalDescricao": "Notificações de ordens de serviço",
+  "@notificacaoCanalDescricao": {
+    "description": "Descrição do canal de notificações"
+  },
+  "notificacaoNovaOsTitulo": "Nova OS",
+  "@notificacaoNovaOsTitulo": {
+    "description": "Título da notificação de OS criada"
+  },
+  "notificacaoNovaOsCorpo": "OS #{id} criada para {cliente}.",
+  "@notificacaoNovaOsCorpo": {
+    "description": "Corpo da notificação de OS criada",
+    "placeholders": {
+      "id": {"type": "int", "example": "42"},
+      "cliente": {"type": "String", "example": "Acme Ltda"}
+    }
+  },
+  "notificacaoStatusAlteradoTitulo": "Status alterado",
+  "@notificacaoStatusAlteradoTitulo": {
+    "description": "Título da notificação de mudança de status"
+  },
+  "notificacaoStatusAlteradoCorpo": "OS #{id}: {status}.",
+  "@notificacaoStatusAlteradoCorpo": {
+    "description": "Corpo da notificação de mudança de status",
+    "placeholders": {
+      "id": {"type": "int", "example": "42"},
+      "status": {"type": "String", "example": "Em Andamento"}
+    }
+  },
+  "notificacaoAcaoAbrir": "Abrir",
+  "@notificacaoAcaoAbrir": {
+    "description": "Ação ao tocar na notificação"
+  },
+  "settingsNotificacoes": "Notificações",
+  "@settingsNotificacoes": {
+    "description": "Item de configurações: notificações"
+  },
+  "settingsSecaoNotificacoes": "Notificações",
+  "@settingsSecaoNotificacoes": {
+    "description": "Seção de configurações: notificações"
+  },
+  "settingsNotificacoesDescricao": "Receber notificações de novas OS e mudanças de status",
+  "@settingsNotificacoesDescricao": {
+    "description": "Descrição do item de configurações de notificações"
   }
 }

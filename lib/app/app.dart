@@ -6,6 +6,8 @@ import '../core/config/app_config.dart';
 import '../core/network/api_client.dart';
 import '../core/storage/session_store.dart';
 import '../core/theme/app_theme.dart';
+import '../core/notifications/os_notification_service.dart';
+import '../core/notifications/os_polling_service.dart';
 import '../data/repositories/admin_repository.dart';
 import '../data/repositories/area_cliente_repository.dart';
 import '../data/repositories/auth_repository.dart';
@@ -35,12 +37,44 @@ class _MaposAppState extends State<MaposApp> {
   late final ApiClient _api = ApiClient(widget.session);
   late final AuthState _auth = AuthState(widget.session, AuthRepository(_api, widget.session));
   late final ThemeState _theme = ThemeState(widget.session);
+  late final OsRepository _osRepository = OsRepository(_api);
+  late final OsNotificationService _osNotificationService = OsNotificationService(widget.session);
+  late final OsPollingService _osPollingService = OsPollingService(
+    _osRepository,
+    _osNotificationService,
+    widget.session,
+  );
 
   @override
   void initState() {
     super.initState();
     _api.onSessionExpired = _auth.sessionExpired;
     _api.onDoisFatoresObrigatorio = _auth.doisFatoresObrigatorio;
+
+    // Inicializa o serviço de notificações e o polling após o primeiro frame (precisa de contexto).
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      _osNotificationService.init();
+      if (_auth.loggedIn) {
+        _osPollingService.iniciar();
+      }
+    });
+
+    _auth.addListener(_onAuthChanged);
+  }
+
+  void _onAuthChanged() {
+    if (_auth.loggedIn) {
+      _osPollingService.iniciar();
+    } else {
+      _osPollingService.parar();
+    }
+  }
+
+  @override
+  void dispose() {
+    _auth.removeListener(_onAuthChanged);
+    super.dispose();
   }
 
   @override
@@ -52,7 +86,7 @@ class _MaposAppState extends State<MaposApp> {
         Provider(create: (_) => ClientesRepository(_api)),
         Provider(create: (_) => ProdutosRepository(_api)),
         Provider(create: (_) => ServicosRepository(_api)),
-        Provider(create: (_) => OsRepository(_api)),
+        Provider.value(value: _osRepository),
         Provider(create: (_) => ContaRepository(_api)),
         Provider(create: (_) => AreaClienteRepository(_api)),
         Provider(create: (_) => VendasRepository(_api)),
@@ -62,6 +96,8 @@ class _MaposAppState extends State<MaposApp> {
         Provider(create: (_) => ArquivosRepository(_api)),
         Provider(create: (_) => RelatoriosRepository(_api)),
         Provider(create: (_) => AdminRepository(_api)),
+        Provider.value(value: _osNotificationService),
+        Provider.value(value: _osPollingService),
         ChangeNotifierProvider.value(value: _auth),
         ChangeNotifierProvider.value(value: _theme),
       ],

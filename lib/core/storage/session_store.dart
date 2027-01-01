@@ -8,6 +8,8 @@ enum TipoDeConta { usuario, cliente }
 class SessionStore {
   SessionStore._(this._prefs, this._secure);
 
+  SessionStore.forTests(this._prefs, this._secure);
+
   final SharedPreferences _prefs;
   final FlutterSecureStorage _secure;
 
@@ -31,6 +33,7 @@ class SessionStore {
   static const _kTipoPreferido = 'tipo_preferido';
   static const _kThemeMode = 'theme_mode';
   static const _kOnboardingDone = 'onboarding_done';
+  static const _kNotificacoesAtivadas = 'notificacoes_ativadas';
   static const _kCachePrefix = 'cache::';
   static const _chavesDaV1 = ['access_token', 'refresh_token', 'permissions'];
 
@@ -98,6 +101,10 @@ class SessionStore {
 
   bool get onboardingDone => _prefs.getBool(_kOnboardingDone) ?? false;
   Future<void> setOnboardingDone() => _prefs.setBool(_kOnboardingDone, true);
+
+  bool get notificacoesAtivadas => _prefs.getBool(_kNotificacoesAtivadas) ?? true;
+  Future<void> setNotificacoesAtivadas(bool value) =>
+      _prefs.setBool(_kNotificacoesAtivadas, value);
 
   Future<void> clearSession() async {
     _access = null;

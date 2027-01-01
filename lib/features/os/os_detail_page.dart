@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../app/app_state.dart';
+import '../../core/notifications/os_notification_service.dart';
 import '../../core/utils/launchers.dart';
 import '../../core/widgets/ui.dart';
 import '../../data/models/ordem_servico.dart';
@@ -59,6 +60,10 @@ class _OsDetailPageState extends State<OsDetailPage> {
       success: AppLocalizations.of(context).osStatusAlterado(s),
     );
     if (ok) await _reload();
+    if (ok && mounted) {
+      await context.read<OsNotificationService>()
+          .notificarStatusAlterado(os.id, s, os.nomeCliente);
+    }
   }
 
   Future<void> _edit(OrdemServico os) async {

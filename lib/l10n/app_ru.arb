@@ -987,5 +987,53 @@
   "servicoNenhumCadastrado": "Нет ни одной зарегистрированной услуги",
   "osEmAndamento": "В работе",
   "produtoEmEstoque": "{quantidade} {unidade} на складе",
-  "settingsVersaoApp": "Версия {versao}"
+  "settingsVersaoApp": "Версия {versao}",
+  "notificacaoCanalNome": "MAP-OS",
+  "@notificacaoCanalNome": {
+    "description": "Название канала уведомлений Android"
+  },
+  "notificacaoCanalDescricao": "Уведомления о заказах на обслуживание",
+  "@notificacaoCanalDescricao": {
+    "description": "Описание канала уведомлений"
+  },
+  "notificacaoNovaOsTitulo": "Новая OS",
+  "@notificacaoNovaOsTitulo": {
+    "description": "Заголовок уведомления о новой OS"
+  },
+  "notificacaoNovaOsCorpo": "OS #{id} создана для {cliente}.",
+  "@notificacaoNovaOsCorpo": {
+    "description": "Текст уведомления о новой OS",
+    "placeholders": {
+      "id": {"type": "int", "example": "42"},
+      "cliente": {"type": "String", "example": "ООО Акме"}
+    }
+  },
+  "notificacaoStatusAlteradoTitulo": "Статус изменен",
+  "@notificacaoStatusAlteradoTitulo": {
+    "description": "Заголовок уведомления об изменении статуса"
+  },
+  "notificacaoStatusAlteradoCorpo": "OS #{id}: {status}.",
+  "@notificacaoStatusAlteradoCorpo": {
+    "description": "Текст уведомления об изменении статуса",
+    "placeholders": {
+      "id": {"type": "int", "example": "42"},
+      "status": {"type": "String", "example": "В работе"}
+    }
+  },
+  "notificacaoAcaoAbrir": "Открыть",
+  "@notificacaoAcaoAbrir": {
+    "description": "Действие при нажатии на уведомление"
+  },
+  "settingsNotificacoes": "Уведомления",
+  "@settingsNotificacoes": {
+    "description": "Элемент настроек: уведомления"
+  },
+  "settingsSecaoNotificacoes": "Уведомления",
+  "@settingsSecaoNotificacoes": {
+    "description": "Раздел настроек: уведомления"
+  },
+  "settingsNotificacoesDescricao": "Получать уведомления о новых OS и изменениях статуса",
+  "@settingsNotificacoesDescricao": {
+    "description": "Описание элемента настроек уведомлений"
+  }
 }
