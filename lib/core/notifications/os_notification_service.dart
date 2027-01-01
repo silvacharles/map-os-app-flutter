@@ -3,21 +3,23 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 
 import '../../app/app.dart';
 import '../../features/os/os_detail_page.dart';
+import '../../l10n/app_localizations.dart';
 import '../storage/session_store.dart';
 
 class OsNotificationService {
   OsNotificationService(this._session);
 
   final SessionStore _session;
-  final FlutterLocalNotificationsPlugin _plugin = FlutterLocalNotificationsPlugin();
+  final FlutterLocalNotificationsPlugin _plugin =
+      FlutterLocalNotificationsPlugin();
+  AppLocalizations? _l10nCache;
 
   static const String _channelId = 'map_os';
-  static const String _channelName = 'MAP-OS';
-  static const String _channelDescription = 'Notificações de ordens de serviço';
 
   /// Inicializa o plugin, solicita permissão de notificação (Android 13+),
   /// cria o canal Android `map_os` e registra o callback de toque.
   Future<void> init() async {
+    _l10nCache = await _carregarL10n();
     const android = AndroidInitializationSettings('@mipmap/ic_launcher');
     const settings = InitializationSettings(android: android);
     await _plugin.initialize(
@@ -28,12 +30,31 @@ class OsNotificationService {
     await _criarCanalAndroid();
   }
 
+  /// Carrega as strings localizadas do locale do dispositivo, com fallback
+  /// para português quando o locale não é suportado pelo app.
+  Future<AppLocalizations> _carregarL10n() async {
+    final locale = WidgetsBinding.instance.platformDispatcher.locale;
+    try {
+      return await AppLocalizations.delegate.load(locale);
+    } catch (_) {
+      return AppLocalizations.delegate.load(const Locale('pt', 'BR'));
+    }
+  }
+
+  Future<AppLocalizations> _l10n() async {
+    if (_l10nCache != null) return _l10nCache!;
+    return _l10nCache = await _carregarL10n();
+  }
+
   /// Solicita a permissão `POST_NOTIFICATIONS` em tempo de execução no Android 13+.
   /// Em versões mais antigas do Android a permissão é concedida na instalação,
   /// então esta chamada é uma operação sem efeito.
   Future<void> _solicitacaoPermissaoAndroid() async {
-    final android = _plugin.resolvePlatformSpecificImplementation<
-        AndroidFlutterLocalNotificationsPlugin>();
+    final android =
+        _plugin
+            .resolvePlatformSpecificImplementation<
+              AndroidFlutterLocalNotificationsPlugin
+            >();
     if (android == null) return;
     try {
       await android.requestNotificationsPermission();
@@ -43,15 +64,18 @@ class OsNotificationService {
   }
 
   Future<void> _criarCanalAndroid() async {
-    const android = AndroidNotificationChannel(
+    final l = await _l10n();
+    final android = AndroidNotificationChannel(
       _channelId,
-      _channelName,
-      description: _channelDescription,
+      l.notificacaoCanalNome,
+      description: l.notificacaoCanalDescricao,
       importance: Importance.defaultImportance,
       playSound: true,
     );
     await _plugin
-        .resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>()
+        .resolvePlatformSpecificImplementation<
+          AndroidFlutterLocalNotificationsPlugin
+        >()
         ?.createNotificationChannel(android);
   }
 
@@ -67,10 +91,11 @@ class OsNotificationService {
   /// Notifica sobre uma OS recém-criada.
   Future<void> notificarNovaOs(int osId, String nomeCliente) async {
     if (!_session.notificacoesAtivadas) return;
+    final l = await _l10n();
     await _exibir(
       id: osId,
-      titulo: 'Nova OS',
-      corpo: 'OS #$osId criada para $nomeCliente.',
+      titulo: l.notificacaoNovaOsTitulo,
+      corpo: l.notificacaoNovaOsCorpo(osId, nomeCliente),
       payload: osId.toString(),
     );
   }
@@ -82,10 +107,11 @@ class OsNotificationService {
     String nomeCliente,
   ) async {
     if (!_session.notificacoesAtivadas) return;
+    final l = await _l10n();
     await _exibir(
       id: osId + 100000, // evita colisão de id com a notificação de criação
-      titulo: 'Status alterado',
-      corpo: 'OS #$osId: $novoStatus.',
+      titulo: l.notificacaoStatusAlteradoTitulo,
+      corpo: l.notificacaoStatusAlteradoCorpo(osId, novoStatus),
       payload: osId.toString(),
     );
   }
@@ -97,10 +123,11 @@ class OsNotificationService {
     required String payload,
   }) async {
     try {
-      const android = AndroidNotificationDetails(
+      final l = await _l10n();
+      final android = AndroidNotificationDetails(
         _channelId,
-        'MAP-OS',
-        channelDescription: 'Notificações de ordens de serviço',
+        l.notificacaoCanalNome,
+        channelDescription: l.notificacaoCanalDescricao,
         importance: Importance.defaultImportance,
         priority: Priority.defaultPriority,
         playSound: true,
