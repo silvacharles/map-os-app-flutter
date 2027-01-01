@@ -3380,4 +3380,40 @@ class AppLocalizationsRu extends AppLocalizations {
   String settingsVersaoApp(String versao) {
     return 'Версия $versao';
   }
+
+  @override
+  String get notificacaoCanalNome => 'MAP-OS';
+
+  @override
+  String get notificacaoCanalDescricao =>
+      'Уведомления о заказах на обслуживание';
+
+  @override
+  String get notificacaoNovaOsTitulo => 'Новая OS';
+
+  @override
+  String notificacaoNovaOsCorpo(int id, String cliente) {
+    return 'OS #$id создана для $cliente.';
+  }
+
+  @override
+  String get notificacaoStatusAlteradoTitulo => 'Статус изменен';
+
+  @override
+  String notificacaoStatusAlteradoCorpo(int id, String status) {
+    return 'OS #$id: $status.';
+  }
+
+  @override
+  String get notificacaoAcaoAbrir => 'Открыть';
+
+  @override
+  String get settingsNotificacoes => 'Уведомления';
+
+  @override
+  String get settingsSecaoNotificacoes => 'Уведомления';
+
+  @override
+  String get settingsNotificacoesDescricao =>
+      'Получать уведомления о новых OS и изменениях статуса';
 }

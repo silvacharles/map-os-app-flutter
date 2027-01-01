@@ -76,6 +76,7 @@ class _HackTerminalState extends State<_HackTerminal> {
   ];
 
   late String _full;
+  bool _fullInitialized = false;
   int _shown = 0;
   Timer? _timer;
   bool _cursor = true;
@@ -84,7 +85,6 @@ class _HackTerminalState extends State<_HackTerminal> {
   @override
   void initState() {
     super.initState();
-    _full = _script(AppLocalizations.of(context)).join('\n');
     HapticFeedback.heavyImpact();
     _timer = Timer.periodic(const Duration(milliseconds: 16), (_) {
       if (_shown >= _full.length) {
@@ -100,6 +100,18 @@ class _HackTerminalState extends State<_HackTerminal> {
       setState(() => _shown = n);
     });
     _blink = Timer.periodic(const Duration(milliseconds: 450), (_) => setState(() => _cursor = !_cursor));
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (!_fullInitialized) {
+      _fullInitialized = true;
+      // AppLocalizations é um InheritedWidget: só pode ser lido com segurança
+      // após initState completar. didChangeDependencies roda depois de initState
+      // e antes do primeiro build, então é o local correto para inicializar _full.
+      _full = _script(AppLocalizations.of(context)).join('\n');
+    }
   }
 
   void _finish() {

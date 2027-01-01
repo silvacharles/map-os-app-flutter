@@ -6066,6 +6066,66 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Versão {versao}'**
   String settingsVersaoApp(String versao);
+
+  /// Nome do canal de notificações do Android
+  ///
+  /// In pt, this message translates to:
+  /// **'MAP-OS'**
+  String get notificacaoCanalNome;
+
+  /// Descrição do canal de notificações
+  ///
+  /// In pt, this message translates to:
+  /// **'Notificações de ordens de serviço'**
+  String get notificacaoCanalDescricao;
+
+  /// Título da notificação de OS criada
+  ///
+  /// In pt, this message translates to:
+  /// **'Nova OS'**
+  String get notificacaoNovaOsTitulo;
+
+  /// Corpo da notificação de OS criada
+  ///
+  /// In pt, this message translates to:
+  /// **'OS #{id} criada para {cliente}.'**
+  String notificacaoNovaOsCorpo(int id, String cliente);
+
+  /// Título da notificação de mudança de status
+  ///
+  /// In pt, this message translates to:
+  /// **'Status alterado'**
+  String get notificacaoStatusAlteradoTitulo;
+
+  /// Corpo da notificação de mudança de status
+  ///
+  /// In pt, this message translates to:
+  /// **'OS #{id}: {status}.'**
+  String notificacaoStatusAlteradoCorpo(int id, String status);
+
+  /// Ação ao tocar na notificação
+  ///
+  /// In pt, this message translates to:
+  /// **'Abrir'**
+  String get notificacaoAcaoAbrir;
+
+  /// Item de configurações: notificações
+  ///
+  /// In pt, this message translates to:
+  /// **'Notificações'**
+  String get settingsNotificacoes;
+
+  /// Seção de configurações: notificações
+  ///
+  /// In pt, this message translates to:
+  /// **'Notificações'**
+  String get settingsSecaoNotificacoes;
+
+  /// Descrição do item de configurações de notificações
+  ///
+  /// In pt, this message translates to:
+  /// **'Receber notificações de novas OS e mudanças de status'**
+  String get settingsNotificacoesDescricao;
 }
 
 class _AppLocalizationsDelegate

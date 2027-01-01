@@ -3380,4 +3380,39 @@ class AppLocalizationsEn extends AppLocalizations {
   String settingsVersaoApp(String versao) {
     return 'Version $versao';
   }
+
+  @override
+  String get notificacaoCanalNome => 'MAP-OS';
+
+  @override
+  String get notificacaoCanalDescricao => 'Service order notifications';
+
+  @override
+  String get notificacaoNovaOsTitulo => 'New OS';
+
+  @override
+  String notificacaoNovaOsCorpo(int id, String cliente) {
+    return 'OS #$id created for $cliente.';
+  }
+
+  @override
+  String get notificacaoStatusAlteradoTitulo => 'Status changed';
+
+  @override
+  String notificacaoStatusAlteradoCorpo(int id, String status) {
+    return 'OS #$id: $status.';
+  }
+
+  @override
+  String get notificacaoAcaoAbrir => 'Open';
+
+  @override
+  String get settingsNotificacoes => 'Notifications';
+
+  @override
+  String get settingsSecaoNotificacoes => 'Notifications';
+
+  @override
+  String get settingsNotificacoesDescricao =>
+      'Receive notifications for new OS and status changes';
 }

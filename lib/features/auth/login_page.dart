@@ -54,7 +54,8 @@ class _LoginPageState extends State<LoginPage> {
     final url = await Navigator.of(context).push<String>(
       MaterialPageRoute(
         fullscreenDialog: true,
-        builder: (_) => OnboardingPage(serverOnly: true, initialUrl: _server.text),
+        builder:
+            (_) => OnboardingPage(serverOnly: true, initialUrl: _server.text),
       ),
     );
     if (!mounted) return;
@@ -77,9 +78,18 @@ class _LoginPageState extends State<LoginPage> {
     });
     try {
       final auth = context.read<AuthState>();
-      final desafio = _desafio == null
-          ? await auth.login(serverUrl: _server.text, email: _email.text, password: _password.text, tipo: _tipo)
-          : await auth.confirmarSegundoFator(desafio: _desafio!, codigo: _codigo.text);
+      final desafio =
+          _desafio == null
+              ? await auth.login(
+                serverUrl: _server.text,
+                email: _email.text,
+                password: _password.text,
+                tipo: _tipo,
+              )
+              : await auth.confirmarSegundoFator(
+                desafio: _desafio!,
+                codigo: _codigo.text,
+              );
       if (mounted && desafio != null) {
         setState(() {
           _desafio = desafio;
@@ -90,7 +100,8 @@ class _LoginPageState extends State<LoginPage> {
       if (mounted) {
         setState(() {
           _error = friendlyError(e);
-          if (e is ApiException && e.codigo == 'desafio_invalido') _desafio = null;
+          if (e is ApiException && e.codigo == 'desafio_invalido')
+            _desafio = null;
         });
       }
     } finally {
@@ -115,7 +126,11 @@ class _LoginPageState extends State<LoginPage> {
                   child: ConstrainedBox(
                     constraints: const BoxConstraints(maxWidth: 420),
                     child: Column(
-                      children: [form, const SizedBox(height: Gaps.xxl), const _Credits()],
+                      children: [
+                        form,
+                        const SizedBox(height: Gaps.xxl),
+                        const _Credits(),
+                      ],
                     ),
                   ),
                 ),
@@ -144,7 +159,9 @@ class _LoginPageState extends State<LoginPage> {
                     width: double.infinity,
                     decoration: BoxDecoration(
                       color: context.theme.scaffoldBackgroundColor,
-                      borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
+                      borderRadius: const BorderRadius.vertical(
+                        top: Radius.circular(28),
+                      ),
                     ),
                     padding: EdgeInsets.fromLTRB(
                       Gaps.xl,
@@ -182,8 +199,12 @@ class _LoginPageState extends State<LoginPage> {
             Text(l10n.authEntrar, style: context.text.headlineSmall),
             const SizedBox(height: Gaps.xs),
             Text(
-              _tipo == TipoDeConta.cliente ? l10n.authSubtituloCliente : l10n.authSubtituloAssistencia,
-              style: context.text.bodyMedium?.copyWith(color: context.tokens.muted),
+              _tipo == TipoDeConta.cliente
+                  ? l10n.authSubtituloCliente
+                  : l10n.authSubtituloAssistencia,
+              style: context.text.bodyMedium?.copyWith(
+                color: context.tokens.muted,
+              ),
             ),
             const SizedBox(height: Gaps.xl),
             _serverField(context),
@@ -193,8 +214,16 @@ class _LoginPageState extends State<LoginPage> {
               label: l10n.authEmail,
               icon: Icons.mail_outline_rounded,
               keyboardType: TextInputType.emailAddress,
-              autofillHints: const [AutofillHints.email, AutofillHints.username],
-              validator: (v) => Validators.requiredEmail(v, l10n.erroCampoObrigatorio(l10n.commonEmail), l10n.errorEmailInvalido),
+              autofillHints: const [
+                AutofillHints.email,
+                AutofillHints.username,
+              ],
+              validator:
+                  (v) => Validators.requiredEmail(
+                    v,
+                    l10n.erroCampoObrigatorio(l10n.commonEmail),
+                    l10n.errorEmailInvalido,
+                  ),
             ),
             const SizedBox(height: Gaps.md),
             AppTextField(
@@ -204,10 +233,19 @@ class _LoginPageState extends State<LoginPage> {
               obscure: _obscure,
               textInputAction: TextInputAction.done,
               autofillHints: const [AutofillHints.password],
-              validator: (v) => Validators.required(v, l10n.erroCampoObrigatorio(l10n.authSenha)),
+              validator:
+                  (v) => Validators.required(
+                    v,
+                    l10n.erroCampoObrigatorio(l10n.authSenha),
+                  ),
               suffix: IconButton(
-                tooltip: _obscure ? l10n.authMostrarSenha : l10n.authOcultarSenha,
-                icon: Icon(_obscure ? Icons.visibility_outlined : Icons.visibility_off_outlined),
+                tooltip:
+                    _obscure ? l10n.authMostrarSenha : l10n.authOcultarSenha,
+                icon: Icon(
+                  _obscure
+                      ? Icons.visibility_outlined
+                      : Icons.visibility_off_outlined,
+                ),
                 onPressed: () => setState(() => _obscure = !_obscure),
               ),
             ),
@@ -218,20 +256,38 @@ class _LoginPageState extends State<LoginPage> {
                 decoration: BoxDecoration(
                   color: AppColors.danger.withValues(alpha: 0.08),
                   borderRadius: BorderRadius.circular(Gaps.radiusSm),
-                  border: Border.all(color: AppColors.danger.withValues(alpha: 0.3)),
+                  border: Border.all(
+                    color: AppColors.danger.withValues(alpha: 0.3),
+                  ),
                 ),
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Icon(Icons.error_outline_rounded, color: AppColors.danger, size: 20),
+                    const Icon(
+                      Icons.error_outline_rounded,
+                      color: AppColors.danger,
+                      size: 20,
+                    ),
                     const SizedBox(width: Gaps.sm),
-                    Expanded(child: Text(_error!, style: const TextStyle(color: AppColors.danger))),
+                    Expanded(
+                      child: Text(
+                        _error!,
+                        style: const TextStyle(color: AppColors.danger),
+                      ),
+                    ),
                   ],
                 ),
               ),
             ],
             const SizedBox(height: Gaps.xl),
-            SizedBox(height: 52, child: LoadingButton(label: l10n.authEntrar, loading: _loading, onPressed: _submit)),
+            SizedBox(
+              height: 52,
+              child: LoadingButton(
+                label: l10n.authEntrar,
+                loading: _loading,
+                onPressed: _submit,
+              ),
+            ),
           ],
         ),
       ),
@@ -245,11 +301,16 @@ class _LoginPageState extends State<LoginPage> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(l10n.authVerificacaoDuasEtapas, style: context.text.headlineSmall),
+          Text(
+            l10n.authVerificacaoDuasEtapas,
+            style: context.text.headlineSmall,
+          ),
           const SizedBox(height: Gaps.xs),
           Text(
             l10n.authVerificacaoDuasEtapasDescricao,
-            style: context.text.bodyMedium?.copyWith(color: context.tokens.muted),
+            style: context.text.bodyMedium?.copyWith(
+              color: context.tokens.muted,
+            ),
           ),
           const SizedBox(height: Gaps.xl),
           AppTextField(
@@ -259,20 +320,34 @@ class _LoginPageState extends State<LoginPage> {
             keyboardType: TextInputType.visiblePassword,
             textInputAction: TextInputAction.done,
             autofillHints: const [AutofillHints.oneTimeCode],
-            validator: (v) => Validators.required(v, l10n.erroCampoObrigatorio(l10n.authCodigo)),
+            validator:
+                (v) => Validators.required(
+                  v,
+                  l10n.erroCampoObrigatorio(l10n.authCodigo),
+                ),
           ),
           if (_error != null) ...[
             const SizedBox(height: Gaps.lg),
             Text(_error!, style: const TextStyle(color: AppColors.danger)),
           ],
           const SizedBox(height: Gaps.xl),
-          SizedBox(height: 52, child: LoadingButton(label: l10n.actionConfirmar, loading: _loading, onPressed: _submit)),
+          SizedBox(
+            height: 52,
+            child: LoadingButton(
+              label: l10n.actionConfirmar,
+              loading: _loading,
+              onPressed: _submit,
+            ),
+          ),
           const SizedBox(height: Gaps.sm),
           TextButton(
-            onPressed: _loading ? null : () => setState(() {
-              _desafio = null;
-              _error = null;
-            }),
+            onPressed:
+                _loading
+                    ? null
+                    : () => setState(() {
+                      _desafio = null;
+                      _error = null;
+                    }),
             child: Text(l10n.actionVoltar),
           ),
         ],
@@ -286,13 +361,23 @@ class _LoginPageState extends State<LoginPage> {
     final local = _server.text.startsWith('http://');
     final cliente = _tipo == TipoDeConta.cliente;
     return AppCard(
-      padding: const EdgeInsets.symmetric(horizontal: Gaps.md, vertical: Gaps.sm),
+      padding: const EdgeInsets.symmetric(
+        horizontal: Gaps.md,
+        vertical: Gaps.sm,
+      ),
       onTap: _loading ? null : _changeServer,
       child: Row(
         children: [
           IconBadge(
-            empty ? Icons.dns_outlined : (cliente ? Icons.person_outline_rounded : Icons.engineering_outlined),
-            color: empty ? AppColors.accent : (cliente ? AppColors.clientes : AppColors.os),
+            empty
+                ? Icons.dns_outlined
+                : (cliente
+                    ? Icons.person_outline_rounded
+                    : Icons.engineering_outlined),
+            color:
+                empty
+                    ? AppColors.accent
+                    : (cliente ? AppColors.clientes : AppColors.os),
             size: 36,
           ),
           const SizedBox(width: Gaps.md),
@@ -301,19 +386,29 @@ class _LoginPageState extends State<LoginPage> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  [cliente ? l10n.authTipoCliente : l10n.authTipoAssistencia, if (!empty) local ? l10n.authRedeLocal : l10n.authHospedado].join(' · '),
+                  [
+                    cliente ? l10n.authTipoCliente : l10n.authTipoAssistencia,
+                    if (!empty) local ? l10n.authRedeLocal : l10n.authHospedado,
+                  ].join(' · '),
                   style: context.text.bodySmall,
                 ),
                 Text(
-                  empty ? l10n.authServidorVazio : _server.text.replaceFirst(RegExp(r'^https?://'), ''),
-                  style: context.text.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
+                  empty
+                      ? l10n.authServidorVazio
+                      : _server.text.replaceFirst(RegExp(r'^https?://'), ''),
+                  style: context.text.bodyMedium?.copyWith(
+                    fontWeight: FontWeight.w600,
+                  ),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                 ),
               ],
             ),
           ),
-          Text(empty ? l10n.actionConfigurar : l10n.actionAlterar, style: context.text.labelLarge?.copyWith(color: AppColors.accent)),
+          Text(
+            empty ? l10n.actionConfigurar : l10n.actionAlterar,
+            style: context.text.labelLarge?.copyWith(color: AppColors.accent),
+          ),
         ],
       ),
     );
@@ -358,34 +453,46 @@ class _BrandPanel extends StatelessWidget {
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisAlignment: expanded ? MainAxisAlignment.center : MainAxisAlignment.start,
+                mainAxisAlignment:
+                    expanded
+                        ? MainAxisAlignment.center
+                        : MainAxisAlignment.start,
                 children: [
                   if (expanded) const Spacer(),
-                  Image.asset('assets/images/logo.png', height: expanded ? 56 : 40),
+                  Image.asset(
+                    'assets/images/logo.png',
+                    height: expanded ? 56 : 40,
+                  ),
                   AnimatedSize(
                     duration: const Duration(milliseconds: 250),
                     curve: Curves.easeOutCubic,
                     alignment: Alignment.topLeft,
-                    child: compact
-                        ? const SizedBox(width: double.infinity)
-                        : Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              SizedBox(height: expanded ? Gaps.xxl : Gaps.xl),
-                              Text(
-                                l10n.brandHeadline,
-                                style: (expanded ? context.text.headlineMedium : context.text.headlineSmall)?.copyWith(
-                                  color: Colors.white,
-                                  height: 1.2,
+                    child:
+                        compact
+                            ? const SizedBox(width: double.infinity)
+                            : Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                SizedBox(height: expanded ? Gaps.xxl : Gaps.xl),
+                                Text(
+                                  l10n.brandHeadline,
+                                  style: (expanded
+                                          ? context.text.headlineMedium
+                                          : context.text.headlineSmall)
+                                      ?.copyWith(
+                                        color: Colors.white,
+                                        height: 1.2,
+                                      ),
                                 ),
-                              ),
-                              const SizedBox(height: Gaps.sm),
-                              Text(
-                                l10n.brandSubtitle,
-                                style: context.text.bodyMedium?.copyWith(color: Colors.white.withValues(alpha: 0.7)),
-                              ),
-                            ],
-                          ),
+                                const SizedBox(height: Gaps.sm),
+                                Text(
+                                  l10n.brandSubtitle,
+                                  style: context.text.bodyMedium?.copyWith(
+                                    color: Colors.white.withValues(alpha: 0.7),
+                                  ),
+                                ),
+                              ],
+                            ),
                   ),
                   if (expanded) const Spacer(),
                 ],
@@ -411,7 +518,10 @@ class _Glow extends StatelessWidget {
       decoration: BoxDecoration(
         shape: BoxShape.circle,
         gradient: RadialGradient(
-          colors: [AppColors.accent.withValues(alpha: 0.35), AppColors.accent.withValues(alpha: 0)],
+          colors: [
+            AppColors.accent.withValues(alpha: 0.35),
+            AppColors.accent.withValues(alpha: 0),
+          ],
         ),
       ),
     );
@@ -429,7 +539,8 @@ class _Credits extends StatefulWidget {
 class _CreditsState extends State<_Credits> {
   // Os dois nomes usam o mesmo estilo e o mesmo tipo de span: nada denuncia
   // qual deles faz alguma coisa.
-  late final TapGestureRecognizer _secret = TapGestureRecognizer()..onTap = _onSecretTap;
+  late final TapGestureRecognizer _secret =
+      TapGestureRecognizer()..onTap = _onSecretTap;
 
   @override
   void dispose() {
@@ -443,7 +554,8 @@ class _CreditsState extends State<_Credits> {
         opaque: true,
         transitionDuration: const Duration(milliseconds: 250),
         pageBuilder: (_, __, ___) => const JulioLoboPage(),
-        transitionsBuilder: (_, anim, __, child) => FadeTransition(opacity: anim, child: child),
+        transitionsBuilder:
+            (_, anim, __, child) => FadeTransition(opacity: anim, child: child),
       ),
     );
   }
@@ -453,12 +565,18 @@ class _CreditsState extends State<_Credits> {
     final l10n = AppLocalizations.of(context);
     final muted = context.text.bodySmall;
 
-    Widget link(IconData icon, String tooltip, String url, Color color) => IconButton(
-          tooltip: tooltip,
-          visualDensity: VisualDensity.compact,
-          icon: Icon(icon, size: 20, color: color),
-          onPressed: () => launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication),
-        );
+    Widget link(
+      IconData icon,
+      String tooltip,
+      String url,
+      Color color,
+    ) => IconButton(
+      tooltip: tooltip,
+      visualDensity: VisualDensity.compact,
+      icon: Icon(icon, size: 20, color: color),
+      onPressed:
+          () => launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication),
+    );
 
     return Column(
       mainAxisSize: MainAxisSize.min,
@@ -466,9 +584,24 @@ class _CreditsState extends State<_Credits> {
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            link(Icons.code_rounded, l10n.creditosProjetoGithub, AppConfig.projectUrl, context.tokens.muted),
-            link(Icons.forum_outlined, l10n.creditosComunidadeWhatsapp, AppConfig.communityUrl, const Color(0xFF25D366)),
-            link(Icons.public_rounded, l10n.creditosSiteApp, AppConfig.appSiteUrl, context.tokens.muted),
+            link(
+              Icons.code_rounded,
+              l10n.creditosProjetoGithub,
+              AppConfig.projectUrl,
+              context.tokens.muted,
+            ),
+            link(
+              Icons.forum_outlined,
+              l10n.creditosComunidadeWhatsapp,
+              AppConfig.communityUrl,
+              const Color(0xFF25D366),
+            ),
+            link(
+              Icons.public_rounded,
+              l10n.creditosSiteApp,
+              AppConfig.appSiteUrl,
+              context.tokens.muted,
+            ),
           ],
         ),
         const SizedBox(height: Gaps.xs),
@@ -486,7 +619,11 @@ class _CreditsState extends State<_Credits> {
           textAlign: TextAlign.center,
         ),
         const SizedBox(height: 2),
-        Text('© ${DateTime.now().year} · ${l10n.settingsVersaoApp(AppConfig.appVersion)}', style: muted, textAlign: TextAlign.center),
+        Text(
+          '© ${DateTime.now().year} · ${l10n.settingsVersaoApp(AppConfig.appVersion)}',
+          style: muted,
+          textAlign: TextAlign.center,
+        ),
       ],
     );
   }

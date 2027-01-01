@@ -993,5 +993,53 @@
   "servicoNenhumCadastrado": "No hay ningún servicio registrado",
   "osEmAndamento": "En curso",
   "produtoEmEstoque": "{quantidade} {unidade} en stock",
-  "settingsVersaoApp": "Versión {versao}"
+  "settingsVersaoApp": "Versión {versao}",
+  "notificacaoCanalNome": "MAP-OS",
+  "@notificacaoCanalNome": {
+    "description": "Nombre del canal de notificaciones de Android"
+  },
+  "notificacaoCanalDescricao": "Notificaciones de órdenes de servicio",
+  "@notificacaoCanalDescricao": {
+    "description": "Descripción del canal de notificaciones"
+  },
+  "notificacaoNovaOsTitulo": "Nueva OS",
+  "@notificacaoNovaOsTitulo": {
+    "description": "Título de la notificación de OS nueva"
+  },
+  "notificacaoNovaOsCorpo": "OS #{id} creada para {cliente}.",
+  "@notificacaoNovaOsCorpo": {
+    "description": "Cuerpo de la notificación de OS nueva",
+    "placeholders": {
+      "id": {"type": "int", "example": "42"},
+      "cliente": {"type": "String", "example": "Acme Ltda"}
+    }
+  },
+  "notificacaoStatusAlteradoTitulo": "Estado cambiado",
+  "@notificacaoStatusAlteradoTitulo": {
+    "description": "Título de la notificación de cambio de estado"
+  },
+  "notificacaoStatusAlteradoCorpo": "OS #{id}: {status}.",
+  "@notificacaoStatusAlteradoCorpo": {
+    "description": "Cuerpo de la notificación de cambio de estado",
+    "placeholders": {
+      "id": {"type": "int", "example": "42"},
+      "status": {"type": "String", "example": "En curso"}
+    }
+  },
+  "notificacaoAcaoAbrir": "Abrir",
+  "@notificacaoAcaoAbrir": {
+    "description": "Acción al tocar la notificación"
+  },
+  "settingsNotificacoes": "Notificaciones",
+  "@settingsNotificacoes": {
+    "description": "Elemento de configuración: notificaciones"
+  },
+  "settingsSecaoNotificacoes": "Notificaciones",
+  "@settingsSecaoNotificacoes": {
+    "description": "Sección de configuración: notificaciones"
+  },
+  "settingsNotificacoesDescricao": "Recibir notificaciones de nuevas OS y cambios de estado",
+  "@settingsNotificacoesDescricao": {
+    "description": "Descripción del elemento de configuración de notificaciones"
+  }
 }
