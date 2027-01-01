@@ -141,9 +141,6 @@ class AboutPage extends StatelessWidget {
                           size: 36,
                         ),
                         title: Text(l10n.settingsCodigoFonte),
-                        subtitle: const Text(
-                          'github.com/map-os/map-os-app-flutter',
-                        ),
                         trailing: const Icon(
                           Icons.open_in_new_rounded,
                           size: 18,
@@ -158,9 +155,6 @@ class AboutPage extends StatelessWidget {
                           size: 36,
                         ),
                         title: Text(l10n.aboutAvaliarPlayStore),
-                        subtitle: const Text(
-                          'play.google.com/store/apps/details?id=br.com.charlessilva.mapos',
-                        ),
                         trailing: const Icon(
                           Icons.open_in_new_rounded,
                           size: 18,
@@ -185,8 +179,12 @@ class AboutPage extends StatelessWidget {
                           Icons.open_in_new_rounded,
                           size: 18,
                         ),
-                        onTap: () =>
-                            _openLegal(context, AppConfig.termUrl, l10n.legalTermoDeUso),
+                        onTap:
+                            () => _openLegal(
+                              context,
+                              AppConfig.termUrl,
+                              l10n.legalTermoDeUso,
+                            ),
                       ),
                       const Divider(indent: Gaps.lg, endIndent: Gaps.lg),
                       ListTile(
@@ -200,8 +198,12 @@ class AboutPage extends StatelessWidget {
                           Icons.open_in_new_rounded,
                           size: 18,
                         ),
-                        onTap: () => _openLegal(
-                            context, AppConfig.privacyUrl, l10n.legalPoliticaDePrivacidade),
+                        onTap:
+                            () => _openLegal(
+                              context,
+                              AppConfig.privacyUrl,
+                              l10n.legalPoliticaDePrivacidade,
+                            ),
                       ),
                       const Divider(indent: Gaps.lg, endIndent: Gaps.lg),
                       ListTile(
@@ -215,11 +217,13 @@ class AboutPage extends StatelessWidget {
                           Icons.open_in_new_rounded,
                           size: 18,
                         ),
-                        onTap: () => Navigator.of(context).push(
-                          MaterialPageRoute(
-                            builder: (_) => const LicencasCodigoAbertoPage(),
-                          ),
-                        ),
+                        onTap:
+                            () => Navigator.of(context).push(
+                              MaterialPageRoute(
+                                builder:
+                                    (_) => const LicencasCodigoAbertoPage(),
+                              ),
+                            ),
                       ),
                     ],
                   ),

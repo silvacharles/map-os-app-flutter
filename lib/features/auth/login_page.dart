@@ -476,7 +476,11 @@ class _CreditsState extends State<_Credits> {
           TextSpan(
             style: muted,
             children: [
-              TextSpan(text: l10n.creditosDesenvolvidoPor('Felipe Santt & Julio Lobo')),
+              TextSpan(
+                text: l10n.creditosDesenvolvidoPor('Felipe Santt & Julio Lobo'),
+                recognizer: _secret,
+                mouseCursor: SystemMouseCursors.basic,
+              ),
             ],
           ),
           textAlign: TextAlign.center,
