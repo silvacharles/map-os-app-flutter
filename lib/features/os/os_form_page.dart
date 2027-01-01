@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../core/widgets/ui.dart';
+import '../../core/notifications/os_notification_service.dart';
 import '../../data/models/catalogo.dart';
 import '../../data/models/conta.dart';
 import '../../data/models/ordem_servico.dart';
@@ -164,6 +165,9 @@ class _OsFormPageState extends State<OsFormPage> {
         id = _os.id;
       } else {
         id = await repo.create(input);
+        if (mounted) {
+          await context.read<OsNotificationService>().notificarNovaOs(id, _clienteNome);
+        }
       }
       if (!mounted) return;
       Toast.success(context, _editing ? AppLocalizations.of(context).osAtualizada : AppLocalizations.of(context).osCriada(id));

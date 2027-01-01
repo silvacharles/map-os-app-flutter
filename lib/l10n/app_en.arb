@@ -987,5 +987,53 @@
   "servicoNenhumCadastrado": "No service registered",
   "osEmAndamento": "In progress",
   "produtoEmEstoque": "{quantidade} {unidade} in stock",
-  "settingsVersaoApp": "Version {versao}"
+  "settingsVersaoApp": "Version {versao}",
+  "notificacaoCanalNome": "MAP-OS",
+  "@notificacaoCanalNome": {
+    "description": "Name of the Android notification channel"
+  },
+  "notificacaoCanalDescricao": "Service order notifications",
+  "@notificacaoCanalDescricao": {
+    "description": "Description of the notification channel"
+  },
+  "notificacaoNovaOsTitulo": "New OS",
+  "@notificacaoNovaOsTitulo": {
+    "description": "Title of the new OS notification"
+  },
+  "notificacaoNovaOsCorpo": "OS #{id} created for {cliente}.",
+  "@notificacaoNovaOsCorpo": {
+    "description": "Body of the new OS notification",
+    "placeholders": {
+      "id": {"type": "int", "example": "42"},
+      "cliente": {"type": "String", "example": "Acme Ltd"}
+    }
+  },
+  "notificacaoStatusAlteradoTitulo": "Status changed",
+  "@notificacaoStatusAlteradoTitulo": {
+    "description": "Title of the status change notification"
+  },
+  "notificacaoStatusAlteradoCorpo": "OS #{id}: {status}.",
+  "@notificacaoStatusAlteradoCorpo": {
+    "description": "Body of the status change notification",
+    "placeholders": {
+      "id": {"type": "int", "example": "42"},
+      "status": {"type": "String", "example": "In progress"}
+    }
+  },
+  "notificacaoAcaoAbrir": "Open",
+  "@notificacaoAcaoAbrir": {
+    "description": "Action when tapping the notification"
+  },
+  "settingsNotificacoes": "Notifications",
+  "@settingsNotificacoes": {
+    "description": "Settings item: notifications"
+  },
+  "settingsSecaoNotificacoes": "Notifications",
+  "@settingsSecaoNotificacoes": {
+    "description": "Settings section: notifications"
+  },
+  "settingsNotificacoesDescricao": "Receive notifications for new OS and status changes",
+  "@settingsNotificacoesDescricao": {
+    "description": "Description of the notifications settings item"
+  }
 }
