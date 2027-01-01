@@ -994,7 +994,7 @@
   "osEmAndamento": "In progress",
   "produtoEmEstoque": "{quantidade} {unidade} in stock",
   "settingsVersaoApp": "Version {versao}",
-  "notificacaoCanalNome": "MAP-OS",
+  "notificacaoCanalNome": "RootSys Mobile",
   "@notificacaoCanalNome": {
     "description": "Name of the Android notification channel"
   },

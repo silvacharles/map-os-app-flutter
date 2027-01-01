@@ -3379,7 +3379,7 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get notificacaoCanalNome => 'MAP-OS';
+  String get notificacaoCanalNome => 'RootSys Mobile';
 
   @override
   String get notificacaoCanalDescricao => 'Notificações de ordens de serviço';

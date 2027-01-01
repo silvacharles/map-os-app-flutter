@@ -6070,7 +6070,7 @@ abstract class AppLocalizations {
   /// Nome do canal de notificações do Android
   ///
   /// In pt, this message translates to:
-  /// **'MAP-OS'**
+  /// **'RootSys Mobile'**
   String get notificacaoCanalNome;
 
   /// Descrição do canal de notificações

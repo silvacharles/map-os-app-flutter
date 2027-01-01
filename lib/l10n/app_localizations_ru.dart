@@ -3382,7 +3382,7 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get notificacaoCanalNome => 'MAP-OS';
+  String get notificacaoCanalNome => 'RootSys Mobile';
 
   @override
   String get notificacaoCanalDescricao =>

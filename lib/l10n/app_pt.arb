@@ -3790,7 +3790,7 @@
     }
   },
 
-  "notificacaoCanalNome": "MAP-OS",
+  "notificacaoCanalNome": "RootSys Mobile",
   "@notificacaoCanalNome": {
     "description": "Nome do canal de notificações do Android"
   },
